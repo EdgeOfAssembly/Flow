@@ -1,0 +1,16 @@
+# Mismatched closure returns inside a loop and an if: rejected.
+fn brloop(c: i64) begin
+    let i = 0
+    while i < 3 begin
+        if c == i begin
+            return |x: f32| x * 0.25f
+        end
+        i = i + 1
+    end
+    return |x: i64| x
+end
+fn main() -> i64 begin
+    let p = brloop(1)
+    print(p(1.0f))
+    return 0
+end

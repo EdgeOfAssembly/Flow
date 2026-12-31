@@ -1,0 +1,12 @@
+# Issue #31: `let v = r.value` from a struct returned by a call keeps the field type.
+type Res = struct { value: matrix, ok: bool }
+fn mk() -> Res begin
+    let m = matrix_fill(2, 2, 3.5)
+    return Res { value = m, ok = true }
+end
+fn main() -> i64 begin
+    let r = mk()
+    let v = r.value
+    print(v[0, 1])
+    return 0
+end

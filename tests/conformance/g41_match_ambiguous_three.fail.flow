@@ -1,0 +1,15 @@
+# #159: three enums share Y; the message lists all candidates.
+type A = enum { X, Y }
+type B = enum { Y, Z }
+type C = enum { Y, W }
+fn pick(xs: list[B], i: i64) begin
+    return xs[i]
+end
+fn main() -> i64 begin
+    let xs = [B.Z]
+    let e = pick(xs, 0)
+    match e begin
+        case Y: print_str("y")
+    end
+    return 0
+end

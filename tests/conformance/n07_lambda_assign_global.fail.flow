@@ -1,0 +1,12 @@
+# issue #62 / #104: assigning a module-level let inside a lambda is rejected
+# (globals are read directly since #104, but writes from a lambda are not yet supported).
+let CALLS: i64 = 0
+
+fn main() -> i64 begin
+    let f = |x| begin
+        CALLS = CALLS + 1
+        x
+    end
+    print(f(1))
+    return 0
+end

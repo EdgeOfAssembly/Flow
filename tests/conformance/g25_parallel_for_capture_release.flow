@@ -1,0 +1,20 @@
+# issue #58 step 1 / spec 03 sec:lambdas: parallel_for joins its workers
+# before returning, and captures are read-only, so a capturing callback
+# is allowed (unlike thread_spawn).
+# A direct `xs[i]` in the callback currently hits the known emit diagnostic
+# "type of xs is unknown here" on a captured list (Arch is fixing that).
+# Copy into an annotated local so this test still covers capturing a list
+# and a scalar, then index: equivalent to parallel_for(0, n, |i| xs[i] * k, 4).
+fn main() -> i64 begin
+    let xs = [1, 2, 3, 4, 5, 6, 7, 8]
+    let k = 3
+    let n = 8
+    let rs = parallel_for(0, n, |i| begin
+        let ys: list[i64] = xs
+        ys[i] * k
+    end, 4)
+    print(rs[0])
+    print(rs[7])
+    print(rs[0] + rs[1] + rs[2] + rs[3] + rs[4] + rs[5] + rs[6] + rs[7])
+    return 0
+end

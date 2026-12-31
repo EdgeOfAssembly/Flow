@@ -1,0 +1,1 @@
+spec gap: operand and argument evaluation order is unspecified; gcc evaluates right-to-left, TinyCC left-to-right. Expected output assumes left-to-right.

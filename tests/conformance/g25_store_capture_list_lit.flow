@@ -1,0 +1,8 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# Now legal: a capturing lambda in a list literal.
+fn main() -> i64 begin
+    let n = 3
+    let xs = [|x| x + n]
+    print(xs[0](10))
+    return 0
+end

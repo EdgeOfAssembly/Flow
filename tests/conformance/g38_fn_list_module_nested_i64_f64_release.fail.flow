@@ -1,0 +1,5 @@
+let o = [[|x: i64| x + 1, |y: f64| y + 0.5]]
+fn main() -> i64 begin
+    print(o[0][1](1.0))
+    return 0
+end

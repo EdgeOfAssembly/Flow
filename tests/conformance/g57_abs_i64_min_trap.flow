@@ -1,0 +1,7 @@
+# #44: abs(i64 min) traps in DEBUG like unary - of i64 min (status 134)
+fn idmin() -> i64 begin return -9223372036854775807 - 1 end
+fn main() -> i64 begin
+    print(1)
+    print(abs(idmin()))
+    return 0
+end

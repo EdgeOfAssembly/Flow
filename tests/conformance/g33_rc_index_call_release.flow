@@ -1,0 +1,48 @@
+# #119 S2: indexing a list returned by a call (`mk()[i]`) releases the
+# temporary list after the index, in every statement and expression context.
+fn mk() -> list[i64] begin
+    return [10, 20, 30]
+end
+fn mku() begin
+    return [10, 20, 30]
+end
+fn mkn() -> list[list[i64]] begin
+    return [[1, 2], [3, 4]]
+end
+fn ms() -> list[str] begin
+    return ["a", "b"]
+end
+fn f(x: i64) -> i64 begin
+    return mk()[x]
+end
+fn h(x: i64) -> i64 = mk()[x] + 1
+fn pickc(c: bool) -> i64 begin
+    if c do return mk()[1]
+    return mk()[2]
+end
+fn main() -> i64 begin
+    let v = mk()[1]
+    print(v)
+    print(mk()[2])
+    print(mku()[1])
+    let w = mkn()[1]
+    print(len(w))
+    print(mkn()[0][1])
+    if mk()[1] > 5 do print(1)
+    let i = 0
+    while mk()[i] < 30 do i = i + 1
+    for k = 0 to mk()[0] do i = i + 1
+    print(i)
+    print(f(1) + h(2) + pickc(true) + pickc(false))
+    print(ms()[1])
+    let fs = [mk()[1], mk()[2]]
+    print(len(fs) + mk()[1] + mk()[2])
+    let g = |j: i64| mk()[j]
+    print(g(1))
+    let ys = map([0, 1, 2], |j: i64| mk()[j])
+    print(len(ys))
+    let s = 0
+    for n = 0 to 50 do s = s + mk()[n % 3]
+    print(s)
+    return mk()[0] - 10
+end

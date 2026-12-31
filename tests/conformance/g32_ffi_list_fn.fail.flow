@@ -1,0 +1,8 @@
+# #58: a list of fn values holds refcounted closures and has no C ABI, so it
+# cannot be passed to a foreign C function.
+fn c_takel(fs: list[fn(i64) -> i64]) -> i64
+
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> i64] = [|x| x + 1]
+    return c_takel(fs)
+end

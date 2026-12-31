@@ -1,0 +1,13 @@
+// #119 S2 (PR #162 review): inferred lists of str and f64 lists.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+fn main() -> i64 begin
+    let ll = [["a", "b"], ["c"]]
+    let x = ll[0]
+    ll[0] = ["z"]
+    print(x[1])
+    let ff = [[1.5, 2.5], [3.5]]
+    let y = ff[0]
+    ff[0] = [9.5]
+    print(y[1])
+    return 0
+end

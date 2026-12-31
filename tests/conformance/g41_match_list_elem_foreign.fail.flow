@@ -1,0 +1,11 @@
+# #161: a list-element scrutinee whose only arm is a variant of another enum is a Flow error
+# (it used to emit C that does not compile).
+type Light = enum { Red, Green }
+type Opt = enum { None, Some(i64) }
+fn main() -> i64 begin
+    let xs = [Light.Red]
+    match xs[0] begin
+        case Some(v): print(v)
+    end
+    return 0
+end

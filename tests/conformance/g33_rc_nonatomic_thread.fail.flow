@@ -1,0 +1,6 @@
+# #119 S1: --rc=nonatomic is rejected for a program that can run threads.
+fn main() -> i64 begin
+    let t = thread_spawn(|x: i64| x + 1, 1)
+    print(thread_wait(t))
+    return 0
+end

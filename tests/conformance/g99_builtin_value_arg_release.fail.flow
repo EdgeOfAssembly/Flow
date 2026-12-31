@@ -1,0 +1,4 @@
+fn main() -> i64 begin
+  let v = arg
+  return 0
+end

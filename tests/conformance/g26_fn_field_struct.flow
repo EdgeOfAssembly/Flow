@@ -1,0 +1,25 @@
+# #79: struct fields of fn type hold function pointers: named fns and lambdas as initializers,
+# calls through the field (h.f(x)), several signatures (i64, f64, str), field passed to a fn.
+fn add3(x: i64) -> i64 = x + 3
+fn mul(a: i64, b: i64) -> i64 = a * b
+fn half(x: f64) -> f64 = x / 2.0
+fn shout(s: str) -> str = s + "!"
+type Ops = struct { name: str, one: fn(i64) -> i64, two: fn(i64, i64) -> i64, h: fn(f64) -> f64, sh: fn(str) -> str }
+fn apply(o: Ops, v: i64) -> i64 begin
+    return o.one(v) + o.two(v, 2)
+end
+fn main() -> i64 begin
+    let o: Ops = Ops { name = "ops", one = add3, two = mul, h = half, sh = shout }
+    print(o.one(10))
+    print(o.two(6, 7))
+    print(o.h(5.0))
+    print(o.sh("hi"))
+    print(apply(o, 4))
+    let p: Ops = Ops { name = "p", one = |x| x + 100, two = |a, b| a - b, h = |x| x * 2.0, sh = |s| s + "?" }
+    print(p.one(1))
+    print(p.two(10, 3))
+    print(p.h(1.5))
+    print(p.sh("q"))
+    print(apply(p, 4))
+    return 0
+end

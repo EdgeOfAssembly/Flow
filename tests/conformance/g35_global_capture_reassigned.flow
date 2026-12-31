@@ -1,0 +1,22 @@
+# #104: a lambda made before a global is reassigned reads the current value, for
+# integer, string and fn globals; locals of the enclosing fn are still captured by value.
+let base: i64 = 10
+let label: str = "old"
+let op: fn(i64) -> i64 = |x: i64| x + 1
+fn main() -> i64 begin
+    let local: i64 = 100
+    let f = |x: i64| x + base + local
+    let name = |z: i64| label
+    let call_op = |x: i64| op(x)
+    print(f(1))
+    print(name(0))
+    print(call_op(5))
+    base = 20
+    label = "new"
+    op = |x: i64| x * 3
+    local = 200
+    print(f(1))
+    print(name(0))
+    print(call_op(5))
+    return 0
+end

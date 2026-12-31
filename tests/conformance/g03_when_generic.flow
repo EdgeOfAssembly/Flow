@@ -1,0 +1,21 @@
+# Audit G3, spec 06 show[T] example: typeof/is_* branches fold per instance, before type checking
+fn show[T](x: T) begin
+    when typeof(x) == "str" begin
+        print_str(x)
+    end
+    when is_number(x) begin
+        print(x)
+    end
+end
+fn need_num[T](x: T) begin
+    when not is_number(x) begin
+        compile_error("need_num wants a number")
+    end
+    print(x)
+end
+fn main() -> i64 begin
+    show(1)
+    show("a")
+    need_num(5)
+    return 0
+end

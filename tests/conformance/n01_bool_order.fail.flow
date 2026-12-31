@@ -1,0 +1,5 @@
+# Ordering operators are not defined for bool: must be rejected
+fn main() -> i64 begin
+    print(true < false)
+    return 0
+end

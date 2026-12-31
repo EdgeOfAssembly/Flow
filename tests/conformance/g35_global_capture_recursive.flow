@@ -1,0 +1,26 @@
+# #104: a lambda reads a module-level let directly (it is not captured by value), so a
+# lambda assigned to a global fn can call itself through that global.
+let fact: fn(i64) -> i64 = |n: i64| 0
+let fib: fn(i64) -> i64 = |n: i64| 0
+fn main() -> i64 begin
+    fact = |n: i64| begin
+        let r: i64 = 1
+        if n > 1 begin
+            r = n * fact(n - 1)
+        end
+        r
+    end
+    fib = |n: i64| begin
+        let r: i64 = n
+        if n > 1 begin
+            r = fib(n - 1) + fib(n - 2)
+        end
+        r
+    end
+    print(fact(5))
+    print(fact(1))
+    print(fib(10))
+    let g = fact
+    print(g(4))
+    return 0
+end

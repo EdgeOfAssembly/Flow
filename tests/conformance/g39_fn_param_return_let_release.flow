@@ -1,0 +1,10 @@
+fn main() -> i64 begin
+    let k = 5
+    let id = |f: fn(i64) -> i64| f
+    let g = id(|x: i64| x + k)
+    print(g(1))
+    let h: fn(i64) -> i64 = id(|x: i64| x * k)
+    print(h(2))
+    print(id(|x: i64| x - k)(7))
+    return 0
+end

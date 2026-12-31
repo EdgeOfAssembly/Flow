@@ -1,0 +1,6 @@
+# Safe-runtime 3b (Arch): a literal above INT64_MAX does not fit a signed side
+fn main() -> i64 begin
+    let a: i64 = 5
+    print(a == 18446744073709551615)
+    return 0
+end

@@ -1,0 +1,9 @@
+# #141 follow-up: two struct literals of different types for one unannotated param are a conflict.
+type P = struct { x: i64, y: f64 }
+type Q = struct { x: i64, y: f64 }
+fn main() -> i64 begin
+    let st = |a| a.x
+    print(st(P { x = 1, y = 0.5 }))
+    print(st(Q { x = 2, y = 0.5 }))
+    return 0
+end

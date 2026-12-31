@@ -1,0 +1,6 @@
+fn main() -> i64 begin
+    type A = matrix[3, 2]
+    let a: A
+    print(matrix_rows(a))
+    return 0
+end

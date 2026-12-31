@@ -1,0 +1,6 @@
+fn main() -> i64 begin
+  let f = |p: fn(f64) -> void| p(1.5)
+  let g = |h| h(print)
+  g(f)
+  return 0
+end

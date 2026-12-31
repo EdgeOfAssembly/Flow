@@ -1,0 +1,22 @@
+# #120 follow-up: a statement-expression block whose fn `let` comes from a call
+# (`let g = mk(k)`) and that yields it as its value transfers that closure to the
+# caller, which releases it (LSan-clean).
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x| x + k
+end
+alias val_fn = |k| begin
+    let g = mk(k)
+    g
+end
+fn apply(f: fn(i64) -> i64) -> i64 begin
+    return f(10)
+end
+fn main() -> i64 begin
+    print(apply(val_fn(1)))
+    let q: fn(i64) -> i64 = val_fn(7)
+    print(q(0))
+    for i in 0..3 begin
+        print(apply(val_fn(i)))
+    end
+    return 0
+end

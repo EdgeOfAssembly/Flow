@@ -1,0 +1,235 @@
+# Generic list helpers (mono) — stdlib 1.0 (F-073)
+# See docs/MONO_STDLIB.md
+#
+# Predicates and cmp return i64: 0/1 for preds; cmp <0 / 0 / >0 (qsort-style).
+# Equality helpers need element `==` (proven for i64 and str).
+
+fn head[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+
+fn last[T](xs: list[T]) -> T begin
+    let n = len(xs)
+    return xs[n - 1]
+end
+
+fn is_empty[T](xs: list[T]) -> i64 begin
+    if len(xs) == 0 begin
+        return 1
+    end
+    return 0
+end
+
+fn get_at[T](xs: list[T], i: i64) -> T begin
+    return xs[i]
+end
+
+fn second[T](xs: list[T]) -> T begin
+    return xs[1]
+end
+
+fn identity[T](x: T) -> T begin
+    return x
+end
+
+fn list_sum(xs: list[i64]) -> i64 begin
+    let s = 0
+    let i = 0
+    while i < len(xs) begin
+        s = s + xs[i]
+        i = i + 1
+    end
+    return s
+end
+
+# --- F-059: slice helpers ---
+
+fn first[T](xs: list[T]) -> T begin
+    return head(xs)
+end
+
+fn rest[T](xs: list[T]) -> list[T] begin
+    return xs[1..len(xs)]
+end
+
+fn take[T](xs: list[T], n: i64) -> list[T] begin
+    if n <= 0 begin
+        return xs[0..0]
+    end
+    if n >= len(xs) begin
+        return xs[0..len(xs)]
+    end
+    return xs[0..n]
+end
+
+fn drop[T](xs: list[T], n: i64) -> list[T] begin
+    if n <= 0 begin
+        return xs[0..len(xs)]
+    end
+    if n >= len(xs) begin
+        return xs[0..0]
+    end
+    return xs[n..len(xs)]
+end
+
+# --- F-073: mono search / reverse ---
+
+fn rev[T](xs: list[T]) -> list[T] begin
+    let out = xs[0..0]
+    let i = len(xs) - 1
+    while i >= 0 begin
+        out = out + [xs[i]]
+        i = i - 1
+    end
+    return out
+end
+
+fn contains[T](xs: list[T], needle: T) -> i64 begin
+    let i = 0
+    while i < len(xs) begin
+        if xs[i] == needle begin
+            return 1
+        end
+        i = i + 1
+    end
+    return 0
+end
+
+fn find_index[T](xs: list[T], needle: T) -> i64 begin
+    let i = 0
+    while i < len(xs) begin
+        if xs[i] == needle begin
+            return i
+        end
+        i = i + 1
+    end
+    return -1
+end
+
+# i64 sugars (compat with F-059 names)
+fn list_contains_i64(xs: list[i64], needle: i64) -> i64 begin
+    return contains[i64](xs, needle)
+end
+
+fn find_index_i64(xs: list[i64], needle: i64) -> i64 begin
+    return find_index[i64](xs, needle)
+end
+
+# --- F-073: HOF (pred / map / fold return i64 0/1 for preds) ---
+
+fn any[T](xs: list[T], pred: fn(T) -> i64) -> i64 begin
+    let i = 0
+    while i < len(xs) begin
+        if pred(xs[i]) != 0 begin
+            return 1
+        end
+        i = i + 1
+    end
+    return 0
+end
+
+fn all[T](xs: list[T], pred: fn(T) -> i64) -> i64 begin
+    let i = 0
+    while i < len(xs) begin
+        if pred(xs[i]) == 0 begin
+            return 0
+        end
+        i = i + 1
+    end
+    return 1
+end
+
+fn fold[T, U](xs: list[T], init: U, f: fn(U, T) -> U) -> U begin
+    let acc = init
+    let i = 0
+    while i < len(xs) begin
+        acc = f(acc, xs[i])
+        i = i + 1
+    end
+    return acc
+end
+
+fn map_list[T, U](xs: list[T], f: fn(T) -> U) -> list[U] begin
+    let n = len(xs)
+    if n == 0 begin
+        return xs[0..0]
+    end
+    let out = [f(xs[0])]
+    let i = 1
+    while i < n begin
+        out = out + [f(xs[i])]
+        i = i + 1
+    end
+    return out
+end
+
+fn filter_list[T](xs: list[T], pred: fn(T) -> i64) -> list[T] begin
+    let out = xs[0..0]
+    let i = 0
+    while i < len(xs) begin
+        if pred(xs[i]) != 0 begin
+            out = out + [xs[i]]
+        end
+        i = i + 1
+    end
+    return out
+end
+
+# --- F-073: sort_by (insertion sort, O(n²); returns new list) ---
+
+fn sort_by[T](xs: list[T], cmp: fn(T, T) -> i64) -> list[T] begin
+    let n = len(xs)
+    if n <= 1 begin
+        return xs[0..n]
+    end
+    let out = [xs[0]]
+    let i = 1
+    while i < n begin
+        let x = xs[i]
+        let j = 0
+        let placed = 0
+        let new_out = out[0..0]
+        while j < len(out) begin
+            if placed == 0 begin
+                if cmp(x, out[j]) < 0 begin
+                    new_out = new_out + [x]
+                    placed = 1
+                end
+            end
+            new_out = new_out + [out[j]]
+            j = j + 1
+        end
+        if placed == 0 begin
+            new_out = new_out + [x]
+        end
+        out = new_out
+        i = i + 1
+    end
+    return out
+end
+
+fn cmp_i64_asc(a: i64, b: i64) -> i64 begin
+    return a - b
+end
+
+fn sort_i64(xs: list[i64]) -> list[i64] begin
+    return sort_by[i64](xs, cmp_i64_asc)
+end
+
+# Non-trivial algo: sort ascending then drop consecutive duplicates
+fn unique_sorted_i64(xs: list[i64]) -> list[i64] begin
+    let s = sort_i64(xs)
+    let n = len(s)
+    if n == 0 begin
+        return s
+    end
+    let out = [s[0]]
+    let i = 1
+    while i < n begin
+        if s[i] != s[i - 1] begin
+            out = out + [s[i]]
+        end
+        i = i + 1
+    end
+    return out
+end

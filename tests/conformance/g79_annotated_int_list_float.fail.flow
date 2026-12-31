@@ -1,0 +1,5 @@
+fn main() -> i64 begin
+    let zs: list[i64] = [1.5]
+    print(zs[0])
+    return 0
+end

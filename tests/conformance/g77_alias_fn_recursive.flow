@@ -1,0 +1,53 @@
+# Recursive and mutually recursive function-type aliases must not loop
+# infinitely in signature comparison or semantic escape checking.
+type F = fn(F) -> i64
+type Step = fn(i64) -> Step
+type A = fn(B) -> i64
+type B = fn(A) -> i64
+type X = fn(X) -> i64
+type Y = fn(Y) -> i64
+
+fn self_fn(g: F) -> i64 begin
+    return 1
+end
+
+fn use_self(g: F) -> i64 begin
+    return g(g)
+end
+
+fn step_fn(n: i64) -> Step begin
+    return step_fn
+end
+
+fn fa(g: B) -> i64 begin
+    return 2
+end
+
+fn fb(g: A) -> i64 begin
+    return 3
+end
+
+fn fx(x: X) -> i64 begin
+    return 7
+end
+
+fn main() -> i64 begin
+    let h: F = self_fn
+    print(use_self(h))
+    print(h(self_fn))
+    print(self_fn(self_fn))
+
+    let s: Step = step_fn
+    let s1: Step = s(1)
+    let s2 = s1(2)
+    print(4)
+
+    let xa: A = fa
+    let yb: B = fb
+    print(xa(yb))
+    print(yb(xa))
+
+    let yx: Y = fx
+    print(yx(yx))
+    return 0
+end

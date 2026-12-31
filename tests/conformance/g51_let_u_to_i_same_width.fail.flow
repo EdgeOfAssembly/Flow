@@ -1,0 +1,16 @@
+# #100: unsigned to signed of the same width is not lossless.
+fn id(v: i64) -> i64 begin
+    return v
+end
+fn idu8(v: u8) -> u8 begin
+    return v
+end
+fn idu32(v: u32) -> u32 begin
+    return v
+end
+fn main() -> i64 begin
+    let u: u8 = idu8(5)
+    let x: i8 = u
+    print(x)
+    return 0
+end

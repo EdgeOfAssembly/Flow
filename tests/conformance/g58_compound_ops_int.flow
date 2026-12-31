@@ -1,0 +1,41 @@
+# #42: compound assignment with every arithmetic / bitwise / shift / rotate operator.
+fn main() -> i64 begin
+    let j = 10
+    j += 5
+    print(j)
+    j -= 3
+    print(j)
+    j *= 4
+    print(j)
+    j /= 5
+    print(j)
+    j %= 7
+    print(j)
+    let m = 12
+    m &= 10
+    print(m)
+    m |= 5
+    print(m)
+    m ^= 3
+    print(m)
+    m <<= 3
+    print(m)
+    m >>= 2
+    print(m)
+    m <<<= 2
+    print(m)
+    m >>>= 4
+    print(m)
+    let u: u8 = 200
+    u += 55
+    print(u)
+    let f = 1.5
+    f *= 3.0
+    f -= 0.5
+    f /= 2.0
+    print(f)
+    let g: f32 = 2.0f
+    g += 0.5f
+    print(g)
+    return 0
+end

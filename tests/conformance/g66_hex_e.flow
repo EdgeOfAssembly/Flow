@@ -1,0 +1,19 @@
+# Hex digits e/E are not a float exponent. Binary literals are rewritten as
+# hex by the lexer, so 0b11110 (0x1e) takes the same path.
+fn id(x) begin
+    return x
+end
+
+fn main() -> i64 begin
+    let y = 0x1e
+    print(y / 4)
+    print([0x1e, 2])
+    print(id(0xef) / 4)
+    let z = -0x1E
+    print(z / 4)
+    let b = 0b11110
+    print(b / 4)
+    print(-0x800000000000000E + 14)
+    print(1e3 / 4)
+    return 0
+end

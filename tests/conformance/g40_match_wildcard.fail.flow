@@ -1,0 +1,11 @@
+# #53: `case _:` is not a default arm; it is an unknown variant and a compile error
+# (it used to be accepted and never match).
+type Light = enum { Red, Green, Yellow }
+fn main() -> i64 begin
+    let l = Light.Green
+    match l begin
+        case Red: print_str("r")
+        case _: print_str("other")
+    end
+    return 0
+end

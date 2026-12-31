@@ -1,0 +1,1 @@
+^flow: division by zero in i64: 5 / 0 at .*g58_compound_div0_trap\.flow:6:[0-9]+

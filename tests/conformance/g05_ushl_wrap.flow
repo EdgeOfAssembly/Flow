@@ -1,0 +1,12 @@
+# Audit G5 (Arch 02:24 decision): unsigned shifts wrap (bits shifted out are dropped), no trap
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(idu(0x8000000000000001) << idu(1))
+    print(idu(0xff) << idu(60))
+    return 0
+end

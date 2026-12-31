@@ -1,0 +1,8 @@
+# Safe-runtime 3b (Arch): an f32 source is widened to double first; out of range traps in DEBUG
+fn main() -> i64 begin
+    let h: f32 = 3.75
+    print(cast[i32](h))
+    let big: f32 = 3.0e9
+    print(cast[i32](big))
+    return 0
+end

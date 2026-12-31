@@ -1,0 +1,8 @@
+# Audit G3: a non-constant when condition is a compile error (use if)
+fn main() -> i64 begin
+    let x = 1
+    when x == 1 begin
+        print(1)
+    end
+    return 0
+end

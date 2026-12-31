@@ -1,0 +1,8 @@
+// #119 S2: a list of only empty lists has no element type: an error with a hint, never a guessed i64.
+fn main() -> i64 begin
+    let ll = [[], []]
+    let x = ll[0]
+    ll[0] = [9]
+    print(len(x))
+    return 0
+end

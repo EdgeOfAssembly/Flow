@@ -1,0 +1,11 @@
+eq
+ne
+rev-eq
+lt
+le
+gt
+ge
+nl
+hex
+tilde
+rc=0

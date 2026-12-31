@@ -1,0 +1,12 @@
+# #159: `let e = xs[0]` knows its element enum A, so the error names A, not the B of the other arm.
+type A = enum { Red, Green }
+type B = enum { Blue, White }
+fn main() -> i64 begin
+    let xs = [A.Green]
+    let e = xs[0]
+    match e begin
+        case Purple: print_str("purple")
+        case Blue: print_str("blue")
+    end
+    return 0
+end

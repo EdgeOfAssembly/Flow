@@ -1,0 +1,11 @@
+# A '-> void' function must not return a non-void value (was invalid C).
+fn val() -> i64 begin
+    return 7
+end
+fn f() -> void begin
+    return val()
+end
+fn main() -> i64 begin
+    f()
+    return 0
+end

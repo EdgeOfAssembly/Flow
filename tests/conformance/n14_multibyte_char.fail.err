@@ -1,0 +1,1 @@
+a char literal must be one byte; 'ä' is 2 bytes in UTF-8, so use a string comparison

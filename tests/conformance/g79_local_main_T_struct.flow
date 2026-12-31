@@ -1,0 +1,7 @@
+type main_T = struct { x: i64 }
+fn main() -> i64 begin
+    type main_T = struct { y: f64 }
+    let a: main_T = main_T { y = 1.5 }
+    print(a.y)
+    return 0
+end

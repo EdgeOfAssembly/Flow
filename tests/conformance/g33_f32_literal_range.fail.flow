@@ -1,0 +1,6 @@
+# A float literal adopts f32 only if it fits (1e40 overflows f32).
+fn main() -> i64 begin
+    let y: f32 = 1e40
+    print(y)
+    return 0
+end

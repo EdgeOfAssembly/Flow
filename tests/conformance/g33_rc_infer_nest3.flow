@@ -1,0 +1,18 @@
+// #119 S2 (PR #162 review): three levels of inferred nesting: reads, stores and element swaps.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+fn main() -> i64 begin
+    let t = [[[1, 2], [3]], [[4], [5, 6]]]
+    let m = t[0]
+    let r = t[1][1]
+    t[0] = [[7]]
+    t[1][1] = [8, 8]
+    print(m[0][1])
+    print(r[1])
+    print(t[1][1][0])
+    let q = t[1]
+    t[1] = t[0]
+    t[0] = q
+    print(t[0][0][0])
+    print(t[1][0][0])
+    return 0
+end

@@ -1,0 +1,34 @@
+# #53: correct matches still compile and run: unit enums, payload binds, a payload variant
+# matched without a binding, nested matches and a match in a lambda body.
+type Light = enum { Red, Green, Yellow }
+type N = enum { F(f64), Z }
+fn name(l: Light) -> str begin
+    match l begin
+        case Red: return "red"
+        case Green: return "green"
+        case Yellow: return "yellow"
+    end
+    return "?"
+end
+fn main() -> i64 begin
+    print(name(Light.Red))
+    print(name(Light.Yellow))
+    let n = N.F(2.5)
+    match n begin
+        case F: print_str("f without bind")
+        case Z: print_str("z")
+    end
+    match n begin
+        case F(v): print(v * 2.0)
+        case Z: print_str("z")
+    end
+    let g = |x: N| begin
+        match x begin
+            case F(v): print(v)
+            case Z: print_str("z")
+        end
+        return 0
+    end
+    g(N.Z)
+    return 0
+end

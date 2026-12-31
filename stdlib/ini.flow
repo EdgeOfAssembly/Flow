@@ -1,0 +1,197 @@
+# ini.flow — INI 0.1 on scan (F-086)
+#
+#   import "ini.flow"
+#   let rows = ini_parse("# c\nname=flow\n[net]\nport=80\n")
+#
+# Lines are \n / \r\n. Blank lines skipped. A line whose first non-ws
+# byte is # or ; is a comment (rest of line dropped).
+# [section] until ]; keys after that use that name. Default section "".
+# key=value: trim ASCII ws from the key only; value is the rest of the
+# line after the first = (not trimmed) except one trailing \r.
+# No interpolation, quotes, or continuation lines.
+#
+# Bind `let src: str = s.src` before len/index/slice on Scan fields
+# (same class of bug as F-057 / L001). This module uses scan_peek/bump/span.
+
+import "scan.flow"
+
+type IniEntry = struct { section: str, key: str, value: str }
+
+fn ini_skip_ht(s: Scan) -> Scan begin
+    let go = 1
+    while go == 1 begin
+        let c = scan_peek(s)
+        if c == 32 or c == 9 begin
+            s = scan_bump(s)
+        end else begin
+            go = 0
+        end
+    end
+    return s
+end
+
+fn ini_eat_eol(s: Scan) -> Scan begin
+    let c = scan_peek(s)
+    if c == 13 begin
+        s = scan_bump(s)
+        if scan_peek(s) == 10 begin
+            s = scan_bump(s)
+        end
+        return s
+    end
+    if c == 10 begin
+        s = scan_bump(s)
+    end
+    return s
+end
+
+fn ini_skip_line(s: Scan) -> Scan begin
+    let go = 1
+    while go == 1 begin
+        if scan_eof(s) == 1 begin
+            go = 0
+        end else begin
+            let c = scan_peek(s)
+            if c == 10 or c == 13 begin
+                go = 0
+            end else begin
+                s = scan_bump(s)
+            end
+        end
+    end
+    return ini_eat_eol(s)
+end
+
+fn ini_trim_key(k: str) -> str begin
+    let n = len(k)
+    let a = 0
+    let b = n
+    let go = 1
+    while go == 1 begin
+        if a >= b begin
+            go = 0
+        end else begin
+            let c = k[a]
+            if c == 32 or c == 9 or c == 10 or c == 13 begin
+                a = a + 1
+            end else begin
+                go = 0
+            end
+        end
+    end
+    go = 1
+    while go == 1 begin
+        if a >= b begin
+            go = 0
+        end else begin
+            let c = k[b - 1]
+            if c == 32 or c == 9 or c == 10 or c == 13 begin
+                b = b - 1
+            end else begin
+                go = 0
+            end
+        end
+    end
+    if a >= b begin
+        return ""
+    end
+    return k[a..b]
+end
+
+fn ini_strip_cr(v: str) -> str begin
+    let n = len(v)
+    if n > 0 begin
+        if v[n - 1] == 13 begin
+            return v[0..n - 1]
+        end
+    end
+    return v
+end
+
+fn ini_parse(src: str) -> list[IniEntry] begin
+    let s = scan_new(src)
+    let section: str = ""
+    let out: list[IniEntry] = []
+    let go = 1
+    while go == 1 begin
+        if scan_eof(s) == 1 begin
+            go = 0
+        end else begin
+            s = ini_skip_ht(s)
+            if scan_eof(s) == 1 begin
+                go = 0
+            end else begin
+                let c = scan_peek(s)
+                if c == 10 or c == 13 begin
+                    s = ini_eat_eol(s)
+                end elseif c == 35 or c == 59 begin
+                    s = ini_skip_line(s)
+                end elseif c == 91 begin
+                    s = scan_bump(s)
+                    let start = s.pos
+                    let find = 1
+                    while find == 1 begin
+                        if scan_eof(s) == 1 begin
+                            find = 0
+                        end else begin
+                            let d = scan_peek(s)
+                            if d == 93 or d == 10 or d == 13 begin
+                                find = 0
+                            end else begin
+                                s = scan_bump(s)
+                            end
+                        end
+                    end
+                    section = scan_span(s, start)
+                    if scan_peek(s) == 93 begin
+                        s = scan_bump(s)
+                    end
+                    s = ini_skip_line(s)
+                end else begin
+                    let kstart = s.pos
+                    let find = 1
+                    let saw_eq = 0
+                    while find == 1 begin
+                        if scan_eof(s) == 1 begin
+                            find = 0
+                        end else begin
+                            let d = scan_peek(s)
+                            if d == 61 begin
+                                saw_eq = 1
+                                find = 0
+                            end elseif d == 10 or d == 13 begin
+                                find = 0
+                            end else begin
+                                s = scan_bump(s)
+                            end
+                        end
+                    end
+                    if saw_eq == 1 begin
+                        let key = ini_trim_key(scan_span(s, kstart))
+                        s = scan_bump(s)
+                        let vstart = s.pos
+                        let take = 1
+                        while take == 1 begin
+                            if scan_eof(s) == 1 begin
+                                take = 0
+                            end else begin
+                                let d = scan_peek(s)
+                                if d == 10 begin
+                                    take = 0
+                                end else begin
+                                    s = scan_bump(s)
+                                end
+                            end
+                        end
+                        let value = ini_strip_cr(scan_span(s, vstart))
+                        out = out + [IniEntry { section = section, key = key, value = value }]
+                        s = ini_eat_eol(s)
+                    end else begin
+                        s = ini_skip_line(s)
+                    end
+                end
+            end
+        end
+    end
+    return out
+end

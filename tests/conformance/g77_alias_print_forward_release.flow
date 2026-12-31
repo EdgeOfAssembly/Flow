@@ -1,0 +1,8 @@
+# A top-level alias declared after the function that uses it still
+# selects the printer.
+fn main() -> i64 begin
+    let p: fn(I) -> void = print
+    p(1.5)
+    return 0
+end
+type I = f64

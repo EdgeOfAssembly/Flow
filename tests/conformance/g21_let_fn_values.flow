@@ -1,0 +1,19 @@
+# Unannotated let from a lambda call, a function value call, a pipe and a
+# parameter keeps f64 (issue #46: unresolved types must not default to i64).
+fn dbl(v: f64) -> f64 = v * 2.0
+fn copy(x: f64) -> f64 begin
+    let v = x
+    return v * 2.0
+end
+fn main() -> i64 begin
+    let g = |v: f64| v * 3.0
+    let a = g(1.5)
+    let b = 2.25 |> dbl
+    let f = dbl
+    let d = f(1.25)
+    print(a)
+    print(b)
+    print(d)
+    print(copy(0.75))
+    return 0
+end

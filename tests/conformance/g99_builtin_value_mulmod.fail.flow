@@ -1,0 +1,4 @@
+fn main() -> i64 begin
+  let v = mulmod
+  return 0
+end

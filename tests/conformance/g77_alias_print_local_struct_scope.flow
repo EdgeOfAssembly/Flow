@@ -1,0 +1,12 @@
+fn make() -> i64 begin
+    type I = f64
+    type S = struct { f: fn(I) -> void }
+    let s = S { f = print }
+    s.f(1.5)
+    return 0
+end
+fn main() -> i64 begin
+    type I = i64
+    make()
+    return 0
+end

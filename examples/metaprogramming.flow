@@ -1,0 +1,58 @@
+# metaprogramming.flow — alias, when, pipe (Flow's power core)
+#
+# alias is fully hygienic, first-class, bidirectional metaprogramming —
+# nothing like the C preprocessor.
+#
+# Levels:
+#   1) Token-level  — rename keywords / delimiters (skins)
+#   2) AST-level    — bind names to typed lambdas / expressions
+# Combined with when (compile-time) and |> (pipe), you can reshape the language.
+
+# --- Token-level (or: import "skins/c_like.flow") ---
+alias def = fn
+alias { begin
+alias } end
+
+# --- AST-level: callable binding (type-checked, hygienic) ---
+alias trace = |msg: str| begin
+    when DEBUG begin
+        print(msg)
+    end
+    msg
+end
+
+# Type-name alias
+alias UserId = i32
+
+# --- Pipe + alias together ---
+def double(x: i32) -> i32 {
+    x * 2
+}
+
+def inc(x: i32) -> i32 {
+    x + 1
+}
+
+def pipeline(n: UserId) -> UserId {
+    n |> inc |> double |> inc
+}
+
+# --- when: zero-cost when false ---
+when DEBUG begin
+    def validate(n: i32) {
+        if n < 0 do print("negative")
+    }
+end
+
+# Overriding — last definition wins
+def original() = 1
+def original() = 2
+
+def main() {
+    when DEBUG begin
+        trace("debug build active")
+    end
+    let v = pipeline(10)
+    print(v)
+    print(original())
+}

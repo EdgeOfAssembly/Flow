@@ -1,0 +1,15 @@
+type I = f64
+type H = fn(fn(I) -> void) -> i64
+fn use(f: fn(I) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+fn callh(h: H) -> i64 begin
+    type I = i64
+    h(print)
+    return 0
+end
+fn main() -> i64 begin
+    callh(use)
+    return 0
+end

@@ -1,0 +1,24 @@
+# #119 S2: lists captured by closures stay alive while the closure can run;
+# rebinding the outer name does not free the captured list.
+fn adder(xs: list[i64]) -> fn(i64) -> i64 begin
+    return |i: i64| xs[i] + len(xs)
+end
+fn main() -> i64 begin
+    let xs = [10, 20, 30]
+    let g = |i: i64| begin
+        let ys: list[i64] = xs
+        ys[i]
+    end
+    print(g(1))
+    let h = adder([1, 2, 3, 4])
+    print(h(3))
+    let fs: list[fn(i64) -> i64] = [adder([5]), adder([6, 7])]
+    print(fs[0](0) + fs[1](1))
+    let s = 0
+    for k = 0 to 20 begin
+        let f = adder([k, k])
+        s = s + f(1)
+    end
+    print(s)
+    return 0
+end

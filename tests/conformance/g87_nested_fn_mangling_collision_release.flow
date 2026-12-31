@@ -1,0 +1,53 @@
+# Nested fns whose enclosing and own names join to the same text
+# (`a_b` + `c`, `a` + `b_c`) get distinct length-prefixed C names.
+fn a_b() -> i64 begin
+    fn c() -> i64 begin
+        return 1
+    end
+    return c()
+end
+fn a() -> i64 begin
+    fn b_c() -> i64 begin
+        return 2
+    end
+    return b_c()
+end
+fn g_h() -> i64 begin
+    fn k[T](v: T) -> i64 begin
+        return 3
+    end
+    return k(1)
+end
+fn g() -> i64 begin
+    fn h_k[T](v: T) -> i64 begin
+        return 4
+    end
+    return h_k(1)
+end
+fn p_q() -> i64 begin
+    fn r[T](v: T) -> i64 begin
+        return 5
+    end
+    fn r(v: i64) -> i64 begin
+        return v + 5
+    end
+    return r(0) + r(1)
+end
+fn p() -> i64 begin
+    fn q_r[T](v: T) -> i64 begin
+        return 6
+    end
+    fn q_r(v: i64) -> i64 begin
+        return v + 6
+    end
+    return q_r(0) + q_r(1)
+end
+fn main() -> i64 begin
+    print(a_b())
+    print(a())
+    print(g_h())
+    print(g())
+    print(p_q())
+    print(p())
+    return 0
+end

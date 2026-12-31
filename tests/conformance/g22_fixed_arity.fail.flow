@@ -1,0 +1,5 @@
+# f64_to_fixed takes exactly two arguments.
+fn main() -> i64 begin
+    print_str(f64_to_fixed(1.5))
+    return 0
+end

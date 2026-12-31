@@ -1,0 +1,35 @@
+# #156: the result of a call through a let-bound lambda takes the lambda's own return type in
+# every value position. A list or str result was typed i64 (gcc: C error, tcc: garbage).
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1, n + 2]
+end
+fn takel(x: list[i64]) begin
+    print(len(x))
+end
+fn takes(x: str) begin
+    print_str(x)
+end
+fn main() -> i64 begin
+    let f = |n: i64| mk(n)
+    let fu = |n| mk(n)
+    let s = |n: i64| "str"
+    let r = f(2)
+    print(len(r))
+    let ru = fu(3)
+    print(len(ru))
+    takel(f(2))
+    takel(fu(1))
+    let xs = [f(2), f(3)]
+    print(len(xs))
+    let g = |m: i64| f(m)
+    let gr = g(4)
+    print(len(gr))
+    takel(g(5))
+    let g2 = |m: i64| s(m)
+    let sr = g2(1)
+    print_str(sr)
+    takes(s(2))
+    takes(g2(3))
+    print_str(s(4))
+    return 0
+end

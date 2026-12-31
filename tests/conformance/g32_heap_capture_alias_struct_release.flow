@@ -1,0 +1,20 @@
+# (release build variant)
+# #109: heap-mode capture of a type alias of a struct that holds a list.
+# The closure keeps the list after the original binding is overwritten.
+type Box = struct { xs: list[i64] }
+type B = Box
+
+fn mk() -> fn(i64) -> i64 begin
+    let t: B = Box { xs = [10, 20, 30] }
+    return |i| t.xs[i]
+end
+
+fn main() -> i64 begin
+    let f = mk()
+    print(f(2))
+    let t: B = Box { xs = [10, 20, 30] }
+    let g = |i| t.xs[i]
+    t = Box { xs = [0, 0, 0] }
+    print(g(2))
+    return 0
+end

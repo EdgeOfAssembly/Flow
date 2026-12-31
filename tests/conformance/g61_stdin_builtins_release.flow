@@ -1,0 +1,26 @@
+# #43: read_stdin() and read_line() builtins returning ResultStr (without importing result_option.flow)
+fn read_first_line() -> ResultStr begin
+    let s = read_line()?
+    return ResultStr { ok = 1, value = s, err = 0 }
+end
+
+fn main() -> i64 begin
+    # Under conformance runner stdin is empty (/dev/null):
+    # read_stdin() returns ok=1, value="", err=0
+    let a = read_stdin()
+    print(a.ok)
+    print(len(a.value))
+    print(a.err)
+
+    # read_line() at clean EOF returns ok=0, value="", err=0
+    let b: ResultStr = read_line()
+    print(b.ok)
+    print(len(b.value))
+    print(b.err)
+
+    # `?` propagation on ResultStr
+    let c = read_first_line()
+    print(c.ok)
+    print(c.err)
+    return 0
+end

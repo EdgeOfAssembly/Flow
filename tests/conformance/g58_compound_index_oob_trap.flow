@@ -1,0 +1,9 @@
+# #42: list element compound assignment keeps the bounds check.
+fn main() -> i64 begin
+    print(1)
+    let xs = [1, 2]
+    let i = 5
+    xs[i] += 1
+    print(xs)
+    return 0
+end

@@ -1,0 +1,54 @@
+# #159: enums that share a variant name match correctly when the scrutinee's enum is known:
+# annotated locals, parameters, declared fn returns, annotated lists and list elements,
+# unannotated lists (element enum recorded), `let e = xs[i]` and `for v in xs`.
+type A = enum { X, Y }
+type B = enum { Y, Z }
+fn name_a(a: A) -> str begin
+    match a begin
+        case X: return "ax"
+        case Y: return "ay"
+    end
+    return "?"
+end
+fn name_b(b: B) -> str begin
+    match b begin
+        case Y: return "by"
+        case Z: return "bz"
+    end
+    return "?"
+end
+fn mk_b() -> B begin
+    return B.Z
+end
+fn main() -> i64 begin
+    print(name_a(A.Y))
+    print(name_b(B.Y))
+    print(name_b(mk_b()))
+    let xs = [B.Z, B.Y]
+    match xs[0] begin
+        case Y: print_str("y")
+        case Z: print_str("z")
+    end
+    let e = xs[1]
+    match e begin
+        case Y: print_str("ey")
+        case Z: print_str("ez")
+    end
+    for v in xs begin
+        match v begin
+            case Y: print_str("fy")
+            case Z: print_str("fz")
+        end
+    end
+    let ys: list[A] = [A.X, A.Y]
+    match ys[1] begin
+        case X: print_str("x")
+        case Y: print_str("ay2")
+    end
+    let b: B = B.Z
+    match b begin
+        case Y: print_str("y")
+        case Z: print_str("z3")
+    end
+    return 0
+end

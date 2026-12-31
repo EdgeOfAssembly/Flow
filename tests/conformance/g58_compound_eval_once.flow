@@ -1,0 +1,26 @@
+# #42: the target place is evaluated once, before the right-hand side.
+fn idx(v: i64) -> i64 begin
+    print("idx")
+    return v
+end
+fn bump(n: list[i64]) -> i64 begin
+    n[0] += 100
+    return 1
+end
+fn mk() -> list[i64] begin
+    print("mk")
+    return [1, 2]
+end
+fn main() -> i64 begin
+    let xs: list[i64] = [1, 2, 3]
+    xs[idx(1)] += 10
+    print(xs)
+    let ys: list[i64] = [1, 2, 3]
+    ys[idx(0)] += bump(ys)
+    print(ys)
+    mk()[1] += idx(1)
+    let x = 1
+    x += idx(5)
+    print(x)
+    return 0
+end

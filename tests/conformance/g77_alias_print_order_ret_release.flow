@@ -1,0 +1,11 @@
+type H = fn(f64) -> void
+fn main() -> i64 begin
+    type G = H
+    fn mk() -> G begin
+        return print
+    end
+    type H = fn(i64) -> void
+    let g = mk()
+    g(1.5)
+    return 0
+end

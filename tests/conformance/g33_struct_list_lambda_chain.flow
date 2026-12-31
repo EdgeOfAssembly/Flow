@@ -1,0 +1,41 @@
+type P = struct { x: i64, y: i64 }
+type Q = struct { p: P, k: i64 }
+fn mkq(a: i64) begin
+    return Q { p = P { x = a, y = a + 1 }, k = 7 }
+end
+fn inner(q: Q) begin
+    return q.p
+end
+fn first(xs: list[P]) begin
+    return xs[0]
+end
+fn pass(p: P) begin
+    return p
+end
+fn viaif(c: i64, a: P, b: P) begin
+    if c == 1 begin
+        return a
+    end
+    return b
+end
+fn main() -> i64 begin
+    let q = mkq(2)
+    let i = inner(q)
+    print(i.x + i.y)
+    let xs: list[P] = [P { x = 5, y = 6 }, P { x = 7, y = 8 }]
+    let f = first(xs)
+    print(f.y)
+    let g = pass(f)
+    let h = g
+    print(h.x + viaif(0, f, g).y)
+    let r = |p: P| p
+    let s = r(h)
+    print(s.x)
+    let w = |p: P| begin
+        let t = p
+        t
+    end
+    let z = w(h)
+    print(z.y)
+    return 0
+end

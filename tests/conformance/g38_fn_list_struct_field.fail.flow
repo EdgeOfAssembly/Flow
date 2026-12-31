@@ -1,0 +1,6 @@
+type H = struct { fs: list[fn(i64) -> i64] }
+fn main() -> i64 begin
+    let h = H { fs = [|x: i64| x + 1, |y: f64| y + 0.5] }
+    print(h.fs[1](1))
+    return 0
+end

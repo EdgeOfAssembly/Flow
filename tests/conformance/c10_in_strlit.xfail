@@ -1,0 +1,1 @@
+code bug or spec clarification: 'x in "literal"' substring check is a parse error; works only with a str variable on the right.

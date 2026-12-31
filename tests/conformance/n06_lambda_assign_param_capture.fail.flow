@@ -1,0 +1,15 @@
+# issue #62: a parameter of the enclosing function is captured too, also from a
+# nested block inside the lambda body.
+fn scaled(xs: list[i64], factor: i64) -> list[i64] begin
+    return map(xs, |x| begin
+        if x < 0 begin
+            factor = 0
+        end
+        x * factor
+    end)
+end
+
+fn main() -> i64 begin
+    print(len(scaled([1, 2], 3)))
+    return 0
+end

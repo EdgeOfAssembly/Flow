@@ -1,0 +1,10 @@
+# (release build variant)
+# #109: a type alias of str is a FlowStr, not int64_t, even without a
+# closure (a single-letter alias used to lower to a generic parameter).
+type S = str
+
+fn main() -> i64 begin
+    let t: S = "ab" + "cd"
+    print(t)
+    return 0
+end

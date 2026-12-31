@@ -1,0 +1,53 @@
+# Result & Option demo — struct-only (docs/RESULT_OPTION.md)
+import "result_option.flow"
+
+fn parse_digit(c: i64) -> ResultI64 begin
+    if c >= 0 and c <= 9 begin
+        return ResultI64 { ok = 1, value = c, err = 0 }
+    end
+    return ResultI64 { ok = 0, value = 0, err = 1 }
+end
+
+fn first_positive(xs: list[i64]) -> OptionI64 begin
+    let i = 0
+    let n = len(xs)
+    while i < n begin
+        let v = xs[i]
+        if v > 0 begin
+            return OptionI64 { ok = 1, value = v }
+        end
+        i = i + 1
+    end
+    return OptionI64 { ok = 0, value = 0 }
+end
+
+fn demo() begin
+    let r = parse_digit(7)
+    if r.ok != 0 begin
+        print(r.value)
+    end else begin
+        print(r.err)
+    end
+
+    let bad = parse_digit(99)
+    if bad.ok != 0 begin
+        print(bad.value)
+    end else begin
+        print(bad.err)
+    end
+
+    let o = first_positive([-1, -2, 5, 9])
+    if o.ok != 0 begin
+        print(o.value)
+    end else begin
+        print(0)
+    end
+
+    let empty = first_positive([-3, -4])
+    if empty.ok != 0 begin
+        print(empty.value)
+    end else begin
+        print(42)
+    end
+    return 0
+end

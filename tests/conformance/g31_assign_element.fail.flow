@@ -1,0 +1,6 @@
+# Element assignment uses the list element type for literal-fit.
+fn main() -> i64 begin
+    let xs: list[u8] = [0, 1]
+    xs[0] = 300
+    return 0
+end

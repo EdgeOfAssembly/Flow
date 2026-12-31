@@ -1,0 +1,6 @@
+fn main() -> i64 begin
+    let b: i64[3] = [5, 6, 7]
+    let c = map(b, |x| x * 2)
+    print(c)
+    return 0
+end

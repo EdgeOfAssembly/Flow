@@ -1,0 +1,34 @@
+# variables.flow — let with type annotations, default init, literals
+
+# Integer types with explicit annotations
+let count: i32 = 42
+let big: i64 = 1000000
+let unsigned: u64 = 0
+
+# Floating-point types
+let pi: f64 = 3.14159
+let half: f32 = 0.5
+
+# Scientific notation (v1.0)
+let avogadro = 6.022e23
+let tiny = 1.5e-3
+let big_exp = 1e10
+let neg_exp = -2.5E-10
+
+# Boolean literals
+let flag: bool = true
+let done: bool = false
+
+# String literals with escape sequences
+let greeting: str = "Hello, World!"
+let multiline = "Line one\n" + "Line two\n" + "Line three"
+
+# Default initialization — no explicit value needed
+let default_int: i64        # defaults to 0
+let default_float: f64      # defaults to 0.0
+let default_bool: bool      # defaults to false
+let default_str: str        # defaults to "" (empty string)
+
+# Reassignment (let is immutable by convention, but variables are mutable)
+let counter = 0
+counter = counter + 1

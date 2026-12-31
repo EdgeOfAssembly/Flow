@@ -1,0 +1,38 @@
+# #125: a cast of a temporary list[fn] iterable is itself a temporary; the loop
+# releases it at loop end, on break and on early return. A cast of a named list
+# only borrows it (LSan-clean).
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn build() -> list[fn(i64) -> i64] begin
+    return [scaler(4), scaler(5), scaler(6)]
+end
+fn brk() -> i64 begin
+    let t: i64 = 0
+    for f in cast[list[fn(i64) -> i64]](build()) begin
+        t = t + f(1)
+        break
+    end
+    return t
+end
+fn early() -> i64 begin
+    for f in cast[list[fn(i64) -> i64]](build()) begin
+        return f(2)
+    end
+    return 0
+end
+fn main() -> i64 begin
+    for f in cast[list[fn(i64) -> i64]](build()) begin
+        print(f(1))
+    end
+    print(brk())
+    print(early())
+    let fs: list[fn(i64) -> i64] = build()
+    let s: i64 = 0
+    for f in cast[list[fn(i64) -> i64]](fs) begin
+        s = s + f(1)
+    end
+    print(s)
+    print(fs[2](1))
+    return 0
+end

@@ -1,0 +1,4 @@
+# Issue #92 addendum: script-mode top-level let not used by any fn is a local of implicit main.
+let n = 3
+let f = |x| x + n
+print(f(1))

@@ -1,0 +1,21 @@
+# issue #57 / spec 03 sec:lambdas: a lambda body may call any top-level fn,
+# including one declared after the lambda's enclosing function.
+fn double_it(x: i64) -> i64 = x * 2
+
+fn main() -> i64 begin
+    let f = |x| double_it(x) + 1
+    print_str(i64_to_str(f(20)))
+    let g = |x| label(x)
+    print_str(g(7))
+    let ys = map([1, 2, 3], |x| double_it(x))
+    print_str(i64_to_str(ys[0] + ys[1] + ys[2]))
+    let odd = filter([1, 2, 3, 4, 5], |x| is_odd(x))
+    print_str(i64_to_str(len(odd)))
+    let rs = parallel_for(0, 4, |i| double_it(i), 2)
+    print_str(i64_to_str(rs[3]))
+    return 0
+end
+
+fn label(x: i64) -> str = "n=" + i64_to_str(x)
+
+fn is_odd(x: i64) -> bool = x % 2 == 1

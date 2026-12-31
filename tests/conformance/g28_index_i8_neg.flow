@@ -1,0 +1,32 @@
+# #91: narrow signed elements keep their sign and width (i8 -128, i16, i32 min).
+type S = struct { v: list[i8] }
+fn small() -> list[i8] begin
+    return [-5, -128, 127]
+end
+fn wide() -> list[list[i16]] begin
+    return [[-300, 300], [-32768, 32767]]
+end
+fn main() -> i64 begin
+    let a = small()[0]
+    print(a)
+    print(a + 100)
+    let b = small()[1]
+    print(b == -128)
+    print(b + 127)
+    let xs: list[i8] = [-5, -128, 127]
+    let c = xs[1]
+    print(c + 1)
+    let s = S { v = [-128] }
+    let d = s.v[0]
+    print(d + 1)
+    let e = wide()[1][0]
+    print(e == -32768)
+    print(e + 1)
+    let ys: list[i32] = [-2147483648, 2147483647]
+    let f = ys[0]
+    print(f == -2147483648)
+    for q in small() begin
+        print(q)
+    end
+    return 0
+end

@@ -1,0 +1,8 @@
+type S = struct { f: list[u8] }
+fn main() -> i64 begin
+    let s: S = S { f = [1, 2] }
+    let z: i64 = 300
+    s.f[0] = z
+    print(s.f)
+    return 0
+end

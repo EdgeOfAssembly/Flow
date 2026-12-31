@@ -1,0 +1,11 @@
+# Conflicting list element classes across return paths of an unannotated fn.
+fn r(a: f64, n: i64) begin
+    if n > 0 begin
+        return [a]
+    end
+    return [n]
+end
+fn main() -> i64 begin
+    print(r(1.5, 1)[0])
+    return 0
+end

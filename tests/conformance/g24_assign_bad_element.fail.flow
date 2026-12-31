@@ -1,0 +1,6 @@
+# Issue #66: element assignment is checked against the list element type.
+fn main() -> i64 begin
+    let xs: list[i64] = [1, 2, 3]
+    xs[0] = "text"
+    return 0
+end

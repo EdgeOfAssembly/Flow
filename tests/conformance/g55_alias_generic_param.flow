@@ -1,0 +1,24 @@
+# #20 S10: an alias param typed with a generic name (|x: T|) takes the
+# argument's type; a declared single-letter user type T stays concrete.
+type T = struct { a: i64 }
+
+alias show_any = |x: V| x
+alias ident = |x: U| x
+alias field = |x: T| print(x.a)
+alias show = |v: i64| print(v)
+
+fn g[T](v: T) -> i64 begin
+    alias inner = |x: T| 1
+    return inner(v)
+end
+
+fn main() -> i64 begin
+    print(ident(3))
+    print_str(ident("q"))
+    print_str(show_any("any"))
+    field(T { a = 4 })
+    show(2)
+    print(g("s"))
+    print(g(7))
+    return 0
+end

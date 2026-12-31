@@ -1,0 +1,6 @@
+# Assignment of a negative literal to u64 is a compile error (same as let d: u64 = -1).
+fn main() -> i64 begin
+    let u: u64 = 0
+    u = -1
+    return 0
+end

@@ -1,0 +1,26 @@
+# Reading a field off a returned struct with RC fields releases the temporary struct.
+type S = struct { n: i64 }
+type W = struct { tag: i64, l: list[S] }
+
+fn mkw(v: i64) -> W begin
+    let s = S { n = v }
+    let xs = [s]
+    return W { tag = v + 1, l = xs }
+end
+
+fn main() -> i64 begin
+    # Indexing a list field off a returned struct must not leak the list
+    print(mkw(42).l[0].n)
+
+    # Reading a scalar field off a returned struct with a list field must not leak
+    print(mkw(10).tag)
+
+    # Binding the list field to a local retains and releases cleanly
+    let xs = mkw(99).l
+    print(xs[0].n)
+
+    # Reading .len off the list field
+    print(mkw(7).l.len)
+
+    return 0
+end

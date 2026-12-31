@@ -1,0 +1,12 @@
+# A type alias declared inside an inner block does not rewrite an outer
+# binding's annotation when assigning or calling print through it.
+type I = i64
+fn main() -> i64 begin
+    let p: fn(I) -> void = print
+    begin
+        type I = f64
+        p = print
+        p(7)
+    end
+    return 0
+end

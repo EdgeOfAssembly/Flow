@@ -1,0 +1,134 @@
+# #147: list[f32] / list[u8] elements reach map/filter lambdas as float / uint8_t,
+# inline and by name; print(list) prints elements with their declared type.
+fn dbl(a: f32) -> f32 begin
+    return a * 2.0
+end
+fn over1(a: f32) -> bool begin
+    return a > 1.0
+end
+fn dec(a: u8) -> u8 begin
+    return a - 1
+end
+fn big(a: u8) -> bool begin
+    return a > 5
+end
+fn f64_to_f32(x: f64) -> f32 begin
+    return 0.1f
+end
+fn i64_to_u8(x: i64) -> u8 begin
+    return cast[u8](x)
+end
+fn main() -> i64 begin
+    let l: list[f32] = [1.5, 0.1, 3.0]
+    let b: list[u8] = [1, 7, 255]
+    print(l)
+    print(b)
+    let pt1 = [1.5, 2.5]
+    print(pt1)
+    let pt2 = [1, 2, 3]
+    print(pt2)
+    let pt3 = map(l, |a: f32| a * 2.0)
+    print(pt3)
+    let pt4 = map(l, dbl)
+    print(pt4)
+    let g = |a: f32| a - 1.0
+    let pt5 = map(l, g)
+    print(pt5)
+    let pt6 = map(l, |a| a * 2.0)
+    print(pt6)
+    let pt7 = l |> map(|a: f32| a * 2.0)
+    print(pt7)
+    let pt8 = l.map(dbl)
+    print(pt8)
+    let m: list[f32] = map(l, dbl)
+    print(m)
+    let pt9 = filter(l, |a: f32| a > 1.0)
+    print(pt9)
+    let pt10 = filter(l, over1)
+    print(pt10)
+    let pt11 = l |> filter(|a: f32| a > 1.0)
+    print(pt11)
+    let pt12: list[bool] = map(l, |a: f32| a > 1.0)
+    print(pt12)
+    let pt13 = map(b, |a: u8| a - 1)
+    print(pt13)
+    let pt14 = map(b, dec)
+    print(pt14)
+    let n = map(b, |a: u8| a + 0)
+    print(n)
+    let pt15 = b.map(dec)
+    print(pt15)
+    let pt16 = map(b, |a: u8| i64_to_str(a))
+    print(pt16)
+    let pt17 = filter(b, |a: u8| a > 5)
+    print(pt17)
+    let pt18 = filter(b, big)
+    print(pt18)
+    let pt19 = b.filter(big)
+    print(pt19)
+    let e: list[f32] = []
+    print(e)
+    let z: list[f32] = [0.0, -0.0, 0.5]
+    print(z)
+    # #147 follow-up: unannotated let of a map/filter result keeps f32 / u8
+    let um = map(l, dbl)
+    print(um)
+    let um2 = l |> map(|a: f32| a * 2.0)
+    print(um2)
+    let um3 = l.map(dbl)
+    print(um3)
+    let uf = filter(l, over1)
+    print(uf)
+    let uf2 = l |> filter(|a: f32| a > 1.0)
+    print(uf2)
+    let uf3 = l.filter(over1)
+    print(uf3)
+    let un = map(b, dec)
+    print(un)
+    let un2 = b.map(dec)
+    print(un2)
+    let ug = filter(b, big)
+    print(ug)
+    let ug2 = b |> filter(|a: u8| a > 5)
+    print(ug2)
+    let ug3 = b.filter(big)
+    print(ug3)
+    print(um[1])
+    # #165 review: wide-input -> f32 / u8 output and narrow-input -> wider output
+    let ds: list[f64] = [1.25, 2.5]
+    let wm1 = map(ds, |x: f64| 0.5f)
+    print(wm1)
+    let wm1b = map(ds, f64_to_f32)
+    print(wm1b)
+    let is: list[i64] = [1, 2]
+    let wm2 = map(is, |x: i64| 0.5f)
+    print(wm2)
+    let ss: list[str] = ["a", "bb"]
+    let wm3 = map(ss, |s: str| 1.25f)
+    print(wm3)
+    let wu1 = map(ds, |x: f64| cast[u8](x))
+    print(wu1)
+    let wu2 = map(is, |x: i64| cast[u8](x))
+    print(wu2)
+    let wu2b = map(is, i64_to_u8)
+    print(wu2b)
+    let wu3 = map(ss, |s: str| cast[u8](len(s)))
+    print(wu3)
+    let fs: list[f32] = [1.5f, 2.5f]
+    let wk1 = map(fs, |x: f32| 10)
+    print(wk1)
+    let wg = |x: f32| 10
+    let wk2 = map(fs, wg)
+    print(wk2)
+    let pt20 = map(fs, |x: f32| 10)
+    print(pt20)
+    let wk3 = map(fs, |x: f32| cast[i64](x))
+    print(wk3)
+    let wb1 = map(b, |x: u8| cast[i64](x) + 1000)
+    print(wb1)
+    let wb2 = map(b, |x: u8| 1.5)
+    print(wb2)
+    let wb3 = map(b, |x: u8| 0.1f)
+    print(wb3)
+    return 0
+end

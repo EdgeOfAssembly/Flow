@@ -1,0 +1,6 @@
+# #50: s / M is not defined
+fn main() -> i64 begin
+    let A: matrix = matrix[[1.0, 2.0]]
+    let X = 2.0 / A
+    return 0
+end

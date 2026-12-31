@@ -1,0 +1,16 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# issue #58: `return factory()` forwards an owned closure.
+fn factory(n: i64) -> fn(i64) -> i64 begin
+    return |x| x + n
+end
+
+fn wrapper() -> fn(i64) -> i64 begin
+    return factory(3)
+end
+
+fn main() -> i64 begin
+    let f = wrapper()
+    print(f(10))
+    print(wrapper()(20))
+    return 0
+end

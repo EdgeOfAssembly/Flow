@@ -1,0 +1,97 @@
+# csv.flow — RFC-ish CSV 0.1 on scan (F-085)
+#
+#   import "csv.flow"
+#   let rows = csv_parse("a,b\nc,d")
+#
+# Comma fields; records end on \n or \r\n. Unquoted fields are not trimmed.
+# Quoted fields: "..." with "" → one ". No multi-line quoted records: a
+# CR/LF inside quotes ends the field (newline is left for the record).
+# Empty src → 0 rows. Trailing newline does not invent an extra empty row.
+#
+# Uses scan peek/bump/span/take_lit. Bind `let src: str = s.src` before
+# any len/index on the cursor (L001 / scan.flow). This file copies bytes
+# via scan_span only.
+
+import "scan.flow"
+
+fn csv_eat_nl(s: Scan) -> Scan begin
+    if scan_starts(s, "\r\n") == 1 begin
+        return scan_take_lit(s, "\r\n")
+    end
+    if scan_starts(s, "\r") == 1 begin
+        return scan_take_lit(s, "\r")
+    end
+    if scan_starts(s, "\n") == 1 begin
+        return scan_take_lit(s, "\n")
+    end
+    return s
+end
+
+fn csv_parse(src: str) -> list[list[str]] begin
+    let rows: list[list[str]] = []
+    let s = scan_new(src)
+    if scan_eof(s) == 1 begin
+        return rows
+    end
+    let more = 1
+    while more == 1 begin
+        let row: list[str] = []
+        let rec = 1
+        while rec == 1 begin
+            let field = ""
+            if scan_starts(s, "\"") == 1 begin
+                s = scan_take_lit(s, "\"")
+                let qgo = 1
+                while qgo == 1 begin
+                    if scan_eof(s) == 1 begin
+                        qgo = 0
+                    end else begin
+                        if scan_starts(s, "\n") == 1 or scan_starts(s, "\r") == 1 begin
+                            qgo = 0
+                        end else begin
+                            if scan_starts(s, "\"\"") == 1 begin
+                                let q0 = s.pos
+                                s = scan_bump(s)
+                                field = field + scan_span(s, q0)
+                                s = scan_take_lit(s, "\"")
+                            end else begin
+                                if scan_starts(s, "\"") == 1 begin
+                                    s = scan_take_lit(s, "\"")
+                                    qgo = 0
+                                end else begin
+                                    let b0 = s.pos
+                                    s = scan_bump(s)
+                                    field = field + scan_span(s, b0)
+                                end
+                            end
+                        end
+                    end
+                end
+            end else begin
+                let start = s.pos
+                let ugo = 1
+                while ugo == 1 begin
+                    let c = scan_peek(s)
+                    if c == -1 or c == 44 or c == 10 or c == 13 begin
+                        ugo = 0
+                    end else begin
+                        s = scan_bump(s)
+                    end
+                end
+                field = scan_span(s, start)
+            end
+            row = row + [field]
+            if scan_starts(s, ",") == 1 begin
+                s = scan_take_lit(s, ",")
+            end else begin
+                rec = 0
+                s = csv_eat_nl(s)
+            end
+        end
+        rows = rows + [row]
+        if scan_eof(s) == 1 begin
+            more = 0
+        end
+    end
+    return rows
+end

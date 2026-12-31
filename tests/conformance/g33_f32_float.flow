@@ -1,0 +1,27 @@
+# f32 is C float: f suffix infers f32, literals adopt f32, f32 libm, list[f32], f32 lambdas;
+# 16777216.0 + 1.0 stays 16777216.0 (f32 arithmetic, FLT_EVAL_METHOD 0 on gcc and tcc).
+type P = struct { x: f32 }
+fn half(a: f32) -> f32 begin
+    return a / 2.0
+end
+fn main() -> i64 begin
+    let a: f32 = 16777216.0
+    print(a + 1.0)
+    let y: f32 = 1.1
+    print(y)
+    let z = 1.1f
+    print(z)
+    let p = P { x = 0.1 }
+    print(p.x)
+    print(half(3.0))
+    let l: list[f32] = [1.5, 0.1]
+    print(l[1])
+    let c = |q: f32| q * 2.0
+    print(c(1.1))
+    print(sqrt(a))
+    print(sqrt(2.0))
+    let w: f64 = a
+    print(w + 0.1)
+    print(cast[f32](w) * 2.0)
+    return 0
+end

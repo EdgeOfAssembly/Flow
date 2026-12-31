@@ -1,0 +1,70 @@
+# #115 review: `for f in build()` owns the temporary list[fn] the call returns.
+# It is released when the loop ends, and also on break, continue and early return
+# (LSan-clean). A named list (`for f in fs`) is not released by the loop.
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn build() -> list[fn(i64) -> i64] begin
+    return [scaler(4), scaler(5), scaler(6)]
+end
+fn brk() -> i64 begin
+    let t: i64 = 0
+    for f in build() begin
+        if f(1) == 5 begin
+            break
+        end
+        t = t + f(1)
+    end
+    return t
+end
+fn cont() -> i64 begin
+    let t: i64 = 0
+    for f in build() begin
+        if f(1) == 5 begin
+            continue
+        end
+        t = t + f(1)
+    end
+    return t
+end
+fn early() -> i64 begin
+    for f in build() begin
+        if f(1) == 5 begin
+            return f(2)
+        end
+    end
+    return 0
+end
+fn nested() -> i64 begin
+    let t: i64 = 0
+    for f in build() begin
+        for g in build() begin
+            t = t + g(1)
+            break
+        end
+        if f(1) == 4 begin
+            break
+        end
+    end
+    for i in 0..3 begin
+        for f in build() begin
+            t = t + f(1)
+        end
+    end
+    return t
+end
+fn main() -> i64 begin
+    print(brk())
+    print(cont())
+    print(early())
+    print(nested())
+    let fs: list[fn(i64) -> i64] = build()
+    let s: i64 = 0
+    for f in fs begin
+        s = s + f(1)
+        break
+    end
+    print(s)
+    print(fs[1](1))
+    return 0
+end

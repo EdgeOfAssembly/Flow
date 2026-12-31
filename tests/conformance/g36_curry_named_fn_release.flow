@@ -1,0 +1,25 @@
+# #103: curried fns returned from named fns (3 and 4 levels, i64, f64 and mixed), with captured locals of the named fn and partial application kept in lets.
+fn add3(a: i64) -> fn(i64) -> fn(i64) -> i64 begin
+    return |b: i64| |c: i64| a + b + c
+end
+fn mul4(a: f64) -> fn(f64) -> fn(f64) -> fn(f64) -> f64 begin
+    return |b: f64| |c: f64| |d: f64| a * b * c * d
+end
+fn mixed(a: i64) -> fn(f64) -> fn(i64) -> f64 begin
+    return |b: f64| |c: i64| a * b + c
+end
+fn main() -> i64 begin
+    print(add3(1)(2)(3))
+    let p = add3(10)
+    let q = p(20)
+    print(q(30))
+    print(q(1))
+    print(mul4(1.5)(2.0)(3.0)(4.0))
+    let m = mul4(2.0)(3.0)
+    print(m(1.0)(0.5))
+    print(mixed(2)(1.5)(3))
+    let mm = mixed(3)(0.5)
+    print(mm(1))
+    print(mm(2))
+    return 0
+end

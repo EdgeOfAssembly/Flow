@@ -1,0 +1,16 @@
+type P = struct { x: i64, y: f64 }
+type E = enum { W(P), N }
+fn main() -> i64 begin
+    let e = E.W(P { x = 3, y = 1.5 })
+    let x = P { x = 7, y = 0.5 }
+    let f = |k: i64| x.x + k
+    print(f(1))
+    match e begin
+        case W(x): begin
+            let g = |k: i64| x.y * 2.0
+            print(g(0))
+        end
+        case N: print(0)
+    end
+    return 0
+end

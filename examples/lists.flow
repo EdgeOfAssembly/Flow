@@ -1,0 +1,34 @@
+# lists.flow — list literals, indexing, slicing, len
+
+# List literals
+let nums = [1, 2, 3, 4, 5]
+let empty: list[i32] = []
+let strings = ["alpha", "beta", "gamma"]
+
+# Indexing — zero-based
+let first = nums[0]          # 1
+let last = nums[4]           # 5
+
+# Slicing with .. (half-open: [start..end))
+let first_two = nums[0..2]   # [1, 2]
+let from_one = nums[1..]     # [2, 3, 4, 5]
+let to_three = nums[..3]     # [1, 2, 3]
+let all = nums[..]            # [1, 2, 3, 4, 5]
+
+# len function
+let count = len(nums)         # 5
+
+# Nested lists
+let matrix = [[1, 2], [3, 4], [5, 6]]
+let row0 = matrix[0]          # [1, 2]
+let elem = matrix[1][0]       # 3
+
+# List concatenation (via + if supported, or via helpers)
+# In v1.0, list concatenation uses stdlib helpers
+
+# List modification via set_at (functional style)
+let updated = set_at(nums, 0, 99)   # [99, 2, 3, 4, 5]
+# nums is unchanged
+
+# range helper
+let zero_to_nine = range(0, 10)     # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

@@ -1,0 +1,21 @@
+# libm builtins (issue #47): integer arguments convert as in C; results are f64
+# (inferred by `let` without annotation, usable in f64 arithmetic).
+fn main() -> i64 begin
+    let a = floor(7)
+    let b = sqrt(16)
+    let c = pow(2, 10)
+    let d = fmod(10, 4)
+    let k: i64 = 5
+    let e = sin(k - 5)
+    let h = atan2(0, 1)
+    print_str(f64_to_str(a / 2.0))
+    print_str(f64_to_str(b / 8.0))
+    print_str(f64_to_str(c / 3.0 * 3.0))
+    print_str(f64_to_str(d + 0.5))
+    print_str(f64_to_str(e + 0.25))
+    print_str(f64_to_str(h))
+    print_str(f64_to_str(floor(2.7) + 0.5))
+    print_str(f64_to_str(ceil(2.1) * 1.5))
+    print_str(f64_to_str(round(0.5) + round(1.5) + round(2.5)))
+    return 0
+end

@@ -1,0 +1,55 @@
+# https.flow — TLS client surface (F-071)
+#
+# Backend-agnostic: Flow only sees tls_connect/send/recv/close.
+# Default emit backend is OpenSSL; swap by reimplementing flow_tls_be_*
+# in emit_tls.c (GnuTLS, mbedTLS, …) without changing this module.
+#
+# Ownership (success-only transfer):
+#   - On success: session owns tcp; caller must NOT tcp_close(conn).
+#                 tls_close frees TLS + TCP.
+#   - On failure (NULL): caller still owns tcp and MUST tcp_close(conn).
+#
+# Security: TLS 1.2+, server certificate verified against the system trust
+# store (SSL_CERT_FILE / SSL_CERT_DIR override) and `sni` checked as the
+# hostname / IP. FLOW_TLS_INSECURE=1 disables the checks (warns; tests only).
+# SIGPIPE disposition is never changed: TLS writes use send(MSG_NOSIGNAL),
+# so a closed peer gives tls_send == -1. Trailing dot in sni is ignored.
+# tls_recv keeps data received before an error; check tls_status.
+# After a fatal error the session is dead: send/recv return -1 at once.
+# A read timeout (tls_status -3) is not fatal: the program may read again.
+#
+# Usage:
+#   import "https.flow"
+#   let c = tcp_connect("example.com", 443)
+#   let t = tls_connect(c, "example.com")   # SNI
+#   if t == 0 begin
+#       print(tcp_close(c))   # still own c on fail
+#       return 1
+#   end
+#   print_str(tls_recv(t, 1048576))
+#   print(tls_close(t))       # closes TCP too
+
+fn tls_connect(tcp: rawptr, sni: str) -> rawptr
+    # Handshake + SNI + cert/hostname verify. Success → owns tcp.
+    # Fail (NULL, reason on stderr) → caller still owns tcp.
+
+fn tls_send(tls: rawptr, data: str) -> i64
+    # All bytes written or -1 (closed peer / timeout).
+
+fn tls_recv(tls: rawptr, max_n: i64) -> str
+    # Read until close_notify or max_n (cap 16 MiB). On error, timeout or
+    # truncation (EOF without close_notify) returns the bytes received so far;
+    # check tls_status.
+
+fn tls_status(tls: rawptr) -> i64
+    # Outcome of the last tls_send / tls_recv on this session:
+    #   0 ok (clean close_notify or max_n reached), -1 error,
+    #  -2 truncated (peer closed without close_notify), -3 timeout.
+    #  NULL session -> -1.
+
+fn tls_close(tls: rawptr) -> i64
+    # Shutdown TLS + close owned TCP; 1 ok.
+
+fn tls_recv_into(tls: rawptr, buf: rawptr, max_n: i64) -> i64
+    # One read appended to strbuf buf (network.flow): >0 bytes,
+    # 0 close_notify, -1 error, -2 truncated, -3 timeout, -4 buf full.

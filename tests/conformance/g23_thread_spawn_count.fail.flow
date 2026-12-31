@@ -1,0 +1,8 @@
+# #56: thread_spawn argument count must match the spawned function
+fn zero() -> i64 begin
+    return 7
+end
+fn main() -> i64 begin
+    let t = thread_spawn(zero, 5)
+    return thread_wait(t)
+end

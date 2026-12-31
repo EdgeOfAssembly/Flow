@@ -1,0 +1,5 @@
+# #97: a expression alias (macro) whose name starts with the reserved prefix flow_ is a compile error
+alias flow_m = |x| x + 1
+fn main() -> i64 begin
+    return flow_m(1)
+end

@@ -1,0 +1,6 @@
+# Audit G2c, spec 05: constant index into a literal list is a compile error
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    print(xs[3])
+    return 0
+end

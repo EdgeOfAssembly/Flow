@@ -1,0 +1,7 @@
+# #24 S7: a negative integer literal does not go into an unsigned type.
+# (The old tests/test_int_min_wider.flow, which printed it, is gone from main.)
+fn main() -> i64 begin
+    let uns64: u64 = -2147483648
+    let uns32: u32 = -2147483648
+    return 0
+end

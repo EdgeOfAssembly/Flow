@@ -1,0 +1,22 @@
+# #106: the thread runtime's lazy env init (FLOW_THREAD_PIN / FLOW_THREAD_WORKERS)
+# runs exactly once even when 8 threads make the first call at the same moment
+# (pthread_once; the two settings are relaxed atomics). Clean under ThreadSanitizer.
+fn probe(k: i64) -> i64 begin
+    let p = thread_get_pin_policy()
+    let q = thread_set_pin_policy(p)
+    let ys = parallel_for(0, 4, |i: i64| i + k, 2)
+    return ys[3] - k - 3 + (q - p) + 1
+end
+fn main() -> i64 begin
+    let t0 = thread_spawn(| | probe(0))
+    let t1 = thread_spawn(| | probe(1))
+    let t2 = thread_spawn(| | probe(2))
+    let t3 = thread_spawn(| | probe(3))
+    let t4 = thread_spawn(| | probe(4))
+    let t5 = thread_spawn(| | probe(5))
+    let t6 = thread_spawn(| | probe(6))
+    let t7 = thread_spawn(| | probe(7))
+    let s = thread_wait(t0) + thread_wait(t1) + thread_wait(t2) + thread_wait(t3) + thread_wait(t4) + thread_wait(t5) + thread_wait(t6) + thread_wait(t7)
+    print(s)
+    return 0
+end

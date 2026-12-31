@@ -1,0 +1,47 @@
+# #146 / #119 S3: for-each over list[S] where S holds closure and list fields.
+# Reassigning or overwriting the iterated list inside the loop body must not UAF p.f or p.xs.
+type Holder = struct { f: fn(i64) -> i64, xs: list[i64] }
+
+fn make_holder(k: i64) -> Holder begin
+    let base: i64 = k * 10
+    return Holder { f = |x: i64| x + base, xs = [k, k + 1] }
+end
+
+fn run_reassign() -> i64 begin
+    let hs: list[Holder] = [make_holder(1), make_holder(2), make_holder(3)]
+    let total: i64 = 0
+    for p in hs begin
+        hs = []
+        total = total + p.f(5) + p.xs[0] + p.xs[1]
+    end
+    return total
+end
+
+fn run_overwrite() -> i64 begin
+    let hs: list[Holder] = [make_holder(4), make_holder(5)]
+    let total: i64 = 0
+    let idx: i64 = 0
+    for p in hs begin
+        hs[idx] = make_holder(9)
+        total = total + p.f(1) + p.xs[0]
+        idx = idx + 1
+    end
+    return total + hs[0].f(0)
+end
+
+fn run_early_exit(stop_at: i64) -> i64 begin
+    let hs: list[Holder] = [make_holder(1), make_holder(2), make_holder(3)]
+    let acc: i64 = 0
+    for p in hs begin
+        if p.xs[0] == stop_at do return acc + p.f(2)
+        acc = acc + p.f(0)
+    end
+    return acc
+end
+
+fn main() -> i64 begin
+    print(run_reassign())
+    print(run_overwrite())
+    print(run_early_exit(2))
+    return 0
+end

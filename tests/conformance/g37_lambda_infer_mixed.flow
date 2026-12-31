@@ -1,0 +1,16 @@
+# #130: each parameter is inferred on its own, so one lambda can mix widths and kinds.
+fn main() -> i64 begin
+    let i: i32 = 7
+    let u: u8 = 250
+    let f: f64 = 0.5
+    let g: f32 = 0.25f
+    let pick = |a, b, c, d| a + 1
+    print(pick(i, u, f, g))
+    let m = |a, b, c| a + b + c
+    print(m(i, i, i))
+    let k = |a, x| x * a
+    print(k(2, 1.25))
+    let r = |a, b| a * b
+    print(r(2.5f, 4.0f))
+    return 0
+end

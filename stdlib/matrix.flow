@@ -1,0 +1,108 @@
+# matrix.flow — Flow matrix vocabulary & algorithms (v1.0)
+#
+# Built-in primitives are lowered by flowc to bounds-checked C runtime.
+# Algorithms below are pure Flow compositions of those primitives.
+#
+# Import:
+#   import "matrix.flow"
+# Or pull in via:
+#   import "stdlib.flow"
+
+# =============================================================================
+# SECTION 1 — SHAPE & ELEMENT ACCESS (built-in)
+# =============================================================================
+
+fn matrix_rows(M: matrix) -> i64
+    # Number of rows. Built-in.
+
+fn matrix_cols(M: matrix) -> i64
+    # Number of columns. Built-in.
+
+fn matrix_get(M: matrix, r: i64, c: i64) -> f64
+    # Bounds-checked element read. Prefer M[r, c] sugar. Built-in.
+
+fn matrix_set(M: matrix, r: i64, c: i64, v: f64)
+    # Bounds-checked element write. Prefer M[r, c] = v sugar. Built-in.
+
+fn matrix_row(M: matrix, r: i64) -> matrix
+    # Copy of row r as matrix[1, cols]. Prefer M[r] sugar. Built-in.
+
+fn matrix_slice_rows(M: matrix, start: i64, stop: i64) -> matrix
+    # Rows [start, stop). Prefer M[start..stop] sugar. Built-in.
+
+# =============================================================================
+# SECTION 2 — CONSTRUCTORS & LINEAR ALGEBRA (built-in)
+# =============================================================================
+
+fn zeros(rows: i64, cols: i64) -> matrix
+    # Zero-initialized matrix[rows, cols]. Built-in.
+
+fn matmul(A: matrix, B: matrix) -> matrix
+    # Matrix product. A: [m,k], B: [k,n] -> [m,n]. Built-in.
+
+fn transpose(M: matrix) -> matrix
+    # Transpose [r,c] -> [c,r]. Built-in.
+
+fn mean(M: matrix) -> matrix
+    # Column-wise mean: [r,c] -> [1,c]. Built-in.
+
+fn argmin(M: matrix) -> i64
+    # Index of minimum in a flat/row vector. Built-in.
+
+# =============================================================================
+# SECTION 3 — METRIC / CLUSTERING PRIMITIVES (built-in)
+# =============================================================================
+# General-purpose — not k-means-only. Reuse for k-NN, VQ, class centroids, …
+
+fn cdist(A: matrix, B: matrix) -> matrix
+    # Pairwise Euclidean distances.
+    # A: [n,d], B: [k,d] -> [n,k] with D[i,j] = ||A[i] - B[j]||_2.
+    # Built-in (NumPy/SciPy cdist analogue).
+
+fn argmin_rows(M: matrix) -> matrix
+    # For each row, column index of the minimum -> column vector [n,1].
+    # Built-in (np.argmin(..., axis=1) analogue).
+
+fn mean_rows_where(X: matrix, labels: matrix, j: i64) -> matrix
+    # Mean of rows of X whose label (labels[i,0]) equals j -> [1,d].
+    # Empty group -> zero row. Built-in.
+
+# =============================================================================
+# SECTION 4 — ALGORITHMS (pure Flow)
+# =============================================================================
+
+# --- k-means (Lloyd) — first-k init, NumPy-density composition ---
+fn kmeans(X: matrix, k: i32, max_iter: i32) -> matrix begin
+    let c = X[0..k]
+    for _ = 0 to max_iter begin
+        let labels = argmin_rows(cdist(X, c))
+        for j = 0 to k begin
+            c[j] = mean_rows_where(X, labels, j)
+        end
+    end
+    return c
+end
+
+# --- 1-NN indices: for each query row, index of nearest train row ---
+fn nearest_indices(train: matrix, query: matrix) -> matrix begin
+    return argmin_rows(cdist(query, train))
+end
+
+# --- Floyd-Warshall: all-pairs shortest paths on dense weight matrix ---
+# D[i,j] = edge i->j (use a large value as infinity). No negative cycles.
+fn floyd(D: matrix, n: i32) -> matrix begin
+    for k = 0 to n begin
+        for i = 0 to n begin
+            for j = 0 to n begin
+                let through = D[i, k] + D[k, j]
+                if through < D[i, j] do D[i, j] = through
+            end
+        end
+    end
+    return D
+end
+
+# Full name alias
+fn floyd_warshall(D: matrix, n: i32) -> matrix begin
+    return floyd(D, n)
+end

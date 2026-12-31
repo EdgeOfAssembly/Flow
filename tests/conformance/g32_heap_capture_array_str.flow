@@ -1,0 +1,18 @@
+# #109: heap-mode capture of a fixed array of str. The closure keeps
+# the copied elements after the original slots are overwritten.
+fn mk() -> fn(i64) -> str begin
+    let names: str[3] = ["ab" + "cd", "ef", "gh"]
+    return |i| names[i]
+end
+
+fn main() -> i64 begin
+    let f = mk()
+    print(f(0))
+    let names: str[3] = ["ab" + "cd", "ef", "gh"]
+    let g = |i| names[i]
+    names[0] = "xx"
+    print(g(0))
+    print(g(2))
+    print(names[0])
+    return 0
+end

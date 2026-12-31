@@ -1,0 +1,11 @@
+# F-089 demo: PUSH 3, PUSH 4, ADD, HALT → 7
+import "vm.flow"
+
+fn main() -> i64 begin
+    let r = vm_run([2, 3, 2, 4, 3, 0])
+    print(r)
+    if r == 7 begin
+        print_str("vm-ex-7")
+    end
+    return 0
+end

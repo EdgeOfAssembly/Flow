@@ -1,0 +1,18 @@
+# #109: heap-mode capture of a type alias of str. The closure keeps
+# the value after the original binding is overwritten.
+type S = str
+
+fn mk() -> fn() -> str begin
+    let t: S = "ab" + "cd"
+    return | | t
+end
+
+fn main() -> i64 begin
+    let f = mk()
+    print(f())
+    let t: S = "ab" + "cd"
+    let g = | | t
+    t = "zz"
+    print(g())
+    return 0
+end

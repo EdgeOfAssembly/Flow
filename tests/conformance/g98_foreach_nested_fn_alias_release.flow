@@ -1,0 +1,12 @@
+type H = fn(fn(f64) -> void) -> i64
+type LH = list[H]
+fn use(f: fn(f64) -> void) -> i64 begin f(1.5) return 0 end
+fn main() -> i64 begin
+  let xs: list[LH] = [[use]]
+  for row in xs begin
+    for g in row begin
+      g(print)
+    end
+  end
+  return 0
+end

@@ -1,0 +1,8 @@
+# #101: a tail (implicit return) literal that does not fit the return type.
+fn f() -> u8 begin
+    300
+end
+fn main() -> i64 begin
+    print(f())
+    return 0
+end

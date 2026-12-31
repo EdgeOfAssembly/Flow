@@ -1,0 +1,21 @@
+# #58 step 2: closures capturing closures (env drop releases them); a local fn
+# variable reassigned in a loop releases its old closure.
+fn compose(f: fn(i64) -> i64, g: fn(i64) -> i64) -> fn(i64) -> i64 begin
+    return |x| f(g(x))
+end
+
+fn main() -> i64 begin
+    let a = 1
+    let inc = |x| x + a
+    let dbl = |x| x * 2
+    let h = compose(inc, dbl)
+    print(h(5))
+    let acc = |x| x
+    for i in 0..4 begin
+        acc = compose(inc, acc)
+    end
+    print(acc(0))
+    let add: fn(i64) -> fn(i64) -> i64 = |n| |x| x + n
+    print(add(4)(10))
+    return 0
+end

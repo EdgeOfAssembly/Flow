@@ -1,0 +1,17 @@
+type Real = f64
+type Reals = list[f64]
+
+fn take[T](t: T, xs: Reals) -> Real begin
+    print(t)
+    return xs[0]
+end
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn main() -> i64 begin
+    type Reals = list[i64]
+    let a = [5, 6]
+    print(first[Real](a))
+    print(take[i64](1, a))
+    return 0
+end

@@ -1,0 +1,5 @@
+# 'arena_resize' is reserved (not lowered) in the stdlib spec.
+fn main() -> i64 begin
+    print(arena_resize(64))
+    return 0
+end

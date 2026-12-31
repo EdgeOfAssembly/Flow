@@ -1,0 +1,22 @@
+# #96 review: module-level lets named a__s1 / g__s2, read from fns and a lambda where a local
+# shadows a and g
+let a__s1 = 7
+let g = 10
+let g__s2 = 3
+fn main() -> i64 begin
+    let a = 1
+    let a = a + a__s1
+    print(a)
+    let g = g + g__s2
+    let g = g * 2
+    print(g)
+    let f = |k| begin
+        let a = a__s1 + k
+        let a = a + 1
+        let g = g + a
+        return g + g__s2
+    end
+    print(f(1))
+    print(a__s1)
+    return 0
+end

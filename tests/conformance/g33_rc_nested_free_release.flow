@@ -1,0 +1,23 @@
+# #119 S2: freeing a list of lists releases each inner list once; inner lists
+# still owned elsewhere survive; lists of lists of lists free recursively.
+fn grid(n: i64) -> list[list[i64]] begin
+    let g: list[list[i64]] = []
+    for i = 0 to n do g = g + [[i, i + 1]]
+    return g
+end
+fn main() -> i64 begin
+    let keep: list[i64] = [0]
+    for k = 0 to 30 begin
+        let g = grid(4)
+        if k == 29 do keep = g[3]
+    end
+    print(keep[0] + keep[1])
+    let cube: list[list[list[i64]]] = [[[1, 2], [3]], [[4, 5, 6]]]
+    print(cube[1][0][2] + len(cube[0]))
+    let strs: list[list[str]] = [["a", "b"], ["c"]]
+    print_str(strs[0][1] + strs[1][0])
+    let s = 0
+    for row in grid(5) do s = s + row[1]
+    print(s)
+    return 0
+end

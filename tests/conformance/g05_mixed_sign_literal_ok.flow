@@ -1,0 +1,21 @@
+# Safe-runtime 3b (Arch): an integer literal that fits the other side's type is exempt,
+# and an explicit cast[T] / wrap[T] makes mixed operands legal
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    let u: u64 = idu(5)
+    let s: u8 = 200
+    let a: i64 = id(3)
+    print(u + 1)
+    print(u > 0)
+    print(s < 255)
+    print(a * 2 - 1)
+    print(cast[u64](a) < u)
+    print(a < cast[i64](u))
+    print(wrap[u64](a) + u)
+    return 0
+end

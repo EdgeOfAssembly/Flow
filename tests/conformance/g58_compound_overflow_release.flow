@@ -1,0 +1,10 @@
+# #42: --release wraps overflow in a compound assignment.
+fn main() -> i64 begin
+    let a: u8 = 250
+    a += 10
+    print(a)
+    let b: i64 = 9223372036854775807
+    b += 1
+    print(b)
+    return 0
+end

@@ -1,0 +1,31 @@
+# Recursive / mutually recursive unannotated fns returning lists and untyped param inference.
+fn rec_f(n: i64) begin
+    if n == 0 begin return [1.5] end
+    let b = rec_f(n - 1)[0]
+    return [b]
+end
+
+fn ma(n: i64) begin
+    if n == 0 begin return [2.5] end
+    let x = mb(n - 1)[0]
+    return [x]
+end
+
+fn mb(n: i64) begin
+    if n == 0 begin return [3.5] end
+    let x = ma(n - 1)[0]
+    return [x]
+end
+
+fn box_val(a) begin
+    return [a]
+end
+
+fn main() -> i64 begin
+    print(rec_f(2)[0])
+    print(ma(2)[0])
+    print(mb(1)[0])
+    print(box_val(1)[0])
+    print(box_val(1.5)[0])
+    return 0
+end

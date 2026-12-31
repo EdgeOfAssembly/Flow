@@ -1,0 +1,113 @@
+# Bare function-type aliases (type F = fn(f64) -> f64, chains, curried
+# returns, struct fields, let-bound lambda params, and capturing closures).
+type F = fn(f64) -> f64
+type F2 = F
+type Cur = fn(f64) -> F
+type HOF = fn(F) -> f64
+type V = fn(f64) -> void
+type Box = struct { op: F }
+
+fn dbl(x: f64) -> f64 begin
+    return x * 2.0
+end
+
+fn mk_unann() -> F begin
+    return |x| x * 2.0
+end
+
+fn mk_ann() -> F begin
+    return |x: f64| x * 3.0
+end
+
+fn mk_named() -> F begin
+    return dbl
+end
+
+fn mk_cap(k: f64) -> F begin
+    return |x| x * k
+end
+
+fn apply(f: F, v: f64) -> f64 begin
+    return f(v)
+end
+
+fn mk_chain() -> F2 begin
+    return |x| x + 5.0
+end
+
+fn apply_chain(f: F2, v: f64) -> f64 begin
+    return f(v)
+end
+
+fn mk_box(k: f64) -> Box begin
+    return Box { op = |x| x * k }
+end
+
+fn mk_cur() -> Cur begin
+    return |a| |b| a * b
+end
+
+fn use_plain_cur(c: fn(f64) -> fn(f64) -> f64) -> f64 begin
+    return c(2.0)(3.0)
+end
+
+fn use_alias_cur(c: Cur) -> f64 begin
+    return c(3.0)(4.0)
+end
+
+fn mk_cur_list() -> list[Cur] begin
+    return [|a| |b| a * b]
+end
+
+fn run_hof(h: HOF) -> f64 begin
+    return h(|x| x * 2.0)
+end
+
+fn run_void(v: V) -> void begin
+    v(3.5)
+end
+
+fn main() -> i64 begin
+    let f1 = mk_unann()
+    print(f1(2.0))
+    let f2 = mk_ann()
+    print(f2(2.0))
+    let f3 = mk_named()
+    print(f3(2.0))
+    print(mk_cap(3.0)(4.0))
+
+    print(apply(|x| x * 2.0, 3.0))
+    print(apply(dbl, 3.0))
+    let k = 4.0
+    print(apply(|x| x * k, 3.0))
+
+    let fc: F2 = mk_chain()
+    print(fc(2.0))
+    print(apply_chain(|x| x + 1.0, 3.0))
+
+    let b1 = Box { op = |x| x * 2.0 }
+    let b2 = Box { op = dbl }
+    let b3 = mk_box(3.0)
+    print(b1.op(2.0))
+    print(b2.op(3.0))
+    print(b3.op(4.0))
+
+    let g = |f: F| f(2.0)
+    print(g(|x| x * 2.0))
+
+    let c = mk_cur()
+    print(c(2.0)(5.0))
+    print(use_plain_cur(c))
+    let p: fn(f64) -> fn(f64) -> f64 = |a| |b| a + b
+    print(use_alias_cur(p))
+    let cs = mk_cur_list()
+    print(cs[0](2.0)(3.0))
+
+    let h: HOF = |f| f(5.0)
+    print(h(|x| x + k))
+    let hp: fn(fn(f64) -> f64) -> f64 = |f| f(3.0)
+    print(run_hof(hp))
+
+    run_void(|x| begin print(x) end)
+    return 0
+end

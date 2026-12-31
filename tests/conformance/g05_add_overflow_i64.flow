@@ -1,0 +1,9 @@
+# Audit G5: i64 max + 1 must trap in DEBUG
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(1)
+    print(id(9223372036854775807) + 1)
+    return 0
+end

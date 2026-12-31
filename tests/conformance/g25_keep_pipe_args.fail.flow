@@ -1,0 +1,14 @@
+# issue #58 step 1: cb |> keep(1) is keep(cb, 1) after #81 lowering.
+# The escape check must report exactly one error (not a second unshifted check).
+let G: fn(i64) -> i64 = |x| x
+
+fn keep(f, ignored: i64) begin
+    G = f
+end
+
+fn main() -> i64 begin
+    let n = 3
+    let cb = |x| x + n
+    cb |> keep(1)
+    return 0
+end

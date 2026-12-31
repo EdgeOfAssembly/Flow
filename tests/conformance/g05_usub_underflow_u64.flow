@@ -1,0 +1,12 @@
+# Audit G5 (Arch 02:24 decision): u64 0 - 1 traps in DEBUG (underflow below 0)
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(1)
+    print(idu(0) - idu(1))
+    return 0
+end

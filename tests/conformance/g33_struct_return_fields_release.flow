@@ -1,0 +1,22 @@
+type H = struct { f: fn(i64) -> i64, name: str, xs: list[i64], k: i64 }
+fn mkh(k: i64) begin
+    let m = k * 2
+    return H { f = |x: i64| x + m, name = "n" + "ame", xs = [1, 2, 3], k = k }
+end
+fn wrap(k: i64) begin
+    let h = mkh(k)
+    h
+end
+fn twice(k: i64) begin
+    return wrap(k + 1)
+end
+fn main() -> i64 begin
+    let h = twice(3)
+    let g = h
+    print(g.f(10))
+    print(g.name)
+    print(len(g.xs) + g.k)
+    let u = mkh(1)
+    print(u.f(1))
+    return 0
+end

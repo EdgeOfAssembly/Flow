@@ -1,0 +1,27 @@
+# algos.flow normalize_col: scale by max-abs so huge/tiny columns stay finite
+import "algos.flow"
+fn main() -> i64 begin
+    let p = zeros(2, 1)
+    p[0, 0] = 1.0e200
+    p[1, 0] = 0.0
+    let rp = normalize_col(p, 2)
+    print(rp.ok)
+    print(rp.value[0, 0] == 1.0)
+    print(rp.value[1, 0] == 0.0)
+    let q = zeros(2, 1)
+    q[0, 0] = 1.0e-200
+    q[1, 0] = 0.0
+    let rq = normalize_col(q, 2)
+    print(rq.ok)
+    print(rq.value[0, 0] == 1.0)
+    print(rq.value[1, 0] == 0.0)
+    let m = zeros(2, 1)
+    m[0, 0] = 1.0e308
+    m[1, 0] = 1.0e308
+    let rs = normalize_col(m, 2)
+    let expect = 1.0 / sqrt(2.0)
+    print(rs.ok)
+    print(rs.value[0, 0] == expect)
+    print(rs.value[1, 0] == expect)
+    return 0
+end

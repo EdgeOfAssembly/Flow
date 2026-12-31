@@ -1,0 +1,39 @@
+# Spec 03: unary minus preserves f32/f64. Issue #46 (silent i64 inference).
+type Pt = struct { x: f64, y: f32 }
+fn half() -> f64 = 0.5
+fn neg(v: f64) = -v
+fn copy_param(x: f64) -> f64 begin
+    let v = x
+    let w = v * 2.0
+    return w
+end
+fn main() -> i64 begin
+    let a: f64 = 2.5
+    let xs: list[f64] = [1.5, 4.5]
+    let p = Pt { x = 1.5, y = 2.5 }
+    let r1 = -sqrt(4.0)
+    let r2 = -a
+    let r3 = -(-a)
+    let r4 = -half()
+    let r5 = -p.x
+    let r6 = -xs[1]
+    let r7 = neg(0.75)
+    let r8 = -(a + 1.0)
+    let r9 = a * 2
+    let r10 = a / 4.0
+    print(r1)
+    print(r2)
+    print(r3)
+    print(r4)
+    print(r5)
+    print(r6)
+    print(r7)
+    print(r8)
+    print(r9)
+    print(r10)
+    print(copy_param(1.25))
+    if -sqrt(2.0) < -1.4 begin
+        print(1)
+    end
+    return 0
+end

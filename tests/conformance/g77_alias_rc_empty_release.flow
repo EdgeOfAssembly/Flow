@@ -1,0 +1,33 @@
+# #77 follow-up: an empty list literal `[]` under a type alias of a list
+# (`type Ints = list[i64]`, chains, `type Grid = list[list[i64]]`, `list[Ints]`)
+# takes its element hooks from the resolved list type (flowc used to crash).
+type Ints = list[i64]
+type Nums = Ints
+type Grid = list[list[i64]]
+type AliasedGrid = list[Ints]
+
+fn count(xs: Ints) -> i64 begin
+    return len(xs)
+end
+
+fn empty() -> Nums begin
+    return []
+end
+
+fn main() -> i64 begin
+    let xs: Ints = []
+    print(len(xs))
+    let ys: Nums = []
+    print(len(ys))
+    let g: Grid = []
+    print(len(g))
+    let h: AliasedGrid = [[], [1, 2]]
+    print(len(h))
+    print(len(h[1]))
+    let k: list[Ints] = [[], []]
+    print(len(k))
+    print(count([]))
+    let e: Nums = empty()
+    print(len(e))
+    return 0
+end

@@ -1,0 +1,10 @@
+type B = u8[4]
+fn mk() -> B begin
+    let b: B = [1, 2, 3, 4]
+    return b
+end
+fn main() -> i64 begin
+    let b = mk()
+    print(b[3])
+    return 0
+end

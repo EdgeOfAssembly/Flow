@@ -1,0 +1,23 @@
+# #107: a list of structs with fn fields owns those closures. The slot's closure is
+# released when the slot is overwritten and when the list is dropped (LSan-clean).
+type Op = struct { name: str, run: fn(i64) -> i64 }
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn make() -> list[Op] begin
+    let ops: list[Op] = [Op { name = "a", run = scaler(2) }, Op { name = "b", run = scaler(3) }]
+    return ops
+end
+fn main() -> i64 begin
+    let ops: list[Op] = [Op { name = "a", run = scaler(2) }, Op { name = "b", run = scaler(3) }]
+    print(ops[0].run(5))
+    ops[1] = Op { name = "c", run = scaler(4) }
+    print(ops[1].run(5))
+    ops[0] = ops[1]
+    print(ops[0].run(6))
+    let made = make()
+    print(made[1].run(7))
+    let keep: Op = made[0]
+    print(keep.run(8))
+    return 0
+end

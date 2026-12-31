@@ -1,0 +1,12 @@
+# Safe-runtime 3b (Arch): --release f32 -> int saturates; float variables and arithmetic are recognised
+fn main() -> i64 begin
+    let a: f64 = 2.5
+    let b: f64 = 1.5
+    print(cast[i32](a + b) == 4)
+    print(cast[i32](a * 2.0 - b) == 3)
+    let big: f32 = 3.0e9
+    print(cast[i32](big) == 2147483647)
+    let neg: f32 = -3.0e9
+    print(as[i32](neg) < -2147483647)
+    return 0
+end

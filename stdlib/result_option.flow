@@ -1,0 +1,36 @@
+# Canonical Option / Result — struct-only convention (no helpers).
+# See docs/RESULT_OPTION.md
+# try ? works on any Result* type (ok/value/err) when the enclosing fn returns the same Result*.
+
+type OptionI64 = struct {
+    ok: i64,
+    value: i64
+}
+
+type ResultI64 = struct {
+    ok: i64,
+    value: i64,
+    err: i64
+}
+
+type OptionStr = struct {
+    ok: i64,
+    value: str
+}
+
+type ResultStr = struct {
+    ok: i64,
+    value: str,
+    err: i64
+}
+
+type OptionF64 = struct {
+    ok: i64,
+    value: f64
+}
+
+type ResultF64 = struct {
+    ok: i64,
+    value: f64,
+    err: i64
+}

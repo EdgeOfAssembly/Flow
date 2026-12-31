@@ -1,0 +1,9 @@
+# Safe-runtime 3b: constants that fit T compile to a plain cast (edges included)
+fn main() -> i64 begin
+    print(cast[u8](255))
+    print(cast[i8](-128))
+    print(cast[u64](0))
+    print(cast[i64](9223372036854775807) == 9223372036854775807)
+    print(cast[i32](-2147483648) == -2147483648)
+    return 0
+end

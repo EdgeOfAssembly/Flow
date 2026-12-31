@@ -1,0 +1,8 @@
+# Audit G2b, spec 05: str index out of range traps in DEBUG (main returns 0, release reads past the buffer)
+fn main() -> i64 begin
+    let s = "abc"
+    let i = 10
+    print(1)
+    print(s[i])
+    return 0
+end

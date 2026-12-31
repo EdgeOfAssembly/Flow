@@ -1,0 +1,10 @@
+type S = struct { f: fn(fn(f64) -> void) -> i64 }
+fn other(x: f64) -> void begin print(x + 100.0) end
+fn use(f: fn(f64) -> void) -> i64 begin f(1.5) return 0 end
+fn main() -> i64 begin
+  let print = other
+  let s: S = S { f = use }
+  let g = |x: i64| s.f(print)
+  g(1)
+  return 0
+end

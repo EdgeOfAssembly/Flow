@@ -1,0 +1,8 @@
+# algos.flow collatz_steps: n < 1 never reaches 1; returns MATH_EDOMAIN in every build (no hang)
+import "algos.flow"
+fn main() -> i64 begin
+    let r = collatz_steps(-3)
+    print(r.ok)
+    print(r.err == MATH_EDOMAIN)
+    return 0
+end

@@ -1,0 +1,7 @@
+# Issue #66: field assignment is checked against the field type.
+type Pt = struct { x: i64, name: str }
+fn main() -> i64 begin
+    let p = Pt { x = 1, name = "a" }
+    p.x = "text"
+    return 0
+end

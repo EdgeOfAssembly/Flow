@@ -1,0 +1,16 @@
+type P = struct { x: i64, y: i64 }
+fn id[T](v: T) -> T begin
+    return v
+end
+fn main() -> i64 begin
+    let f = |p: P| P { x = p.y, y = p.x }
+    let g = f(P { x = 1, y = 2 })
+    print(g.x * 10 + g.y)
+    let h = |a: i64| P { x = a, y = a }
+    let k = h(4)
+    print(k.x + k.y)
+    let s = id(P { x = 8, y = 9 })
+    let t = s
+    print(t.x + t.y)
+    return 0
+end

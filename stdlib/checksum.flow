@@ -1,0 +1,55 @@
+# checksum.flow — Flow standard library checksums (F-064 MD5, F-065 CRC-32)
+#
+# MD5:  RFC 1321
+# CRC32: classic table (zlib/PNG-compatible)
+#
+# Builtins are always available; this module documents the API and adds
+# convenience wrappers (md5_file, crc32_file).
+#
+# Missing-path wrappers (need file_exists):
+#   md5_file(missing)  → empty str (not RFC empty digest d41d8cd9…)
+#   crc32_file(missing) → -1 (not zlib empty = 0)
+# Empty file / md5_str("") / crc32_str("") keep the empty-buffer check values.
+#
+# Usage:
+#   import "checksum.flow"
+#   print_str(md5_str("abc"))
+#   print(crc32_str("123456789"))   # 0xcbf43926
+#   print_str(md5_file("/etc/hostname"))
+#   print(crc32_file("/etc/hostname"))
+
+# --- MD5 (returns 32-char lowercase hex str) ---
+
+fn md5(data: rawptr) -> str
+    # MD5 of a bytes handle from file_read_all.
+
+fn md5_str(s: str) -> str
+    # MD5 of string bytes (not including a C NUL terminator).
+
+fn bytes_md5_hex(data: rawptr) -> str
+    # Alias of md5.
+
+fn md5_file(path: str) -> str begin
+    if file_exists(path) == 0 begin
+        return ""
+    end
+    return md5(file_read_all(path))
+end
+
+# --- CRC-32 IEEE 802.3 / zlib / PNG (returns i64, low 32 bits) ---
+
+fn crc32(data: rawptr) -> i64
+    # One-shot CRC-32 of bytes (same as zlib crc32(0, buf, len)).
+
+fn crc32_str(s: str) -> i64
+    # One-shot CRC-32 of string bytes.
+
+fn crc32_update(crc: i64, data: rawptr) -> i64
+    # Streaming: continue from prior crc (0 to start).
+
+fn crc32_file(path: str) -> i64 begin
+    if file_exists(path) == 0 begin
+        return -1
+    end
+    return crc32(file_read_all(path))
+end

@@ -1,0 +1,11 @@
+fn say(x: i64) -> void begin
+    print(x)
+end
+type S = struct { n: i64 }
+fn main() -> i64 begin
+    let h = |x: i64| say(x)
+    let s = S { n = 0 }
+    s.n = h(1)
+    print(s.n)
+    return 0
+end

@@ -1,0 +1,40 @@
+type Inner = enum { I(f64), K }
+type Outer = enum { W(Inner), N }
+fn show(v: Inner) -> f64 begin
+    match v begin
+        case I(z): return z
+        case K: return 0.0
+    end
+    return -1.0
+end
+fn pick(o: Outer) -> fn(i64) -> f64 begin
+    let r = |k: i64| 0.0
+    match o begin
+        case W(v): begin
+            r = |k: i64| show(v) + k
+        end
+        case N: r = |k: i64| -1.0
+    end
+    return r
+end
+fn main() -> i64 begin
+    let o = Outer.W(Inner.I(2.5))
+    match o begin
+        case W(v): begin
+            let g = |k: i64| begin
+                match v begin
+                    case I(z): return z + k
+                    case K: return 0.0
+                end
+                return -1.0
+            end
+            print(g(1))
+            let h = |k: i64| show(v)
+            print(h(0))
+        end
+        case N: print(0)
+    end
+    let p = pick(o)
+    print(p(1))
+    return 0
+end

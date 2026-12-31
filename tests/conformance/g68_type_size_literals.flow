@@ -1,0 +1,23 @@
+# Sizes inside types accept hex, octal and binary literals.
+type S = struct { m: u8[0x2][0o3] }
+fn main() -> i64 begin
+    let a: u8[0x4]
+    a[3] = 7
+    print(a[3])
+    let b: i32[0b11]
+    b[2] = 5
+    print(b[2])
+    let c: u8[0o4]
+    c[3] = 9
+    print(c[3])
+    let s = S { m = [[1, 2, 3], [4, 5, 6]] }
+    print(s.m[1][2])
+    let x: bit[0x10] = 0xff01
+    print(x)
+    let M: matrix[0x3, 0o2]
+    print(matrix_rows(M))
+    print(matrix_cols(M))
+    let V: matrix[0b101]
+    print(matrix_rows(V))
+    return 0
+end

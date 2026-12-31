@@ -1,0 +1,6 @@
+# "not x in M" without parentheses is a parse error (spec, notin Semantics)
+fn main() -> i64 begin
+    let x = 3
+    if not x in [1, 2] do print("hmm")
+    return 0
+end

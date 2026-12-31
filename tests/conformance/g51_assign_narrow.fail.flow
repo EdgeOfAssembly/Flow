@@ -1,0 +1,17 @@
+# #100: implicit narrowing of a non-literal in an assignment is an error.
+fn id(v: i64) -> i64 begin
+    return v
+end
+fn idu8(v: u8) -> u8 begin
+    return v
+end
+fn idu32(v: u32) -> u32 begin
+    return v
+end
+fn main() -> i64 begin
+    let s: i64 = id(1000)
+    let c: i8 = 0
+    c = s
+    print(c)
+    return 0
+end

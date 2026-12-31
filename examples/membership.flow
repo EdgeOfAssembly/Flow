@@ -1,0 +1,55 @@
+# membership.flow — in/notin, scalar sets, ranges, character classes,
+# list membership, substring check
+
+# Scalar membership in a literal set
+fn is_weekend(day: str) begin
+    if day in ["Saturday", "Sunday"] do print("weekend")
+    else do print("weekday")
+end
+
+# Negated membership with notin (single token)
+fn handle_status(code: i32) begin
+    if code notin [200, 201, 204] do print("unexpected status: " + code)
+end
+
+# Range membership — inclusive both bounds with ...
+fn grade(score: i32) -> str begin
+    if score in [0...59] do return "F"
+    elseif score in [60...79] do return "C"
+    elseif score in [80...89] do return "B"
+    else do return "A"
+end
+
+# Character class ranges (single-quoted values in matcher context only)
+fn char_kind(ch: str) -> str begin
+    if ch in ['a'...'z', 'A'...'Z'] do return "letter"
+    elseif ch in ['0'...'9'] do return "digit"
+    elseif ch in [' ', '\t', '\n'] do return "whitespace"
+    else do return "other"
+end
+
+# Mixed literals and ranges in one matcher
+fn is_special(n: i32) -> bool begin
+    n in [0, 2...5, 9, 13...17]
+end
+
+# List variable membership (linear search)
+fn is_known_prime(n: i32) -> bool begin
+    let primes = [2, 3, 5, 7, 11, 13, 17, 19]
+    n in primes
+end
+
+# String substring check
+fn contains_error(log_line: str) -> bool begin
+    "error" in log_line
+end
+
+fn is_ok(response: str) -> bool begin
+    "ok" notin response
+end
+
+# notin is syntactic sugar for not (x in M)
+fn demo_notin(x: i32) begin
+    if x notin [0...9] do print("out of range")
+    # equivalent to: if not (x in [0...9]) do print("out of range")
+end

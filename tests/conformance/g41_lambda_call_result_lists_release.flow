@@ -1,0 +1,18 @@
+# #156 review (Arch): a list returned by a let-bound lambda keeps its element type whatever the
+# lambda returns: a list of lists, a named fn's list, a list parameter handed back.
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn main() -> i64 begin
+    let f = |n: i64| [mk(n), mk(n + 1)]
+    let r = f(1)
+    print(r[1][1])
+    let g = |n: i64| mk(n)
+    let q = g(5)
+    print(q[1])
+    for x in q do print(x)
+    let id = |xs: list[i64]| xs
+    let z = id(mk(7))
+    print(z[0] + z[1])
+    return 0
+end

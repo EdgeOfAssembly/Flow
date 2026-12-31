@@ -1,0 +1,69 @@
+# tcp_flags.flow — bit-packed struct with bit1 fields
+
+# TCP flags as a bit-packed struct (default: ALIGN_STRUCTS = false)
+# Nine bit1 fields packed into 9 consecutive bits across 2 bytes
+type TCPFlags = struct {
+    ns: bit1, cwr: bit1, ece: bit1, urg: bit1,
+    ack: bit1, psh: bit1, rst: bit1, syn: bit1, fin: bit1
+}
+
+# Create a SYN packet flag set
+fn make_syn() -> TCPFlags begin
+    TCPFlags {
+        ns = 0, cwr = 0, ece = 0, urg = 0,
+        ack = 0, psh = 0, rst = 0, syn = 1, fin = 0
+    }
+end
+
+# Create a SYN-ACK packet flag set
+fn make_syn_ack() -> TCPFlags begin
+    TCPFlags {
+        ns = 0, cwr = 0, ece = 0, urg = 0,
+        ack = 1, psh = 0, rst = 0, syn = 1, fin = 0
+    }
+end
+
+# Create a RST packet flag set
+fn make_rst() -> TCPFlags begin
+    TCPFlags {
+        ns = 0, cwr = 0, ece = 0, urg = 0,
+        ack = 0, psh = 0, rst = 1, syn = 0, fin = 0
+    }
+end
+
+# Create a FIN packet flag set
+fn make_fin() -> TCPFlags begin
+    TCPFlags {
+        ns = 0, cwr = 0, ece = 0, urg = 0,
+        ack = 0, psh = 0, rst = 0, syn = 0, fin = 1
+    }
+end
+
+# Check if a packet has the SYN flag set
+fn is_syn(flags: TCPFlags) -> bool begin
+    flags.syn == 1
+end
+
+# Check if a packet has the ACK flag set
+fn is_ack(flags: TCPFlags) -> bool begin
+    flags.ack == 1
+end
+
+# Classify a TCP packet by its flags
+fn classify(flags: TCPFlags) -> str begin
+    if flags.syn == 1 and flags.ack == 0 do return "SYN"
+    elseif flags.syn == 1 and flags.ack == 1 do return "SYN-ACK"
+    elseif flags.rst == 1 do return "RST"
+    elseif flags.fin == 1 do return "FIN"
+    elseif flags.ack == 1 do return "ACK"
+    else do return "OTHER"
+end
+
+# Demo
+fn demo() begin
+    let syn_pkt = make_syn()
+    let syn_ack = make_syn_ack()
+
+    if is_syn(syn_pkt) do print("SYN packet")
+    if is_ack(syn_ack) do print("SYN-ACK packet")
+end

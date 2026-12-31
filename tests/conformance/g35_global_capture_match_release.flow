@@ -1,0 +1,54 @@
+# #104: a lambda inside a match arm (also in a nested match) reads a module-level let
+# directly, so a global reassigned after the lambda was made is seen with its new value.
+type Color = enum { Red, Green, Blue(i64) }
+type Wrap = enum { One(Color), None }
+let base: i64 = 10
+let total: i64 = 0
+fn probe(c: Color) -> i64 begin
+    let r: i64 = 0
+    match c begin
+        case Red: begin
+            let f = |x: i64| x + base
+            r = f(1)
+        end
+        case Green: r = 2
+        case Blue(v): begin
+            let g = |x: i64| x + base + v
+            r = g(1)
+        end
+    end
+    return r
+end
+fn nested(w: Wrap) -> i64 begin
+    let r: i64 = 0
+    match w begin
+        case One(c): begin
+            match c begin
+                case Red: begin
+                    let h = |x: i64| x * base
+                    r = h(2)
+                end
+                case Green: r = 3
+                case Blue(base): begin
+                    # the arm binding shadows the global: it is a local, captured by value
+                    let s = |x: i64| x + base
+                    r = s(1)
+                end
+            end
+        end
+        case None: r = 0
+    end
+    return r
+end
+fn main() -> i64 begin
+    print(probe(Color.Red))
+    print(probe(Color.Blue(5)))
+    print(nested(Wrap.One(Color.Red)))
+    print(nested(Wrap.One(Color.Blue(4))))
+    base = 100
+    print(probe(Color.Red))
+    print(probe(Color.Blue(5)))
+    print(nested(Wrap.One(Color.Red)))
+    print(nested(Wrap.One(Color.Blue(4))))
+    return 0
+end

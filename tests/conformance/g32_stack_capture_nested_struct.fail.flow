@@ -1,0 +1,17 @@
+# #58: under memory strategy "stack", a nested struct field path that holds a
+# str is rejected (the inner string lives in the creating frame's pool).
+let MEMORY_STRATEGY: str = "stack"
+
+type Inner = struct { s: str }
+type Outer = struct { i: Inner, n: i64 }
+
+fn mk() -> fn() -> str begin
+    let o: Outer = Outer { i = Inner { s = "ab" + "cd" }, n = 1 }
+    return | | o.i.s
+end
+
+fn main() -> i64 begin
+    let f = mk()
+    print(f())
+    return 0
+end

@@ -1,0 +1,25 @@
+type I = f64
+type H = fn(fn(I) -> void) -> i64
+fn use(f: fn(I) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+fn mk() -> H begin
+    return use
+end
+fn main() -> i64 begin
+    type I = i64
+    let m = (|x: i64| (|y: i64| (|z: i64| mk())))
+    let m2 = m
+    let n = m2(1)
+    let n2 = n
+    let o = n2(2)
+    let o2 = o
+    let t = o2(3)
+    t(print)
+    let a = |x: i64| mk()
+    let b = |y: i64| a
+    let c = |z: i64| b
+    c(1)(2)(3)(print)
+    return 0
+end

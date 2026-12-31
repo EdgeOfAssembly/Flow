@@ -1,0 +1,53 @@
+# #119 S4: structs and rich enums with str fields (direct, nested, match, lists)
+type Pair = struct { a: i64, b: i64 }
+type Label = struct { tag: str, val: i64 }
+type Outer = struct { lbl: Label, note: str }
+type Msg = enum {
+    Empty,
+    Text(str),
+    Wrapped(Label)
+}
+
+fn make_outer(k: i64) -> Outer begin
+    let t: str = "tag-" + i64_to_str(k)
+    let n: str = "note-" + i64_to_str(k * 2)
+    return Outer { lbl = Label { tag = t, val = k }, note = n }
+end
+
+fn extract_msg(m: Msg) -> str begin
+    match m begin
+        case Empty: return "empty"
+        case Text(s): return s + "!"
+        case Wrapped(l): return l.tag + "=" + i64_to_str(l.val)
+    end
+end
+
+fn main() -> i64 begin
+    let p: Pair = Pair { a = 3, b = 4 }
+    print(p.a + p.b)
+
+    let o: Outer = make_outer(5)
+    print(o.lbl.tag)
+    print(o.note)
+    o.note = "updated-" + o.lbl.tag
+    print(o.note)
+
+    let ls: list[Label] = [Label { tag = "l" + "1", val = 1 }, Label { tag = "l" + "2", val = 2 }]
+    ls[0] = Label { tag = "l" + "9", val = 9 }
+    for el in ls begin
+        print(el.tag + ":" + i64_to_str(el.val))
+    end
+
+    let m0: Msg = Msg.Empty
+    let m1: Msg = Msg.Text("hi-" + i64_to_str(3))
+    let m2: Msg = Msg.Wrapped(Label { tag = "w" + "7", val = 7 })
+    print(extract_msg(m0))
+    print(extract_msg(m1))
+    print(extract_msg(m2))
+
+    let ms: list[Msg] = [Msg.Empty, Msg.Text("q" + "1"), Msg.Wrapped(Label { tag = "z" + "2", val = 2 })]
+    for m in ms begin
+        print(extract_msg(m))
+    end
+    return 0
+end

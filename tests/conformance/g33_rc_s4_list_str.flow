@@ -1,0 +1,36 @@
+# #119 S4: refcounted list[str] and nested list[list[str]]
+fn main() -> i64 begin
+    let xs: list[str] = ["lit", "a" + "b", str_upper("cd")]
+    xs = xs + ["e" + "f"]
+    xs[1] = "new-" + i64_to_str(1)
+    xs[1] = xs[1]
+    xs[0] = "heap-" + i64_to_str(0)
+    print(join(xs, ","))
+
+    let out: str = ""
+    for item in xs begin
+        out = out + item + "|"
+    end
+    print(out)
+
+    let parts: list[str] = str_split("alpha,beta,gamma", ",")
+    let upper_parts: list[str] = map(parts, |x: str| str_upper(x))
+    let kept: list[str] = filter(upper_parts, |x: str| len(x) >= 5)
+    print(join(kept, "+"))
+    print("ALPHA" in kept)
+    print("BETA" in kept)
+
+    let both: list[str] = kept + ["DELTA", "ep" + "silon"]
+    let sub: list[str] = both[1..4]
+    print(join(sub, "/"))
+
+    let nested: list[list[str]] = [["x" + "1", "lit2"], str_split("p:q", ":")]
+    let nsum: i64 = 0
+    for row in nested begin
+        for cell in row begin
+            nsum = nsum + len(cell)
+        end
+    end
+    print(nsum)
+    return 0
+end

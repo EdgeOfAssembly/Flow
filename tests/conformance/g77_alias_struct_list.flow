@@ -1,0 +1,112 @@
+# #77 follow-up: a type-aliased list of structs (type Bags = list[Bag],
+# type AliasedBags = list[BagA], and alias chains) indexes, iterates, passes,
+# returns, mutates and releases just like plain list[Bag].
+type Bag = struct { n: i64, xs: list[i64] }
+type BagA = Bag
+type BagB = BagA
+type Bags = list[Bag]
+type AliasedBags = list[BagB]
+type Bags2 = AliasedBags
+type Holder = struct { bs: AliasedBags }
+type Wrap = struct { b: BagA }
+type Grid = list[AliasedBags]
+type Pt = struct { x: i64, y: i64 }
+type PtA = Pt
+type Pts = list[PtA]
+type Maybe = enum { Some(BagA), None }
+type MaybeA = Maybe
+type Maybes = list[MaybeA]
+
+fn mk_bags() -> Bags begin
+    return [Bag { n = 10, xs = [1, 2, 3] }]
+end
+
+fn mk_chain() -> Bags2 begin
+    return [Bag { n = 42, xs = [5, 6] }, Bag { n = 43, xs = [7, 8] }]
+end
+
+fn mk_pts() -> Pts begin
+    return [Pt { x = 3, y = 4 }]
+end
+
+fn mk_maybes() -> Maybes begin
+    return [Maybe.Some(Bag { n = 7, xs = [3, 4] }), Maybe.None]
+end
+
+fn sum_param(bs: Bags2) -> i64 begin
+    let s = bs[0].n
+    for b in bs begin
+        s = s + b.xs[1]
+    end
+    return s
+end
+
+fn first_bag(bs: AliasedBags) -> BagA begin
+    return bs[0]
+end
+
+fn main() -> i64 begin
+    let b1: Bags = mk_bags()
+    print(b1[0].n)
+    print(b1[0].xs[1])
+    let b2 = mk_bags()
+    print(b2[0].xs[2])
+    print(mk_bags()[0].xs[0])
+
+    let ch: Bags2 = mk_chain()
+    print(ch[0].n)
+    print(ch[1].xs[1])
+    print(sum_param(ch))
+
+    let em: AliasedBags = []
+    let one: BagA = Bag { n = 9, xs = [11, 12] }
+    em = [one]
+    print(em[0].n)
+    print(em[0].xs[1])
+
+    em[0].n = 99
+    em[0].xs[1] = 88
+    print(em[0].n)
+    print(em[0].xs[1])
+    em[0] = Bag { n = 5, xs = [6, 7] }
+    print(em[0].xs[1])
+
+    let fb: BagA = first_bag(em)
+    let fb2 = em[0]
+    print(fb.n + fb2.xs[0])
+
+    let h = Holder { bs = [Bag { n = 20, xs = [21, 22] }] }
+    print(h.bs[0].n)
+    print(h.bs[0].xs[1])
+
+    let w = Wrap { b = Bag { n = 14, xs = [1, 2] } }
+    print(w.b.xs[1])
+
+    let g: Grid = [[Bag { n = 13, xs = [8, 9] }]]
+    print(g[0][0].xs[1])
+    let gs = 0
+    for row in g begin
+        gs = gs + row[0].n + row[0].xs[0]
+    end
+    print(gs)
+
+    let f = |i: i64| ch[i].n + ch[i].xs[0]
+    print(f(1))
+
+    let cat: AliasedBags = ch + em
+    let sl: AliasedBags = cat[1..3]
+    print(sl[1].n)
+
+    let ps: Pts = mk_pts()
+    let p = ps[0]
+    print(p.x + ps[0].y)
+
+    let ms: Maybes = mk_maybes()
+    for m in ms begin
+        match m begin
+            case Some(b): print(b.n + b.xs[1])
+            case None: print(0)
+        end
+    end
+    return 0
+end

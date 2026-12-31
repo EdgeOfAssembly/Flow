@@ -1,0 +1,19 @@
+# Demo: split a numeric range across cores (synthetic work)
+fn probe(i: i64) -> i64 begin
+    if i % 2 == 0 begin
+        return i
+    end
+    return -1
+end
+
+fn demo() begin
+    let cores = nprocs()
+    print(cores)
+    let results = parallel_for(10, 18, probe)
+    print(results[0])
+    print(results[1])
+    print(results[2])
+    print(results[3])
+    print(len(results))
+    return 0
+end

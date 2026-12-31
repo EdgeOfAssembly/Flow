@@ -1,0 +1,6 @@
+fn main() -> i64 begin
+    type U = u64
+    let a: list[U] = [18446744073709551615u, 1]
+    print(a)
+    return 0
+end

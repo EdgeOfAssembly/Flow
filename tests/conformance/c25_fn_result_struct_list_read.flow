@@ -1,0 +1,10 @@
+# issue #20 (S9) / spec 04: indexing a list[Pt] returned from a call reads the struct element
+type Pt = struct { x: i64, y: i64 }
+fn get_pts() -> list[Pt] begin
+    return [Pt { x = 1, y = 2 }, Pt { x = 3, y = 4 }]
+end
+fn main() -> i64 begin
+    print(get_pts()[1].x)
+    print(get_pts()[0].y)
+    return 0
+end

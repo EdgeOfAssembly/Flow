@@ -1,0 +1,11 @@
+# issue #89: after a newline-inserted ';' , shout\n(42) is two no-effect
+# expression statements, not a call of shout.
+fn shout(x: i64) begin
+    print(x)
+end
+
+fn main() -> i64 begin
+    shout
+    (42)
+    return 0
+end

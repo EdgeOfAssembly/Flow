@@ -1,0 +1,12 @@
+# issue #58 step 1: passing a capturing lambda to untyped store(f) is rejected.
+type Holder = struct { f: fn(i64) -> i64 }
+
+fn store(f) -> Holder begin
+    return Holder { f = f }
+end
+
+fn main() -> i64 begin
+    let n = 3
+    let h = store(|x| x + n)
+    return 0
+end

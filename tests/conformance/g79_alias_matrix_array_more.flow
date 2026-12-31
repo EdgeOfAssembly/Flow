@@ -1,0 +1,43 @@
+# Release bug 3: matrix and fixed-array aliases resolve in more positions:
+# alias chains, a local alias shadowing a top-level one, nested fns, struct
+# fields declared with an array alias, 2D arrays and initialized locals.
+type A = matrix[3, 2]
+type CA = A
+type B = u8[2]
+type CB = B
+type Buf = u8[4]
+type S = struct { b: Buf, x: i64 }
+type G = u8[2][3]
+
+fn nested() -> i64 begin
+    type A = matrix[2, 4]
+    type B = u8[8]
+    let a: A
+    let b: B
+    b[7] = 6
+    return matrix_rows(a) * 10 + b[7]
+end
+
+fn main() -> i64 begin
+    let c: CA
+    print(matrix_rows(c))
+    let d: CB
+    d[1] = 4
+    print(d[1])
+    type A = matrix[4, 1]
+    type B = u8[16]
+    let a: A
+    print(matrix_rows(a))
+    let b: B = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    b[15] = 17
+    print(b[15])
+    print(b.len)
+    let s: S = S { b = [1, 2, 3, 4], x = 0 }
+    s.b[3] = 7
+    print(s.b[3])
+    let g: G
+    g[1][2] = 5
+    print(g[1][2])
+    print(nested())
+    return 0
+end

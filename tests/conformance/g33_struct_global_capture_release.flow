@@ -1,0 +1,28 @@
+# #145 review: a lambda reads a module-level let (struct or scalar) directly, not a snapshot,
+# so a later write to the global is seen.  A captured *local* is still a snapshot.
+type P = struct { x: i64, y: i64 }
+let g = P { x = 4, y = 5 }
+let f = | | g.x
+let gx = 4
+let fx = | | gx
+let h = g
+let fh = | | h.y + g.y
+fn bump() begin
+    g.x = g.x + 1
+end
+fn main() -> i64 begin
+    let loc = P { x = 1, y = 2 }
+    let fl = | | loc.x + g.x
+    g.x = 40
+    gx = 41
+    h.y = 7
+    loc.x = 100
+    print(f())
+    print(fx())
+    print(fh())
+    print(fl())
+    bump()
+    print(f())
+    print(fl())
+    return 0
+end

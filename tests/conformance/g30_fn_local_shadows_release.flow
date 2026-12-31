@@ -1,0 +1,53 @@
+# (--release) #94 review: a local that shadows a global, a parameter, an outer block's local, a loop
+# variable or a match binding in a named fn: the initialiser reads the outer variable
+let g = 10
+fn a() -> i64 begin
+    let g = g + 1
+    return g
+end
+fn b(x: i64) -> i64 begin
+    let y = 1
+    if x > 0 then begin
+        let y = y + x
+        print(y)
+    end
+    return y
+end
+fn c(p: i64) -> i64 begin
+    let p = p + 5
+    return p
+end
+fn d() -> i64 begin
+    let t = 0
+    for i in 0..2 begin
+        let t = t + 1
+        print(t)
+    end
+    return t
+end
+type Res = enum {
+    Ok(i64),
+    Err(i64)
+}
+fn e(r: Res) -> i64 begin
+    let v = 5
+    let s = 0
+    for v in 1..4 begin
+        s = s + v
+    end
+    match r begin
+        case Ok(v): s = s + v
+        case Err(w): s = s - w
+    end
+    return s * 10 + v
+end
+fn main() -> i64 begin
+    print(a())
+    print(g)
+    print(b(2))
+    print(c(1))
+    print(d())
+    print(e(Res.Ok(100)))
+    print(e(Res.Err(2)))
+    return 0
+end

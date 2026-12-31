@@ -1,0 +1,11 @@
+# Shortest round-trip printing starts at 1 significant digit (%.1g .. %.17g, f32 %.1g .. %.9g).
+fn main() -> i64 begin
+    print(5e-324)
+    print(1.5e-323)
+    print(1.0)
+    print(1e-7)
+    print(1e-45f)
+    print(0.1f)
+    print(3.4028235e38f)
+    return 0
+end

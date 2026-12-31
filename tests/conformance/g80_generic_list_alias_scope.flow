@@ -1,0 +1,68 @@
+# Generic list conversion resolves aliases in the scope where they were declared,
+# including through returned functions and shadowed caller aliases.
+type Real = f64
+type Chain = Real
+type Reals = list[Real]
+type Reals2 = list[Reals]
+type Whole = i64
+type Wholes = list[Whole]
+
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn head2[T](xs: list[list[T]]) -> T begin
+    return xs[0][1]
+end
+fn pick[T](t: T, xs: list[T]) -> T begin
+    print(t)
+    return xs[0]
+end
+fn take_real[T](t: T, xs: Reals2) -> Real begin
+    print(t)
+    return xs[0][1]
+end
+fn take_whole[T](t: T, xs: Wholes) -> Whole begin
+    print(t)
+    return xs[0]
+end
+fn mk[T]() -> list[T] begin
+    return [7, 8]
+end
+
+fn shadowed() -> i64 begin
+    type Real = i64
+    type Reals2 = list[list[i64]]
+    type Wholes = list[f64]
+    print(take_real[i64](1, [[5, 6]]))
+    print(take_whole[i64](2, [5, 6]))
+    return 0
+end
+
+fn maker[T](t: T) begin
+    type Local = f32
+    type Locals = list[Local]
+    print(t)
+    return |a: i64| |xs: Locals| first[Local](xs[a..])
+end
+
+fn main() -> i64 begin
+    print(first[Real]([5, 6]))
+    print(first[Chain]([5, 6]))
+    print(first[Chain]([5.5, 6.5]))
+    print(head2[Real]([[5, 6]]))
+    let r: Real = 1.5
+    print(pick(r, [5, 6]))
+    print(shadowed())
+    let a: Reals = mk[Real]()
+    print(a[0])
+    let m = maker[i64](3)
+    let n = m(1)
+    print(n([9, 10]))
+    type Local = f32
+    type LocalList = list[Local]
+    print(first[Local]([4, 5]))
+    print(first[Whole]([4, 5]))
+    let xs: LocalList = [13.5]
+    print(first[f32](xs))
+    return 0
+end

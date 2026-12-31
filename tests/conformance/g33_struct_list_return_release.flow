@@ -1,0 +1,33 @@
+# #140: an unannotated fn returning list[P]; elements read, indexed, iterated, chained.
+type P = struct { x: i64 }
+fn mkl(n: i64) begin
+    let r = [P { x = n }, P { x = n + 1 }]
+    r
+end
+fn mkl2(n: i64) begin
+    if n > 3 begin
+        return [P { x = 100 }]
+    end
+    return mkl(n)
+end
+fn chain(n: i64) begin
+    return mkl2(n)
+end
+fn first(xs: list[P]) begin
+    return xs[0]
+end
+fn main() -> i64 begin
+    let a = mkl(5)
+    print(a[1].x)
+    let b = chain(1)
+    for q in b begin
+        print(q.x)
+    end
+    let c = chain(9)
+    print(len(c))
+    let e = first(chain(2))
+    print(e.x)
+    let g = a[0]
+    print(g.x)
+    return 0
+end

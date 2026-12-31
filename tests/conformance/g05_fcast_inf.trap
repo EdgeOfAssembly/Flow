@@ -1,0 +1,1 @@
+^flow: value inf out of range for i32 at .*g05_fcast_inf\.flow:10:[0-9]+$

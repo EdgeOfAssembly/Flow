@@ -1,0 +1,57 @@
+# #87 (--release): an unannotated `let` of an indexed call result takes the element type of the
+# fn's declared `-> list[T]`: nested lists, structs (str/f64/i64 fields), and the same
+# through a struct field and a list[list[list[T]]].
+type P = struct { x: i64 }
+type Q = struct { name: str, w: f64, n: i64 }
+type T = struct { grid: list[list[i64]], tag: str }
+fn grid() -> list[list[i64]] begin
+    return [[1, 2, 3], [4, 5, 6]]
+end
+fn sg() -> list[list[str]] begin
+    return [["a", "b"], ["c", "d"]]
+end
+fn fg() -> list[list[f64]] begin
+    return [[1.5, 2.5], [3.5, 4.5]]
+end
+fn cube() -> list[list[list[i64]]] begin
+    return [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]
+end
+fn ps() -> list[P] begin
+    return [P { x = 3 }, P { x = 4 }]
+end
+fn qs() -> list[Q] begin
+    return [Q { name = "ab", w = 1.5, n = 7 }, Q { name = "cd", w = 2.5, n = 8 }]
+end
+fn main() -> i64 begin
+    let row = grid()[0]
+    print(row[1])
+    print(len(row))
+    let r2: list[i64] = grid()[1]
+    print(r2[2])
+    let s = sg()[1]
+    print(s[0])
+    let f = fg()[1]
+    print(f[1])
+    let c = cube()[1]
+    print(c[1][0])
+    let plane = cube()[0][1]
+    print(plane[1])
+    for x in sg()[1] begin
+        print(x)
+    end
+    let p = ps()[1]
+    print(p.x)
+    let xs = qs()
+    let a = xs[1]
+    print(a.name)
+    print(a.w * 2.0)
+    let q = qs()[0]
+    print(q.name)
+    print(q.w * 2.0)
+    print(q.n + 1)
+    let t = T { grid = [[1, 2], [3, 4]], tag = "z" }
+    let tr = t.grid[1]
+    print(tr[0])
+    print(t.grid[0][1])
+    return 0
+end

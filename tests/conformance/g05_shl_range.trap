@@ -1,0 +1,1 @@
+^flow: shift count -?[0-9]+ out of range for [iu]64 \(0\.\.63\).* at .*g05_shl_range\.flow:7:[0-9]+$

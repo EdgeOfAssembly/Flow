@@ -1,0 +1,24 @@
+# #77: emit_index_base_kind resolves type aliases for list and pointer bases
+# across parameters, locals, and lambda captures.
+type Ints = list[i64]
+type Bytes = byteptr
+
+fn bump(xs: Ints) -> i64 begin
+    xs[1] = 99
+    return xs[1]
+end
+
+fn poke(b: Bytes) -> i64 begin
+    b[0] = 42
+    return b[0]
+end
+
+fn main() -> i64 begin
+    let xs: Ints = [1, 2, 3]
+    print(bump(xs))
+    let f = |i: i64| xs[i]
+    print(f(1))
+    let b: Bytes = alloca(4)
+    print(poke(b))
+    return 0
+end

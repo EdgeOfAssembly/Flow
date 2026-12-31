@@ -1,0 +1,13 @@
+type I = f64
+type H = fn(fn(I) -> void) -> i64
+fn use(f: fn(I) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+fn main() -> i64 begin
+    let h: H = use
+    type I = i64
+    let h2 = h
+    h2(print)
+    return 0
+end

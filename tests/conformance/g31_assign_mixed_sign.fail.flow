@@ -1,0 +1,10 @@
+# Assignment of a signed value to an unsigned target is mixed-sign (unless a fitting literal).
+fn id(v: i64) -> i64 begin
+    return v
+end
+fn main() -> i64 begin
+    let x: u64 = 0
+    let s: i64 = id(1)
+    x = s
+    return 0
+end

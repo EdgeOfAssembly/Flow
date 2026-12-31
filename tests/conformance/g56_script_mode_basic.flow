@@ -1,0 +1,15 @@
+# Issue #92: script mode runs top-level statements in source order as implicit main.
+fn fs() -> list[f64] begin
+    return [1.5, 2.5]
+end
+
+let a = fs()[1]
+print(a * 2.0)
+
+let sum = 0
+for i = 1 to 5 begin
+    sum = sum + i
+end
+if sum == 10 begin
+    print(sum)
+end

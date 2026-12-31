@@ -1,0 +1,20 @@
+# Audit G2 + backtrace: the innermost frame shows the trapping line (12), not the previous fn's end (7)
+type Hue = enum { Red, Green, Blue }
+fn f(h: Hue) -> i64 begin
+    match h begin
+        case Red: return 1
+        case Green: return 2
+        case Blue: return 3
+    end
+    return 0
+end
+fn g() -> i64 begin
+    let xs = [1, 2, 3]
+    let i = 5
+    return xs[i]
+end
+fn main() -> i64 begin
+    print(f(Hue.Red))
+    print(g())
+    return 0
+end

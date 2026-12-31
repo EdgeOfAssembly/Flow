@@ -1,0 +1,15 @@
+# issue #58 step 1: a fn-typed parameter may be passed on to another
+# fn-typed parameter (a user fold).
+fn apply(f: fn(i64) -> i64, v: i64) -> i64 begin
+    return f(v)
+end
+
+fn fold_with(f: fn(i64) -> i64, v: i64) -> i64 begin
+    return apply(f, v)
+end
+
+fn main() -> i64 begin
+    let n = 3
+    print(fold_with(|x| x + n, 10))
+    return 0
+end

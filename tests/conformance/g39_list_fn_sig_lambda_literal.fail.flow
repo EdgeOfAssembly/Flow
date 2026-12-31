@@ -1,0 +1,5 @@
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> i64] = [|x: f64| x * 2.0]
+    print(fs[0](3))
+    return 0
+end

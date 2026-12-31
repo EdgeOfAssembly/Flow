@@ -1,0 +1,8 @@
+# Audit G2, spec 05 sec:bounds-checking: list read out of range traps in DEBUG
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    let i = 5
+    print(1)
+    print(xs[i])
+    return 0
+end

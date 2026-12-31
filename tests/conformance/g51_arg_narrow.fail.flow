@@ -1,0 +1,18 @@
+# #101: implicit narrowing of a non-literal argument is an error.
+fn id(v: i64) -> i64 begin
+    return v
+end
+fn idu8(v: u8) -> u8 begin
+    return v
+end
+fn idu32(v: u32) -> u32 begin
+    return v
+end
+fn f(x: u8) -> u8 begin
+    return x
+end
+fn main() -> i64 begin
+    let w: u32 = idu32(1000)
+    print(f(w))
+    return 0
+end

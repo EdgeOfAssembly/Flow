@@ -1,0 +1,1 @@
+print is a function value and cannot be passed where a non-function value is expected

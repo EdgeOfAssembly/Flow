@@ -1,0 +1,17 @@
+# Issue #68: print(bool) writes true/false, not 1/0.
+fn flag() -> bool begin
+    return true
+end
+fn main() -> i64 begin
+    print(true)
+    print(false)
+    print(1 == 1)
+    print(1 == 2)
+    let b: bool = true
+    print(b)
+    print(not b)
+    print(flag())
+    print(2 in [1, 2, 3])
+    print(9 in [1, 2, 3])
+    return 0
+end

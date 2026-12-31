@@ -1,0 +1,36 @@
+type P = struct { x: i64, y: i64 }
+fn viaif(c: i64) begin
+    if c == 1 begin
+        return P { x = 1, y = 2 }
+    end
+    return P { x = 3, y = 4 }
+end
+fn viablock(a: i64) begin
+    let t = P { x = a, y = a * 2 }
+    t
+end
+fn chain1(a: i64) begin
+    return viablock(a)
+end
+fn chain2(a: i64) begin
+    return chain1(a + 1)
+end
+type K = enum { A, B }
+fn viamatch(k: K) begin
+    match k begin
+        case A: return P { x = 10, y = 11 }
+        case B: return P { x = 20, y = 21 }
+    end
+end
+fn main() -> i64 begin
+    let a = viaif(1)
+    let b = viaif(2)
+    print(a.x + b.y)
+    let c = chain2(5)
+    print(c.x + c.y)
+    let d = viamatch(K.A)
+    print(d.y)
+    let e = viamatch(K.B)
+    print(e.x)
+    return 0
+end

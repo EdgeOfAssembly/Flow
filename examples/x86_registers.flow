@@ -1,0 +1,94 @@
+# x86_registers.flow — x86-style register emulation with bit16, bit8,
+# bit indexing, and bit slicing
+
+# 16-bit general-purpose registers
+let AX: bit16 = 0x0000
+let BX: bit16 = 0x0000
+let CX: bit16 = 0x0000
+let DX: bit16 = 0x0000
+
+# Access high and low bytes via bit slicing
+fn set_AL(value: bit8) begin
+    # AL is the low byte of AX (bits 0..8)
+    let high = AX[8..16]
+    AX = (high << 8) | value
+end
+
+fn set_AH(value: bit8) begin
+    # AH is the high byte of AX (bits 8..16)
+    let low: bit8 = AX[0..8]
+    AX = (value << 8) | low
+end
+
+fn get_AL() -> bit8 begin
+    AX[0..8]
+end
+
+fn get_AH() -> bit8 begin
+    AX[8..16]
+end
+
+# 32-bit extended register (EAX = AX as lower 16 bits)
+let EAX: bit32 = 0x00000000
+
+fn set_AX(value: bit16) begin
+    let high: bit16 = EAX[16..32]
+    EAX = (high << 16) | value
+end
+
+fn get_AX() -> bit16 begin
+    EAX[0..16]
+end
+
+# FLAGS register emulation
+let FLAGS: bit16 = 0x0000
+
+# Individual flag bits
+fn set_carry() begin
+    FLAGS[0] = true       # CF (carry flag) is bit 0
+end
+
+fn set_zero() begin
+    FLAGS[6] = true       # ZF (zero flag) is bit 6
+end
+
+fn set_sign() begin
+    FLAGS[7] = true       # SF (sign flag) is bit 7
+end
+
+fn set_overflow() begin
+    FLAGS[11] = true      # OF (overflow flag) is bit 11
+end
+
+fn get_carry() -> bool begin
+    FLAGS[0]
+end
+
+fn get_zero() -> bool begin
+    FLAGS[6]
+end
+
+# MOV instruction emulation
+fn mov(dest: bit16, src: bit16) -> bit16 begin
+    src
+end
+
+# ADD instruction with flag updates
+fn add_with_flags(a: bit16, b: bit16) -> bit16 begin
+    let result: bit16 = a + b
+    # Set carry if overflow beyond 16 bits
+    FLAGS[0] = (a + b) > 0xFFFF
+    # Set zero if result is 0
+    FLAGS[6] = result == 0
+    result
+end
+
+# Demo: simple register operations
+fn demo() begin
+    AX = 0x1234
+    let al = get_AL()          # 0x34
+    let ah = get_AH()          # 0x12
+
+    BX = 0x5678
+    AX = add_with_flags(AX, BX) # AX = 0x68AC, flags updated
+end

@@ -1,0 +1,18 @@
+# issue #58 step 1: a fn-typed parameter may be passed to built-in map
+# and to parallel_for.
+fn use_map(f: fn(i64) -> i64, xs: list[i64]) -> i64 begin
+    let ys = map(xs, f)
+    return ys[0]
+end
+
+fn use_pf(f: fn(i64) -> i64, n: i64) -> i64 begin
+    let rs = parallel_for(0, n, f, 2)
+    return rs[0]
+end
+
+fn main() -> i64 begin
+    let k = 3
+    print(use_map(|x| x + k, [10, 20]))
+    print(use_pf(|x| x + k, 4))
+    return 0
+end

@@ -1,0 +1,40 @@
+import "convert.flow"
+
+fn in_fn() -> u64 begin
+    let m = 0o755
+    let b = 0b1110
+    return cast[u64]((m & 0o7) + (b | 1))
+end
+
+fn main() -> i64 begin
+    # largest legal literal in every base (2^64-1)
+    print(0xFFFF_FFFF_FFFF_FFFFu)
+    print(0b1111111111111111111111111111111111111111111111111111111111111111u)
+    print(0o1777777777777777777777u)
+    print(18446744073709551615)
+    # separators in decimal and hex
+    print(1_000_000 + 1'000)
+    print(0xFF_FF)
+    print(0xFF'FF)
+    print(1_000_000_000_000u)
+    # separators in binary and octal, uppercase prefixes and suffix
+    print(0b1010_0101)
+    print(0O7'5'5)
+    print(0B1111_1111U)
+    # plain zero and zero with suffix
+    print(0)
+    print(0u)
+    # literals above INT64_MAX are u64 outside when (S2)
+    print(9223372036854775808)
+    # prefixed literals with e digits stay integers inside functions
+    print(in_fn())
+    print(0xBEEF & 0xFF)
+    # INT64_MIN in every base still works
+    print(-9223372036854775808)
+    print(-0x8000_0000_0000_0000)
+    print(-0b1000000000000000000000000000000000000000000000000000000000000000)
+    # floats keep their separators
+    print(1_000.5)
+    print(0.5)
+    return 0
+end

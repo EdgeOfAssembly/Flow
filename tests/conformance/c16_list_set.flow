@@ -1,0 +1,12 @@
+# spec 04 iv[0] = 0xaa, 09 appendix c[j] = ...: list element assignment stores the value
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    xs[0] = 9
+    print(xs[0])
+    let ys: list[i64] = [1, 2, 3]
+    let i = 1
+    ys[i] = 8
+    print(ys[1])
+    print(len(ys))
+    return 0
+end

@@ -1,0 +1,95 @@
+# Direct and compound stores to @net fields of fixed-array elements convert
+# to network byte order; list elements keep their own single conversion.
+@net
+type Inner = struct {
+    port: u16,
+    seq: i32
+}
+@net
+type H = struct {
+    port: u16,
+    seq: u32,
+    s16: i16,
+    s32: i32,
+    big: u64,
+    b: u8,
+    inner: Inner
+}
+fn mk() -> H begin
+    return H { port = 1, seq = 1, s16 = 1, s32 = 1, big = 5, b = 7, inner = Inner { port = 1234, seq = -9 } }
+end
+fn main() -> i64 begin
+    let arr: H[2] = [mk(), mk()]
+    print(arr[0].port)
+    arr[0].port = 8080
+    print(arr[0].port)
+    arr[0].port += 1
+    print(arr[0].port)
+    arr[0].s16 = -2
+    print(arr[0].s16)
+    arr[0].s16 -= 1
+    print(arr[0].s16)
+    arr[0].seq = 16909060
+    print(arr[0].seq)
+    arr[0].seq += 1
+    print(arr[0].seq)
+    arr[0].s32 = -3
+    print(arr[0].s32)
+    arr[0].s32 -= 1
+    print(arr[0].s32)
+    let i: i64 = 0
+    arr[i].inner.port = 4321
+    print(arr[i].inner.port)
+    arr[i].inner.port += 1
+    print(arr[i].inner.port)
+    arr[i].port -= 1
+    print(arr[i].port)
+    print(arr[1].port)
+
+    let grid: H[2][2] = [[mk(), mk()], [mk(), mk()]]
+    print(grid[1][0].port)
+    print(grid[1][0].inner.port)
+    grid[1][0].inner.port = 4321
+    print(grid[1][0].inner.port)
+    grid[1][0].inner.seq -= 1
+    print(grid[1][0].inner.seq)
+    grid[1][0].port = 8080
+    print(grid[1][0].port)
+    grid[1][0].port += 1
+    print(grid[1][0].port)
+    grid[1][0].s16 = -2
+    print(grid[1][0].s16)
+    grid[1][0].s16 -= 1
+    print(grid[1][0].s16)
+    grid[1][0].seq = 16909060
+    print(grid[1][0].seq)
+    grid[1][0].seq += 1
+    print(grid[1][0].seq)
+    grid[1][0].s32 = -3
+    print(grid[1][0].s32)
+    grid[1][0].s32 -= 1
+    print(grid[1][0].s32)
+
+    let xs: list[H] = [mk(), mk()]
+    xs[0].port = 8080
+    print(xs[0].port)
+    xs[0].port += 1
+    print(xs[0].port)
+    xs[0].s16 = -2
+    print(xs[0].s16)
+    xs[0].s16 -= 1
+    print(xs[0].s16)
+    xs[0].seq = 16909060
+    print(xs[0].seq)
+    xs[0].seq += 1
+    print(xs[0].seq)
+    xs[0].s32 = -3
+    print(xs[0].s32)
+    xs[0].s32 -= 1
+    print(xs[0].s32)
+    let inferred = [mk()]
+    inferred[0].port = 9090
+    inferred[0].port += 1
+    print(inferred[0].port)
+    return 0
+end

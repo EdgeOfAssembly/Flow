@@ -1,0 +1,14 @@
+# Safe-runtime 3b (Arch): --release as[T] is the modular conversion, same as cast[T] and wrap[T]
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(as[u8](id(300)))
+    print(as[u8](id(-1)))
+    print(as[u64](id(-1)) == 0xffffffffffffffff)
+    print(as[i8](id(200)))
+    return 0
+end

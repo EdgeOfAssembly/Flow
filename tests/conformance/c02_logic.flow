@@ -1,0 +1,20 @@
+# 03-core-syntax.tex, Boolean Logic Operators: short-circuit, keyword and symbol forms
+fn t(tag: str) -> bool begin
+    print("t" + tag)
+    return true
+end
+fn f(tag: str) -> bool begin
+    print("f" + tag)
+    return false
+end
+fn main() -> i64 begin
+    if f("1") and t("2") do print("bad1")
+    if t("3") or f("4") do print("ok2")
+    if f("5") && t("6") do print("bad3")
+    if t("7") || f("8") do print("ok4")
+    if not f("9") do print("ok5")
+    if !f("10") do print("ok6")
+    if f("11") or t("12") and f("13") do print("bad7")
+    print("end")
+    return 0
+end

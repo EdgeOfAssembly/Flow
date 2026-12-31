@@ -1,0 +1,33 @@
+# #94: a nested lambda's parameter or local shadows an outer name: the outer lambda still captures
+# its own use of that name, and the shadow is never taken for a capture.
+fn use(f: fn(i64) -> i64) -> i64 = f(10)
+fn main() -> i64 begin
+    let n = 5
+    let xs = [1, 2]
+    # outer uses the enclosing n; inner param n shadows it
+    let a = map(xs, |x| begin
+        let inner = use(|n| n * 2)
+        return x + n + inner
+    end)
+    print(a[0])
+    # inner param shadows an outer-lambda local
+    let b = map(xs, |x| begin
+        let t = x + 1
+        let r = use(|t| t + 100)
+        return r + t
+    end)
+    print(b[1])
+    # inner param shadows the outer lambda's own parameter
+    let c = map(xs, |x| use(|x| x + 7))
+    print(c[0])
+    # inner let shadows an enclosing name; the enclosing n is still used afterwards
+    let d = map(xs, |x| begin
+        let r = use(|k| begin
+            let n = k + 1
+            return n
+        end)
+        return r + n
+    end)
+    print(d[0])
+    return 0
+end

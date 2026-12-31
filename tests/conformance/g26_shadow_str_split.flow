@@ -1,0 +1,18 @@
+# #78: a user fn named like a builtin wins in every form, typed by its signature.
+fn str_split(s: str, n: i64) -> i64 begin
+    return n * 2 + 1
+end
+fn main() -> i64 begin
+    let a = str_split("abc", 4)
+    let b = "abc".str_split(5)
+    let c = "abc" |> str_split(6)
+    print(a)
+    print(b)
+    print(c)
+    # let-type inference follows the user function: these are i64, not list[str]
+    print(a + b + c)
+    let d = "x" |> str_split(10)
+    let e = d * 2
+    print(e)
+    return 0
+end

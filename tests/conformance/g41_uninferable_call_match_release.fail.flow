@@ -1,0 +1,14 @@
+# #156: spin has no inferable result type (its only return is a call of itself).
+fn spin(n) begin
+    print(n)
+    return spin(n + 1)
+end
+type P = struct { a: i64 }
+type Hue = enum { Red, Green }
+fn main() -> i64 begin
+    match spin(0) begin
+        case Red: print(1)
+        case Green: print(2)
+    end
+    return 0
+end

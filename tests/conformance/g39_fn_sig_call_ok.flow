@@ -1,0 +1,18 @@
+fn mk2(x: f64) -> fn(f64) -> f64 begin
+    return |y: f64| y + x
+end
+fn mk1(x: i64) -> fn(i64) -> i64 begin
+    return |y: i64| y + x
+end
+fn main() -> i64 begin
+    let f: fn(i64) -> i64 = mk1(2)
+    let h = |g: fn(i64) -> i64| g(10)
+    let add = |a: i64| |b: i64| a + b
+    let g2: fn(i64) -> i64 = add(5)
+    let fs: list[fn(i64) -> i64] = [mk1(1), mk1(3)]
+    print(f(1))
+    print(h(mk1(4)))
+    print(g2(1))
+    print(fs[1](1))
+    return 0
+end

@@ -1,0 +1,8 @@
+# spec 04 i64 range: the i64 minimum literal is a valid i64 (C needs INT64_MIN, not -9223372036854775808)
+fn main() -> i64 begin
+    let m = -9223372036854775808
+    print(m < 0)
+    print(-9223372036854775808 < 0)
+    print(m + 1 < 0)
+    return 0
+end

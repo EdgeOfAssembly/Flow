@@ -1,0 +1,38 @@
+# len() on a fixed array returns its length, like .len (direct, aliased,
+# alias chain, local alias, struct field, 2D array and a row of a 2D array).
+type B = u8[4]
+type C = B
+
+type S = struct { b: i64[2][3] }
+
+fn generic_len[T](x: T) -> T begin
+    let b: u8[4] = [1, 2, 3, 4]
+    print(len(b))
+    return x
+end
+
+fn main() -> i64 begin
+    type L = u8[6]
+    let a: u8[4]
+    let b: B
+    let c: C
+    let l: L
+    let d: i64[2][3]
+    let s: S = S { b = [[1, 2, 3], [4, 5, 6]] }
+    print(len(a))
+    print(a.len)
+    print(len(b))
+    print(b.len)
+    print(len(c))
+    print(len(l))
+    print(len((a)))
+    print(len(d))
+    print(d.len)
+    print(len(d[0]))
+    print(d[0].len)
+    print(len(s.b))
+    print(s.b.len)
+    print(len(s.b[1]))
+    print(generic_len(1))
+    return 0
+end

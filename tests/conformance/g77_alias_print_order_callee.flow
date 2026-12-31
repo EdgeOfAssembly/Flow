@@ -1,0 +1,10 @@
+type H = fn(f64) -> void
+fn main() -> i64 begin
+    type G = H
+    fn callg(g: G) -> void begin
+        g(1.5)
+    end
+    type H = fn(i64) -> void
+    callg(print)
+    return 0
+end

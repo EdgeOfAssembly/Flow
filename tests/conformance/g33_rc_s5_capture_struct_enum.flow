@@ -1,0 +1,26 @@
+# #119 S5: escaping closures capturing S3 struct and S3 payload enum holding str/list.
+type Box = struct { label: str, items: list[i64] }
+type Msg = enum { Text(str), Batch(list[i64]) }
+
+fn make_box_reader(name: str, n: i64) -> fn() -> str begin
+    let b = Box { label = name + ":", items = [n, n + 1] }
+    return | | b.label + (b.items[0] + b.items[1])
+end
+
+fn make_msg_reader(tag: str) -> fn() -> str begin
+    let m = Msg.Text("msg-" + tag)
+    return | | begin
+        match m begin
+            case Text(s): return s
+            case Batch(xs): return "n=" + len(xs)
+        end
+    end
+end
+
+fn main() -> i64 begin
+    let rb = make_box_reader("sum", 20)
+    print(rb())
+    let rm = make_msg_reader("ok")
+    print(rm())
+    return 0
+end

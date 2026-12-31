@@ -1,0 +1,109 @@
+# #139: map / filter over and producing list[Struct] and list[RichEnum]
+# (including S3 RC structs with elem_drop/elem_retain hooks).
+type P = struct { x: i64 }
+type Big = struct { a: i64, b: i64, c: i64, d: i64 }
+type Box = struct { xs: list[i64], tag: i64 }
+type Opt = enum {
+    Empty,
+    Some(i64)
+}
+
+fn id_p(p: P) -> P begin
+    return p
+end
+
+fn id_box(b: Box) -> Box begin
+    return b
+end
+
+fn sum_ps(xs: list[P]) -> i64 begin
+    let s = 0
+    for p in xs begin
+        s = s + p.x
+    end
+    return s
+end
+
+fn main() -> i64 begin
+    let ps = [P { x = 10 }, P { x = 20 }, P { x = 30 }]
+
+    # Direct index + field access (annotated and inferred lambda param)
+    print(map(ps, |p: P| p)[0].x)
+    print(map(ps, |p| p)[1].x)
+    print(map(ps, |p| p.x)[2])
+
+    # Unannotated let + scalar -> struct
+    let qs = map(ps, |p: P| P { x = p.x + 1 })
+    print(qs[0].x)
+    let from_i = map([1, 2, 3], |i: i64| P { x = i * 10 })
+    print(from_i[2].x)
+    print(map([4, 5], |i: i64| P { x = i * 7 })[1].x)
+
+    # Named fn, UFCS, pipe
+    print(map(ps, id_p)[0].x)
+    print(ps.map(id_p)[1].x)
+    let piped = ps |> map(|p: P| P { x = p.x + 2 })
+    print(piped[2].x)
+
+    # Filter + chaining
+    let filt = filter(ps, |p: P| p.x > 15)
+    print(filt[0].x)
+    print(filter(ps, |p| p.x > 25)[0].x)
+    let chained = filter(map(ps, |p: P| P { x = p.x - 15 }), |q: P| q.x > 0)
+    print(chained[0].x)
+    print(chained[1].x)
+    print(map(map(ps, |p: P| P { x = p.x + 1 }), |q| P { x = q.x * 2 })[1].x)
+
+    # Passing to function + for-in
+    print(sum_ps(map(ps, |p: P| P { x = p.x * 2 })))
+    let acc = 0
+    for p in map(ps, |p: P| P { x = p.x + 5 }) begin
+        acc = acc + p.x
+    end
+    print(acc)
+
+    # >16-byte struct (SysV ABI by-value pass/return)
+    let bigs = [Big { a = 1, b = 2, c = 3, d = 4 }, Big { a = 10, b = 20, c = 30, d = 40 }]
+    let big2 = map(bigs, |v: Big| Big { a = v.a + 1, b = v.b + 2, c = v.c + 3, d = v.d + 4 })
+    print(big2[1].a + big2[1].b + big2[1].c + big2[1].d)
+    let big_sums = map(bigs, |v: Big| v.a + v.b + v.c + v.d)
+    print(big_sums[1])
+
+    # Rich enum returned by map
+    let opts = map([7, 8], |i: i64| Opt.Some(i * 10))
+    let r = 0
+    match opts[1] begin
+        case Empty: r = 0
+        case Some(v): r = v
+    end
+    print(r)
+
+    # S3 RC structs: elem_drop / elem_retain hooks on map / filter results
+    let bs = [Box { xs = [1, 2], tag = 1 }, Box { xs = [3, 4, 5], tag = 2 }]
+    let q = map(bs, |b: Box| b)[0]
+    print(q.xs[0] + q.xs[1] + q.tag)
+    let bqs = map(bs, |b: Box| Box { xs = b.xs, tag = b.tag + 10 })
+    print(bqs[1].xs[2] + bqs[1].tag)
+    let bns = map(bs, id_box)
+    print(bns[0].xs[1])
+    let bfs = filter(bs, |b: Box| b.tag > 1)
+    print(len(bfs))
+    print(bfs[0].xs[0])
+    let bch = map(filter(bs, |b: Box| b.tag > 0), |b: Box| Box { xs = b.xs + [99], tag = b.tag * 10 })
+    print(bch[0].xs[2] + bch[1].tag)
+    let inner = map(bs, |b: Box| b.xs)
+    print(inner[1][1])
+    let rows: list[list[i64]] = [[10, 20], [30, 40]]
+    let made = map(rows, |row: list[i64]| Box { xs = row, tag = len(row) })
+    print(made[1].xs[0] + made[1].tag)
+    let emp: list[Box] = []
+    let emp2 = map(emp, |b: Box| b)
+    print(len(emp2))
+    let s = 0
+    for b in map(bs, |b: Box| Box { xs = b.xs, tag = b.tag + 100 }) begin
+        s = s + b.xs[0] + b.tag
+    end
+    print(s)
+
+    return 0
+end

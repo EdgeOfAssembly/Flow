@@ -1,0 +1,21 @@
+# #94: free-variable analysis sees every expression form of a lambda body, so a captured name used
+# only inside a struct literal field or a for-loop body is captured (the struct literal case was missed).
+type P = struct { x: i64, y: i64 }
+fn main() -> i64 begin
+    let n = 5
+    let m = 7
+    let ys = map([1, 2], |x| begin
+        let p = P { x = n, y = x }
+        return p.x + p.y
+    end)
+    print(ys[1])
+    let zs = map([1, 2], |x| begin
+        let s = 0
+        for i in 0..3 begin
+            s = s + i + m
+        end
+        return s + x
+    end)
+    print(zs[0])
+    return 0
+end

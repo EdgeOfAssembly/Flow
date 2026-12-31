@@ -1,0 +1,19 @@
+# Issue #41: `for x in str_split(...)` written inline types x as str.
+fn main() -> i64 begin
+    for x in str_split("a,bb,ccc", ",") begin
+        print(x)
+    end
+    let n = 0
+    for x in str_split("a,bb,ccc", ",") begin
+        n = n + len(x)
+    end
+    print(n)
+    for x in "m n".str_split(" ") begin
+        print(x)
+    end
+    let parts = "p-q".str_split("-")
+    for x in parts begin
+        print(x)
+    end
+    return 0
+end

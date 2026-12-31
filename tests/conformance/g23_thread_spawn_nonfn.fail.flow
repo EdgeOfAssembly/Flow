@@ -1,0 +1,5 @@
+# #56: thread_spawn needs a function
+fn main() -> i64 begin
+    let t = thread_spawn(42)
+    return thread_wait(t)
+end

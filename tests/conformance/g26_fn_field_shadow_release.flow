@@ -1,0 +1,14 @@
+# #79: a fn-typed field wins over a same-named function (h.run(x) calls the field), field reassignment,
+# and the plain function is still callable.
+fn add3(x: i64) -> i64 = x + 3
+fn twice(x: i64) -> i64 = x * 2
+fn run(x: i64) -> i64 = x + 1000
+type Job = struct { run: fn(i64) -> i64 }
+fn main() -> i64 begin
+    let j: Job = Job { run = add3 }
+    print(j.run(1))
+    j.run = twice
+    print(j.run(21))
+    print(run(1))
+    return 0
+end

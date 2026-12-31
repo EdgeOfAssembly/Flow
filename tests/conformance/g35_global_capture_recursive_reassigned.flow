@@ -1,0 +1,25 @@
+# #142: a module-level fn value initialised with a placeholder and later assigned a recursive
+# lambda is read through the global at call time (it used to be captured by value: fact(5) was 0).
+let fact = |n: i64| 0
+let half = |x: f64| 0.0
+fn main() -> i64 begin
+    fact = |n: i64| begin
+        if n <= 1 begin
+            return 1
+        end
+        return n * fact(n - 1)
+    end
+    half = |x: f64| begin
+        if x < 1.0 begin
+            return x
+        end
+        return half(x / 2.0)
+    end
+    print(fact(5))
+    print(half(12.0))
+    let g = |k: i64| fact(k) + 1
+    print(g(4))
+    fact = |n: i64| n
+    print(g(4))
+    return 0
+end

@@ -1,0 +1,11 @@
+# S2: a literal above INT64_MAX infers u64 in unannotated let, lambda, and expression-body fn
+
+fn big_fn() = 18446744073709551615
+fn main() -> i64 begin
+    let big = 18446744073709551615
+    print(big)
+    let lam = | | 18446744073709551615
+    print(lam())
+    print(big_fn())
+    return 0
+end

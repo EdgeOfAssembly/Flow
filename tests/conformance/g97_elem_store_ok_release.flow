@@ -1,0 +1,12 @@
+type S = struct { f: list[u8] }
+fn main() -> i64 begin
+    let a: list[u8] = [1, 2]
+    let s: S = S { f = [1, 2] }
+    let w: u8 = 7
+    a[0] = w
+    a[1] = 255
+    s.f[1] = w
+    print(a)
+    print(s.f)
+    return 0
+end

@@ -1,0 +1,14 @@
+fn wrap(x: str) -> str begin
+    return x
+end
+fn shadowed() -> i64 begin
+    fn wrap[T](x: T) begin
+        return x + x
+    end
+    return wrap[i64](7)
+end
+fn main() -> i64 begin
+    print(shadowed())
+    print(wrap("hi"))
+    return 0
+end

@@ -1,0 +1,48 @@
+# math.flow — scalar math (foreign / host C libm)
+#
+# Matrix linear algebra and clustering live in matrix.flow.
+# Import this file for the scalar libm functions and the constants PI and E.
+
+# All of these are flowc builtins, available without the import; the declarations below
+# document the signatures.  Each lowers to the C libm function of the same name applied to
+# (double) arguments (an i64 argument converts exactly as in C).  Semantics are IEEE-754
+# binary64 / libm: NaN and Inf propagate, nothing traps, errno is ignored.
+# A user function with the same name wins in its scope (flowc warns).
+
+fn sqrt(x: f64) -> f64
+    # Square root. Foreign — lowered to C libm sqrt.  sqrt(-1) is nan.
+
+fn pow(x: f64, y: f64) -> f64
+    # x raised to y. Foreign — lowered to C libm pow.
+    # (Also available as a flowc builtin today.)
+
+fn sin(x: f64) -> f64      # radians
+fn cos(x: f64) -> f64
+fn tan(x: f64) -> f64
+fn asin(x: f64) -> f64     # nan outside [-1, 1]
+fn acos(x: f64) -> f64     # nan outside [-1, 1]
+fn atan(x: f64) -> f64
+fn atan2(y: f64, x: f64) -> f64   # angle of (x, y) in (-pi, pi]; atan2(0, -1) is pi
+fn sinh(x: f64) -> f64
+fn cosh(x: f64) -> f64
+fn tanh(x: f64) -> f64
+fn exp(x: f64) -> f64
+fn log(x: f64) -> f64      # natural log; log(0) is -inf, log(x < 0) is nan
+fn log2(x: f64) -> f64
+fn log10(x: f64) -> f64
+fn floor(x: f64) -> f64    # result stays f64
+fn ceil(x: f64) -> f64
+fn round(x: f64) -> f64    # halves away from zero: round(2.5) is 3, round(-2.5) is -3
+fn trunc(x: f64) -> f64    # toward zero
+fn fabs(x: f64) -> f64     # fabs(-0.0) is +0.0
+fn fmod(x: f64, y: f64) -> f64    # remainder with the sign of x; fmod(x, 0) is nan
+fn hypot(x: f64, y: f64) -> f64   # sqrt(x*x + y*y) without intermediate overflow
+fn cbrt(x: f64) -> f64     # real cube root; cbrt(-8) is -2
+
+# Constants (need the import).
+let PI: f64 = 3.141592653589793
+let E: f64 = 2.718281828459045
+
+# Error codes for math functions returning Result* (in .err when ok = 0).
+let MATH_EDOMAIN: i64 = 1      # input outside the function's domain
+let MATH_EOVERFLOW: i64 = 2    # exact result does not fit the return type

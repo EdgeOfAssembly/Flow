@@ -1,0 +1,16 @@
+# (--release) S3: shortest round-trip f64/f32 print, trailing .0 for whole numbers, normalized specials
+
+fn main() -> i64 begin
+    print(-0.0)
+    print(1.0 / 0.0)
+    print(-1.0 / 0.0)
+    print(0.0 / 0.0)
+    print(5e-324)
+    print(1.7976931348623157e308)
+    print(0.1 + 0.2)
+    print(1.0 / 3.0)
+    print(2.0)
+    print(1.1f)
+    print(1e20)
+    return 0
+end

@@ -1,0 +1,30 @@
+# Void-returning expression-body lambdas (calls to fn(...)->void params,
+# nested void expression lambdas, higher-order void callbacks, and block-bodied void lambdas).
+fn emit_two(x: f64) -> void begin
+    print(x)
+end
+
+fn run_with(cb: fn(fn(f64) -> void) -> void) -> void begin
+    cb(print)
+end
+
+fn main() -> i64 begin
+    # Expression-body lambda calling a fn(...)->void parameter
+    let h = |f: fn(f64) -> void| f(1.5)
+    h(print)
+
+    # Nested expression-body lambda calling a void lambda
+    let outer = |g: fn(f64) -> void| h(g)
+    outer(emit_two)
+
+    # Passed to a higher-order function expecting -> void
+    run_with(|f: fn(f64) -> void| f(3.5))
+
+    # Block-bodied version still works
+    let hb = |f: fn(f64) -> void| begin
+        f(4.5)
+    end
+    hb(print)
+
+    return 0
+end

@@ -1,0 +1,7 @@
+# #108: the same at module level (a module-level nested list of lambdas).
+let k = 3
+let o2 = [[|x: i64| x * k]]
+fn main() -> i64 begin
+    print(o2[0][0](4))
+    return 0
+end

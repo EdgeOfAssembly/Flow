@@ -1,0 +1,34 @@
+# #119 S5: escaping closures capturing annotated and unannotated list[i64] and list[str].
+fn make_summer(a: i64, b: i64) -> fn(i64) -> i64 begin
+    let xs: list[i64] = [a, b, a + b]
+    return |k: i64| xs[0] + xs[1] + xs[2] + k
+end
+
+fn make_unann_len(a: i64, b: i64) -> fn() -> i64 begin
+    let xs = [a, b, a + b]
+    return | | len(xs)
+end
+
+fn make_list_getter(a: i64, b: i64) -> fn() -> list[i64] begin
+    let xs = [a, b]
+    return | | xs
+end
+
+fn make_word_picker(p: str) -> fn(i64) -> str begin
+    let words: list[str] = [p + "1", p + "2"]
+    return |i: i64| words[i]
+end
+
+fn main() -> i64 begin
+    let s = make_summer(3, 4)
+    print(s(10))
+    let u = make_unann_len(1, 2)
+    print(u())
+    let g = make_list_getter(7, 8)
+    let ys = g()
+    print(ys[0] + ys[1])
+    let w = make_word_picker("item-")
+    print(w(0))
+    print(w(1))
+    return 0
+end

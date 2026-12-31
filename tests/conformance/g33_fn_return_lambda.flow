@@ -1,0 +1,13 @@
+# #58 regression: a fn declared `-> fn(i64) -> i64` returns a capturing lambda whose
+# parameter type comes from the declared return type; bound unannotated and annotated.
+fn make_adder(n: i64) -> fn(i64) -> i64 begin
+    return |x| x + n
+end
+fn main() -> i64 begin
+    let add3 = make_adder(3)
+    print(add3(10))
+    let add4: fn(i64) -> i64 = make_adder(4)
+    print(add4(10))
+    print(make_adder(5)(10))
+    return 0
+end

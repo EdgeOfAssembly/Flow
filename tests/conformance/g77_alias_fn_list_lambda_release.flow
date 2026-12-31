@@ -1,0 +1,54 @@
+# #204 follow-up: a lambda in a list literal takes its parameter types from
+# the expected list type even when the fn element type (or the list type) is
+# an alias: type Al = fn(f64) -> f64, type L = list[Al].
+type Al = fn(f64) -> f64
+type L = list[Al]
+type Cur = fn(f64) -> fn(f64) -> f64
+
+fn mk() -> list[Al] begin
+    return [|x| x * 2.0]
+end
+
+fn first(fs: list[Al]) -> f64 begin
+    return fs[0](2.0)
+end
+
+fn mkl() -> L begin
+    return [|x| x * 3.0]
+end
+
+fn usel(fs: L) -> f64 begin
+    return fs[0](3.0)
+end
+
+fn mkn() -> list[list[Al]] begin
+    return [[|x| x + 1.0]]
+end
+
+fn mkmap() -> list[Al] begin
+    return map([4.0], |k| |x| x * k)
+end
+
+fn mkcur() -> list[Cur] begin
+    return [|x| |y| x * y]
+end
+
+fn main() -> i64 begin
+    let fs = mk()
+    print(fs[0](2.0))
+    print(first([|x| x * 2.0]))
+    let ls: L = mkl()
+    print(ls[0](2.0))
+    print(usel([|x| x * 2.0]))
+    let ann: list[Al] = [|x| x * 5.0]
+    print(ann[0](2.0))
+    ann = [|x| x * 6.0]
+    print(ann[0](2.0))
+    let nn = mkn()
+    print(nn[0][0](2.0))
+    let mm = mkmap()
+    print(mm[0](2.0))
+    let cc = mkcur()
+    print(cc[0](2.0)(3.0))
+    return 0
+end

@@ -1,0 +1,90 @@
+# Issue #121: expression-alias macros calling user fns, builtins, and types
+# must not capture those non-value identifiers as `let flow__mcap_N_* = *`,
+# while still hygienically capturing in-scope value bindings (`let`/params).
+# List/str-returning alias calls are avoided here: they hit a pre-existing
+# macro block-expression RC leak (not part of #121), so map/str_upper results
+# are reduced to scalars.
+
+type Color = enum { Red, Green, Blue }
+
+type Pair = struct { a: i64, b: i64 }
+
+fn double_it(x: i64) -> i64 begin
+    return x * 2
+end
+
+fn shadow_fn(x: i64) -> i64 begin
+    return x * 100
+end
+
+let top_offset = 10
+
+# 1. Top-level alias calling a user fn defined before it
+alias twice_plus = |x| double_it(x) + 1
+
+# 2. Top-level alias calling a user fn defined after it (forward call)
+alias triple_call = |x| triple_it(x)
+
+# 3. Top-level alias calling a user fn AND capturing a module-level let
+alias twice_off = |x| double_it(x) + top_offset
+
+# 4. Top-level alias passing a user fn as value to map
+alias map_double_len = |xs: list[i64]| len(map(xs, double_it))
+alias map_double_sum = |xs: list[i64]| sum_list(map(xs, double_it))
+
+# 5. Top-level alias constructing a struct and referencing an enum
+alias make_pair = |x| Pair { a = x, b = double_it(x) }
+alias is_red = |c| c == Color.Red
+
+fn sum_list(xs: list[i64]) -> i64 begin
+    let s = 0
+    for x in xs begin
+        s = s + x
+    end
+    return s
+end
+
+fn triple_it(x: i64) -> i64 begin
+    return x * 3
+end
+
+fn test_local_alias(p: i64) -> i64 begin
+    let base = 7
+    alias local_mix = |x| double_it(x) + base + p
+    let base = 999
+    return local_mix(4)
+end
+
+fn test_shadowed_fn_local() -> i64 begin
+    let shadow_fn = 40
+    alias use_shadow = |x| x + shadow_fn
+    let shadow_fn = 999
+    return use_shadow(2)
+end
+
+fn test_builtin_and_fn(s: str) -> i64 begin
+    alias shout_len = |t: str| len(str_upper(t))
+    return shout_len(s)
+end
+
+fn main() -> i64 begin
+    let top_offset = 999
+    print(twice_plus(5))
+    print(triple_call(4))
+    print(twice_off(5))
+
+    print(map_double_len([1, 2, 3]))
+    print(map_double_sum([1, 2, 3]))
+
+    let pr = make_pair(6)
+    print(pr.a)
+    print(pr.b)
+    print(is_red(Color.Red))
+    print(is_red(Color.Blue))
+
+    print(test_local_alias(3))
+    print(test_shadowed_fn_local())
+    print(test_builtin_and_fn("ok"))
+    print(shadow_fn(2))
+    return 0
+end

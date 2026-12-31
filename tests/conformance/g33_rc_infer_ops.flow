@@ -1,0 +1,33 @@
+// #119 S2 (PR #162 review): `a + b`, slices, set_at, aliases and `[a[0], b[0]]` of inferred lists of lists.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn main() -> i64 begin
+    let a = [[1, 2]]
+    let b = [[3, 4]]
+    let c = a + b
+    let x = c[1]
+    c[1] = [0]
+    print(x[0])
+    let s = c[0..1]
+    let w = s[0]
+    s[0] = mk(6)
+    print(w[1])
+    let d = a
+    let v = d[0]
+    d[0] = [5, 5]
+    print(v[0])
+    let e = [a[0], b[0]]
+    let u = e[1]
+    e[1] = [8]
+    print(u[1])
+    let q = [7, 8]
+    let f = set_at(a, 0, q)
+    let t = f[0]
+    f[0] = [1]
+    q[0] = 70
+    print(t[0])
+    print(a[0][0])
+    return 0
+end

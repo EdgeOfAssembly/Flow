@@ -1,0 +1,7 @@
+# Expected list[f64] must not leak into an index expression.
+fn main() -> i64 begin
+    let xss: list[list[f64]] = [[1.5], [2.5]]
+    let xs: list[f64] = xss[[0, 0.5][0]]
+    print(xs[0])
+    return 0
+end

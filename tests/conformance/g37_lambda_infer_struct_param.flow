@@ -1,0 +1,14 @@
+# #130 review (Arch): an unannotated struct param is typed from the call-site struct value.
+type P = struct { x: i64, y: f64 }
+fn mk(a: i64) -> P begin
+    return P { x = a, y = 0.5 }
+end
+fn main() -> i64 begin
+    let g = |p| p.x
+    let q = P { x = 4, y = 0.5 }
+    print(g(q))
+    print(g(mk(7)))
+    let h = |p| p.y * 2.0
+    print(h(q))
+    return 0
+end

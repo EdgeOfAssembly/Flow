@@ -1,0 +1,18 @@
+# Generic fn-typed parameters: print, a typed print alias and user fns bind T.
+fn apply[T](f: fn(T) -> void, x: T) begin
+    f(x)
+end
+fn show(n: i64) begin
+    print(n * 10)
+end
+fn twice(f: fn(i64) -> i64, x: i64) -> i64 = f(f(x))
+fn inc(n: i64) -> i64 = n + 1
+fn main() -> i64 begin
+    apply[i64](print, 5)
+    let pi: fn(i64) -> void = print
+    apply[i64](pi, 6)
+    apply(show, 7)
+    apply[i64](show, 8)
+    print(twice(inc, 1))
+    return 0
+end

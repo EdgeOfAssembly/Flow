@@ -1,0 +1,22 @@
+# #140: module-level `let g = P{..}` and `let h = g` keep the struct type.
+type P = struct { x: i64, y: i64 }
+fn mk(n: i64) begin
+    return P { x = n, y = n + 1 }
+end
+let g = P { x = 7, y = 1 }
+let h = g
+let m = mk(20)
+let ps = [P { x = 1, y = 2 }, P { x = 3, y = 4 }]
+fn sum() -> i64 begin
+    return g.x + h.x + m.y
+end
+fn main() -> i64 begin
+    print(g.x + h.x)
+    print(sum())
+    let c = h
+    c.x = 99
+    print(h.x)
+    print(c.x)
+    print(ps[1].y)
+    return 0
+end

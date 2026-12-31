@@ -1,0 +1,25 @@
+# #104: two globals assigned lambdas that call each other through the globals
+# (mutual recursion); each lambda sees the other's final value.
+let is_even: fn(i64) -> bool = |n: i64| true
+let is_odd: fn(i64) -> bool = |n: i64| false
+fn main() -> i64 begin
+    is_even = |n: i64| begin
+        let r: bool = true
+        if n > 0 begin
+            r = is_odd(n - 1)
+        end
+        r
+    end
+    is_odd = |n: i64| begin
+        let r: bool = false
+        if n > 0 begin
+            r = is_even(n - 1)
+        end
+        r
+    end
+    print(is_even(10))
+    print(is_odd(10))
+    print(is_even(7))
+    print(is_odd(7))
+    return 0
+end

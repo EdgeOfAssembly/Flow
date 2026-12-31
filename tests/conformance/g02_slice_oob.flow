@@ -1,0 +1,9 @@
+# Audit G2f: slice bounds past len trap in DEBUG (audit recommends trap over clamp; spec choice pending)
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    let n = 10
+    print(1)
+    let a = xs[1..n]
+    print(len(a))
+    return 0
+end

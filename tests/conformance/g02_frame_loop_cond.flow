@@ -1,0 +1,11 @@
+# PR #10 follow-up: a trap in a while condition on a later pass names the condition line, not the last body line
+fn main() -> i64 begin
+    let xs = [3, 2, 1]
+    let i = 0
+    print(1)
+    while xs[i] > 0 begin
+        i = i + 1
+        print(i)
+    end
+    return 0
+end

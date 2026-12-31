@@ -1,0 +1,21 @@
+# #94: a nested lambda captures the outer lambda's parameter and locals, and a variable of the
+# enclosing function that only the inner lambda uses (the outer lambda must capture it too).
+fn use(f: fn(i64) -> i64) -> i64 = f(10)
+fn main() -> i64 begin
+    let m = 100
+    let xs = [1, 2, 3]
+    let a = map(xs, |x| begin
+        let n = x * 2
+        return use(|k| k + n + x)
+    end)
+    print(a[0])
+    print(a[2])
+    let b = map(xs, |x| use(|k| k + m))
+    print(b[1])
+    let c = map(xs, |x| begin
+        let r = use(|k| k * x + m)
+        return r
+    end)
+    print(c[2])
+    return 0
+end

@@ -1,0 +1,12 @@
+# Safe-runtime 3b (Arch): a sign-changing cast[T] that loses the value traps in DEBUG
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(cast[u64](id(5)) == 5)
+    print(cast[u64](id(-1)))
+    return 0
+end

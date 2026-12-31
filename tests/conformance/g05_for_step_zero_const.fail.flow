@@ -1,0 +1,7 @@
+# PR #22: a constant for-loop step of 0 is a compile error
+fn main() -> i64 begin
+    for i = 0 to 10 step 0 begin
+        print(i)
+    end
+    return 0
+end

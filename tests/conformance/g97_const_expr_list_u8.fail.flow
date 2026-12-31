@@ -1,0 +1,10 @@
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    print(first[u8]([2 * 200]))
+    return 0
+end

@@ -1,0 +1,24 @@
+# #119 S1: --rc=nonatomic|atomic on a single-threaded program: list[fn] and
+# closure counts behave the same in both modes (the flag only picks the
+# instructions; closures stay atomic, #99).
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x: i64| x * k
+end
+fn sum(fs: list[fn(i64) -> i64], v: i64) -> i64 begin
+    let t = 0
+    for f in fs begin
+        t = t + f(v)
+    end
+    return t
+end
+fn main() -> i64 begin
+    let acc = 0
+    for i in 0..500 begin
+        let fs: list[fn(i64) -> i64] = [mk(i), mk(2)]
+        let gs = fs
+        gs[0] = mk(1)
+        acc = acc + sum(fs, 1) + sum(gs, 2)
+    end
+    print(acc)
+    return 0
+end

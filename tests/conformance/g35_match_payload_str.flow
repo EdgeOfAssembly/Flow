@@ -1,0 +1,21 @@
+# #128 review: a lambda in a match arm captures a str payload bind (it used to emit C that
+# did not compile).
+type Msg = enum { Text(str), Count(i64), Nothing }
+fn show(m: Msg) -> str begin
+    let r = ""
+    match m begin
+        case Text(s): begin
+            let g = |k: i64| s + "!"
+            r = g(1)
+        end
+        case Count(c): r = "count"
+        case Nothing: r = "nothing"
+    end
+    return r
+end
+fn main() -> i64 begin
+    print(show(Msg.Text("hi")))
+    print(show(Msg.Count(3)))
+    print(show(Msg.Nothing))
+    return 0
+end

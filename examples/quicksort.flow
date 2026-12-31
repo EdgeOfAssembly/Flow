@@ -1,0 +1,42 @@
+# quicksort.flow — quicksort using lambdas and piping
+
+# Quicksort implementation using filter, lambdas, and piping
+fn quicksort(list: list[i32]) -> list[i32] begin
+    when DEBUG begin
+        print("DEBUG: quicksort called with list of length " + len(list))
+    end
+
+    if len(list) <= 1 begin
+        return list
+    end
+
+    let pivot = list[0]
+
+    # Use filter with lambdas to partition
+    let left = list |> filter(|x| x < pivot)
+    let right = list |> filter(|x| x >= pivot)
+
+    # Recursively sort and concatenate
+    # right[1..] skips the pivot element (already at index 0 of right)
+    quicksort(left) + [pivot] + quicksort(right[1..])
+end
+
+# Generic version using type parameter T
+fn quicksort_generic(list: list[T]) -> list[T] begin
+    if len(list) <= 1 begin
+        return list
+    end
+
+    let pivot = list[0]
+    let left = list |> filter(|x| x < pivot)
+    let right = list |> filter(|x| x >= pivot)
+
+    quicksort_generic(left) + [pivot] + quicksort_generic(right[1..])
+end
+
+# Demo
+fn demo() begin
+    let unsorted = [3, 6, 8, 10, 1, 2, 1]
+    let sorted = quicksort(unsorted)     # [1, 1, 2, 3, 6, 8, 10]
+    print("sorted!")
+end

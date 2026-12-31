@@ -1,0 +1,9 @@
+# #97 review: a body-less signature may use flow_ (e.g. flow_htons) but never
+# flow__, so it cannot claim a compiler-generated name such as flow__sh_a_1
+fn flow__sh_a_1(x: i64) -> i64
+fn main() -> i64 begin
+    let a = 1
+    let a = a + 1
+    print(flow__sh_a_1(a))
+    return 0
+end

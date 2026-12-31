@@ -1,0 +1,6 @@
+# Audit G3: DEBUG/RELEASE/PLATFORM/ARCH are reserved
+fn main() -> i64 begin
+    let DEBUG = 0
+    print(DEBUG)
+    return 0
+end

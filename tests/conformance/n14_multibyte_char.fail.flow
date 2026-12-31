@@ -1,0 +1,7 @@
+fn main() -> i64 begin
+    let s = "ä"
+    if s[0] == 'ä' then
+        return 1
+    end
+    return 0
+end

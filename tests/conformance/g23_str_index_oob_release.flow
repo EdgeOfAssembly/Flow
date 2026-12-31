@@ -1,0 +1,7 @@
+# #61: the bounds trap stays when s[i] is compared with a char literal
+fn main() -> i64 begin
+    let s = "ab"
+    print_str("before")
+    if s[2] == 'x' do print_str("BAD")
+    return 0
+end

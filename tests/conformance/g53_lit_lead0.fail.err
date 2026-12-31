@@ -1,0 +1,1 @@
+:2:13: lexer error: leading zero in decimal literal .0777.; write 777, or 0o777 for octal

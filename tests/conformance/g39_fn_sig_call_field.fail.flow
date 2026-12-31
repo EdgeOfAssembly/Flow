@@ -1,0 +1,12 @@
+fn mk2(x: f64) -> fn(f64) -> f64 begin
+    return |y: f64| y + x
+end
+fn mk1(x: i64) -> fn(i64) -> i64 begin
+    return |y: i64| y + x
+end
+type H = struct { f: fn(i64) -> i64 }
+fn main() -> i64 begin
+    let h = H { f = mk2(1.5) }
+    print(h.f(1))
+    return 0
+end

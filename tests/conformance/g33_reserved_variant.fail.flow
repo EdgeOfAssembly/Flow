@@ -1,0 +1,5 @@
+# #97: a enum variant whose name starts with the reserved prefix flow_ is a compile error
+type E = enum { Fine, flow_bad }
+fn main() -> i64 begin
+    return 0
+end

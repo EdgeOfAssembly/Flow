@@ -1,0 +1,14 @@
+# print used as a value where the expected fn type takes itself (or a
+# mutually recursive alias) as its parameter picks no printer: a clean
+# "ambiguous" error, never unbounded recursion.
+type R = fn(R) -> void
+type A = fn(B) -> void
+type B = fn(A) -> void
+type L = list[R]
+
+fn main() -> i64 begin
+    let p: R = print
+    let q: A = print
+    let ps: L = [print]
+    return 0
+end

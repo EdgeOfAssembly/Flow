@@ -1,0 +1,12 @@
+type P = struct { x: i64 }
+type Q = struct { y: i64 }
+fn bad(n: i64) begin
+    if n > 3 begin
+        return [P { x = 1 }]
+    end
+    return [Q { y = 2 }]
+end
+fn main() -> i64 begin
+    let b = bad(1)
+    return 0
+end

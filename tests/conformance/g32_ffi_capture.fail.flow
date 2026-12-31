@@ -1,0 +1,8 @@
+# #58 step 2: a foreign C function (no body) takes a bare C function pointer,
+# which cannot hold a closure environment.
+fn c_register(cb: fn(i64) -> i64) -> i64
+
+fn main() -> i64 begin
+    let n = 3
+    return c_register(|x| x + n)
+end

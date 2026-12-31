@@ -1,0 +1,13 @@
+# Issue #92: fn main with top-level lets stays unchanged.
+let x = 7
+let y = x * 6
+
+fn get_y() -> i64 begin
+    return y
+end
+
+fn main() -> i64 begin
+    print(x)
+    print(get_y())
+    return 0
+end

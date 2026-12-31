@@ -1,0 +1,10 @@
+# Safe-runtime 3b (Arch): a user-defined generic `wrap` wins over the builtin wrap[T]
+# in its scope (the compiler warns); the builtin still works where no user wrap is visible.
+fn wrap[T](x: T) -> T begin
+    return x + x
+end
+fn main() -> i64 begin
+    print(wrap[i64](7))
+    print(wrap(5))
+    return 0
+end

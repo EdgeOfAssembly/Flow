@@ -1,0 +1,20 @@
+# #130 review (Math): an int literal and a float call site widen to float only when the literal
+# is exactly representable (|v| <= 2^53, or 2^24 for f32): f(1) with f(1.5) is fine.
+fn main() -> i64 begin
+    let f = |x| x + 1
+    print(f(1))
+    print(f(1.5))
+    let g = |x| x * 2
+    print(g(2.5))
+    print(g(-3))
+    print(g(9007199254740992))
+    let h = |x| x - 1
+    print(h(4))
+    print(h(0.5))
+    let s: f32 = 0.5f
+    let k = |x| x + 1.0f
+    print(k(s))
+    print(k(16777216))
+    print(k(-7))
+    return 0
+end

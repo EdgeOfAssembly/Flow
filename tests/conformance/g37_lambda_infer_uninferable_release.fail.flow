@@ -1,0 +1,5 @@
+# #130: a lambda parameter that no call or context types is an error, not an i64 default.
+fn main() -> i64 begin
+    let d = |a| a * 2
+    return 0
+end

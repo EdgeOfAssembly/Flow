@@ -1,0 +1,16 @@
+# Copying a fn-alias field out of a local struct declared after a local alias
+# keeps the field alias's own body scope.
+type I = f64
+type H = fn(fn(I) -> void) -> i64
+fn use(f: fn(I) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+fn main() -> i64 begin
+    type I = i64
+    type S = struct { f: H }
+    let s = S { f = use }
+    let h = s.f
+    h(print)
+    return 0
+end

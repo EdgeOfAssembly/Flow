@@ -1,0 +1,11 @@
+# #53: the scrutinee is an unannotated list element, so its enum comes from the other arms.
+type A = enum { Red, Green }
+type B = enum { Blue, White }
+fn main() -> i64 begin
+    let xs = [A.Red]
+    match xs[0] begin
+        case _: print_str("underscore")
+        case Red: print_str("red")
+    end
+    return 0
+end

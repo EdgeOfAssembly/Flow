@@ -1,0 +1,9 @@
+# #130: call sites that give an unannotated lambda parameter different types are an error
+# (an f64 argument and an i64 *variable*; small int literals widen instead, see g37_lambda_infer_int_float_lit).
+fn main() -> i64 begin
+    let d = |a| a * 2
+    let n: i64 = 3
+    print(d(1.5))
+    print(d(n))
+    return 0
+end

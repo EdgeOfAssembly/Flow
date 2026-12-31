@@ -1,0 +1,13 @@
+# algos.flow gcd: all three unrepresentable 2^63 cases return MATH_EOVERFLOW
+# gcd(i64 min, 0), gcd(i64 min, i64 min), and gcd(0, i64 min)
+import "algos.flow"
+fn main() -> i64 begin
+    let m = -(9223372036854775807) - 1
+    print(gcd(m, 0).err == MATH_EOVERFLOW)
+    print(gcd(m, m).err == MATH_EOVERFLOW)
+    print(gcd(0, m).err == MATH_EOVERFLOW)
+    print(gcd(m, 0).ok)
+    print(gcd(m, m).ok)
+    print(gcd(0, m).ok)
+    return 0
+end

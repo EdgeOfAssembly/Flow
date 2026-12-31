@@ -1,0 +1,24 @@
+# A nested non-generic fn used as a value (call argument or annotated let)
+# is its closure, like a top-level fn.
+fn apply(f: fn(f64) -> i64, x: f64) -> i64 begin
+    return f(x)
+end
+
+fn gid(v: f64) -> i64 begin
+    return 1
+end
+
+fn main() -> i64 begin
+    fn gid(v: f64) -> i64 begin
+        return 7
+    end
+    fn plain(v: f64) -> i64 begin
+        return 9
+    end
+    let f: fn(f64) -> i64 = plain
+    print(apply(gid, 1.5))
+    print(apply(plain, 1.5))
+    print(f(1.5))
+    print(apply(gid, 2.5))
+    return 0
+end

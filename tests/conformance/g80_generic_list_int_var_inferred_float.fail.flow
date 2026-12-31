@@ -1,0 +1,9 @@
+# T is inferred as f64 from the first argument, but the list is a variable.
+fn pick[T](t: T, xs: list[T]) -> T begin
+    return xs[0]
+end
+fn main() -> i64 begin
+    let a = [5, 6]
+    print(pick(1.5, a))
+    return 0
+end

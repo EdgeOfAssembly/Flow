@@ -1,0 +1,19 @@
+# #128 review: a lambda in a match arm captures a list payload bind (it used to emit C that
+# did not compile).
+type Box = enum { Items(list[i64]), Empty }
+fn first(b: Box) -> i64 begin
+    let r: i64 = -1
+    match b begin
+        case Items(xs): begin
+            let g = |k: i64| xs[k] + len(xs)
+            r = g(1)
+        end
+        case Empty: r = 0
+    end
+    return r
+end
+fn main() -> i64 begin
+    print(first(Box.Items([10, 20, 30])))
+    print(first(Box.Empty))
+    return 0
+end

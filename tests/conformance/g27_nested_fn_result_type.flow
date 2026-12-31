@@ -1,0 +1,26 @@
+# #83: a call to a nested fn is typed from its signature, so print() picks the right
+# overload for str, f64 and bool results (same as for a top-level fn).
+fn main() -> i64 begin
+    fn shout(s: str) -> str begin
+        return s + "!"
+    end
+    fn half(x: f64) -> f64 begin
+        return x / 2.0
+    end
+    fn is_big(n: i64) -> bool begin
+        return n > 10
+    end
+    fn twice(n: i64) -> i64 begin
+        return n * 2
+    end
+    print(shout("hey"))
+    print(half(5.0))
+    print(is_big(11))
+    print(is_big(3))
+    print(twice(21))
+    print("x" |> shout)
+    print(len(shout("abcd")))
+    let r = shout("r")
+    print(r)
+    return 0
+end

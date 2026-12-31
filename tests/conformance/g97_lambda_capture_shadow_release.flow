@@ -1,0 +1,30 @@
+fn helper() -> i64 begin
+    return 1
+end
+fn gw[T](x: T) -> i64 begin
+    let helper = 5
+    let f = |y: i64| helper + y
+    let b = |y: i64| begin
+        return helper + y
+    end
+    let n = |y: i64| |z: i64| helper + y + z
+    let g = n(1)
+    return f(1) + b(1) + g(2)
+end
+fn main() -> i64 begin
+    let helper = 5
+    let f = |x: i64| helper + x
+    let b = |x: i64| begin
+        return helper + x
+    end
+    let n = |x: i64| |y: i64| helper + x + y
+    let g = n(1)
+    print(f(1))
+    print(b(1))
+    print(g(2))
+    print(gw(3))
+    print(gw(1.5))
+    let u = |x: i64| helper
+    print(u(0))
+    return 0
+end

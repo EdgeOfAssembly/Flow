@@ -1,0 +1,13 @@
+# #130: an unannotated lambda parameter takes its type from the call sites
+# (it used to default to i64, so `d(1.5)` silently printed 2).
+fn main() -> i64 begin
+    let d = |a| a * 2
+    print(d(1.5))
+    let h = |a| a / 2
+    print(h(7.0))
+    let mix = |a, b| a * b + 1
+    print(mix(1.5, 4.0))
+    let n = |a| a * 2
+    print(n(21))
+    return 0
+end

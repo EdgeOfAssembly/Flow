@@ -1,0 +1,26 @@
+# An unannotated fn returning [a, a] with a: f64 returns a list[f64].
+fn g(a: f64) begin
+    return [a, a]
+end
+fn h(a: f64) begin
+    let xs = [a, a]
+    return xs
+end
+fn s(a: str) begin
+    return [a, a]
+end
+fn main() -> i64 begin
+    print(g(1)[0])
+    let xs = g(1.5)
+    print(xs[0])
+    print(xs[1])
+    let ys = h(2.5)
+    print(ys[1])
+    for y in g(3.5) begin
+        print(y)
+    end
+    print(s("q")[0])
+    xs = g(4.5)
+    print(xs[0])
+    return 0
+end

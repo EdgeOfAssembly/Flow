@@ -1,0 +1,21 @@
+# #94: three nested lambdas; each level's parameters are its own and every name used from further
+# out is captured by every lambda in between.
+fn use(f: fn(i64) -> i64) -> i64 = f(1)
+fn use2(f: fn(i64) -> i64) -> i64 = f(20)
+fn main() -> i64 begin
+    let m = 1000
+    let xs = [1, 2]
+    let a = map(xs, |x| begin
+        let n = x * 10
+        let r = use2(|k| begin
+            let q = k + n
+            return use(|j| j + q + x + m)
+        end)
+        return r
+    end)
+    print(a[0])
+    print(a[1])
+    let b = map(xs, |x| use2(|k| use(|j| j + k + x)))
+    print(b[1])
+    return 0
+end

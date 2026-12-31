@@ -1,0 +1,18 @@
+# #130: integer call sites keep their width: i32 and u8 arithmetic wraps at its own width.
+fn main() -> i64 begin
+    let a: i32 = 2000000000
+    let inc = |v| v + 1
+    print(inc(a))
+    let neg: i32 = -5
+    print(inc(neg))
+    let b: u8 = 254
+    let up = |v| v + 1
+    print(up(b))
+    let c: u8 = 100
+    let dbl = |v| v * 2
+    print(dbl(c))
+    let w: i64 = 4000000000
+    let wide = |v| v * 2
+    print(wide(w))
+    return 0
+end

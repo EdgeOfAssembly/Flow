@@ -1,0 +1,7 @@
+# #42: storing the result back follows the implicit conversion rule of =.
+fn main() -> i64 begin
+    let b: i32 = 5
+    let c: i64 = 7
+    b += c
+    return 0
+end

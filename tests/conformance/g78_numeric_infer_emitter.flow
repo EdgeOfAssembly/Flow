@@ -1,0 +1,30 @@
+# Emitter inference for c64 and mulhi results, float list literals and u64 literals.
+fn eu() = 18446744073709551615u
+fn main() -> i64 begin
+    let c = c64(3.0, 4.0)
+    let u: u64 = 18446744073709551615
+    let y: f64 = 3.5
+    let i = 5
+    let a = abs(c)
+    print(a)
+    let b = norm(c)
+    print(b)
+    let r = c64(1.5, 2.0).re
+    print(r)
+    let m = mulhi(u, u)
+    print(m)
+    print([y][0])
+    print([sqrt(6.25)][0])
+    print([1.5 + 1.0][0])
+    let t = ~0u
+    print(t)
+    print(-1u)
+    print(4294967295u + 1u)
+    let f = 1u + 2.5
+    print(f)
+    let g = i - 6u
+    print(g)
+    let e = eu()
+    print(e)
+    return 0
+end

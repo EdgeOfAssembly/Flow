@@ -1,0 +1,36 @@
+# (--release) #94: the parameter of a lambda nested in a lambda belongs to the inner lambda; it is not a capture
+# of the outer one (the outer env had a field `k` that main tried to fill from a missing `k`).
+fn use(f: fn(i64) -> i64) -> i64 = f(10)
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    # non-capturing inner lambda, pipe form
+    let a = map(xs, |x| begin
+        let r = (|k| k + 1) |> use
+        return r + x
+    end)
+    print(a[0])
+    # direct call form
+    let b = map(xs, |x| begin
+        let r = use(|k| k * 2)
+        return r + x
+    end)
+    print(b[1])
+    # capturing inner lambda
+    let c = map(xs, |x| begin
+        let n = x
+        let r = (|k| k + n) |> use
+        return r
+    end)
+    print(c[2])
+    # an outer lambda that is not passed to map
+    let f = |x| begin
+        let n = x
+        let r = (|k| k + n) |> use
+        return r
+    end
+    print(f(5))
+    # expression-bodied outer lambda
+    let g = |x| use(|k| k - x)
+    print(g(3))
+    return 0
+end

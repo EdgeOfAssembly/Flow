@@ -1,0 +1,94 @@
+# network.flow — network endian helpers (Flow stdlib)
+#
+# Explicit host ↔ network (big-endian) byte-order conversion.
+# Built-ins lowered by flowc to portable shift helpers (no arpa/inet.h).
+#
+# On little-endian hosts these match classic htons/ntohs/htonl/ntohl.
+# Swap is an involution: htons(htons(x)) == x (within 16/32-bit range).
+#
+# Usage:
+#   import "network.flow"
+#   let wire = htons(0x1234)   # host → network u16
+#   let host = ntohs(wire)     # network → host u16
+#
+# Also available as builtins without import (same names).
+# Transparent net_buf / @net structs: see F-051/F-060/F-062 (implemented).
+
+# --- Classic BSD-style names (i64 surface; masked to 16/32 bits) ---
+
+fn htons(x: i64) -> i64
+    # Host to network short (16-bit). Built-in → flow_htons.
+
+fn ntohs(x: i64) -> i64
+    # Network to host short (16-bit). Built-in → flow_ntohs.
+
+fn htonl(x: i64) -> i64
+    # Host to network long (32-bit). Built-in → flow_htonl.
+
+fn ntohl(x: i64) -> i64
+    # Network to host long (32-bit). Built-in → flow_ntohl.
+
+# --- Explicit big-endian names (aliases of the above) ---
+
+fn to_be16(x: i64) -> i64
+    # Encode host value as big-endian 16-bit wire form. Alias of htons.
+
+fn from_be16(x: i64) -> i64
+    # Decode big-endian 16-bit wire form to host. Alias of ntohs.
+
+fn to_be32(x: i64) -> i64
+    # Encode host value as big-endian 32-bit wire form. Alias of htonl.
+
+fn from_be32(x: i64) -> i64
+    # Decode big-endian 32-bit wire form to host. Alias of ntohl.
+
+# --- TCP client (F-070; urlget / HTTP) ---
+# Opaque conn handle (rawptr). Builtins; this module documents the API.
+
+# Timeouts (env, milliseconds): FLOW_NET_CONNECT_TIMEOUT_MS (default 10000,
+# per resolved address), FLOW_NET_IO_TIMEOUT_MS (default 30000, per read/write).
+
+fn tcp_connect(host: str, port: i64) -> rawptr
+    # getaddrinfo; tries every address; NULL on fail (reason on stderr).
+
+fn tcp_send(conn: rawptr, data: str) -> i64
+    # Write all bytes; count or -1 (closed peer / timeout; both fatal). Never SIGPIPE.
+
+fn tcp_recv(conn: rawptr, max_n: i64) -> str
+    # Read until EOF or max_n (cap 16 MiB). On error or timeout returns the
+    # bytes read so far; check tcp_status.
+
+fn tcp_status(conn: rawptr) -> i64
+    # Outcome of the last tcp_send / tcp_recv: 0 ok, -1 error, -3 timeout.
+
+fn tcp_close(conn: rawptr) -> i64
+    # Close and free; 1 ok.
+
+# A read timeout (-3) is not fatal: read again if you like. After a failed
+# send (error or timeout) or a read error the conn is dead: tcp_send /
+# tcp_recv / tcp_recv_into return -1 / "" at once (no new stderr line).
+
+fn tcp_recv_into(conn: rawptr, buf: rawptr, max_n: i64) -> i64
+    # One recv of at most max_n bytes appended to strbuf buf: >0 bytes,
+    # 0 EOF, -1 error, -3 timeout, -4 buf full. Returns as soon as data arrives.
+
+fn tcp_deadline(ms: i64) -> i64
+    # Overall deadline, process-wide: every later tcp_connect (all addresses),
+    # tls_connect handshake and send/recv wait must finish within ms from now
+    # (each wait is clamped to the time left; after it, -3 "timed out
+    # (overall deadline)"). FLOW_NET_TOTAL_TIMEOUT_MS overrides ms; ms <= 0
+    # clears. Returns the deadline in ms (0 = none). DNS is not bounded.
+    # Stored atomically: any thread may set it; others see it at their next wait.
+
+# --- strbuf: growable byte buffer (linear-time string building) ---
+# strbuf_new(max) -> rawptr        max > 0 caps the size, <= 0 = no cap
+#   (caps are clamped to SIZE_MAX/2 before narrowing: 32-bit safe)
+# strbuf_add(b, s, start, n) -> new len, or -1 over the cap
+# strbuf_copy(dst, src, start, n) -> new len, or -1
+# strbuf_len(b), strbuf_get(b, i) -> byte or -1
+# strbuf_find(b, byte, from, to) -> index or -1
+# strbuf_slice(b, start, n) -> str, strbuf_str(b) -> str
+# strbuf_drop(b, n) -> new len (removes the first n bytes)
+# strbuf_free(b) -> 1 (frees the buffer; str results are copies)
+# Handles are untyped rawptr: another kind of handle, or one used after
+# strbuf_free, is undefined behaviour.

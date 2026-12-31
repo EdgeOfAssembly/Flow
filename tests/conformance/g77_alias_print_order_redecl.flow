@@ -1,0 +1,18 @@
+# A local alias resolves its body as of its declaration point, not
+# against a later redeclaration in the same block.
+type H = fn(f64) -> void
+fn two_local() -> void begin
+    type H = fn(f64) -> void
+    type G = H
+    type H = fn(i64) -> void
+    let g: G = print
+    g(2.5)
+end
+fn main() -> i64 begin
+    type G = H
+    type H = fn(i64) -> void
+    let g: G = print
+    g(1.5)
+    two_local()
+    return 0
+end

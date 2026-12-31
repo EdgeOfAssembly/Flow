@@ -1,0 +1,5 @@
+fn sink(f: fn(f64) -> f64) -> f64 begin return f(1.0) end
+fn main() -> i64 begin
+ print(sink(sqrt))
+ return 0
+end

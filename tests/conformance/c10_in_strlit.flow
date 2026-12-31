@@ -1,0 +1,6 @@
+# 03-core-syntax.tex sec:membership, substring check with a string literal on the right
+fn main() -> i64 begin
+    print("err" in "some error here")
+    print("ok" notin "fail")
+    return 0
+end

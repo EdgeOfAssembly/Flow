@@ -1,0 +1,37 @@
+# 03-core-syntax.tex, Membership and Range Conditions
+fn grade(score: i64) -> str begin
+    if score in [0...59] do return "F"
+    elseif score in [60...79] do return "C"
+    elseif score in [80...89] do return "B"
+    else do return "A"
+end
+fn main() -> i64 begin
+    print(grade(0) + grade(59) + grade(60) + grade(79) + grade(80) + grade(89) + grade(90))
+    print("Sunday" in ["Saturday", "Sunday"])
+    print(204 notin [200, 201, 204])
+    print(3 in [0, 2...5, 9])
+    print(6 in [0, 2...5, 9])
+    print(9 in [0, 2...5, 9])
+    let primes = [2, 3, 5, 7, 11, 13]
+    print(7 in primes)
+    print(8 notin primes)
+    let line = "some error here"
+    let resp = "fail"
+    print("err" in line)
+    print("ok" notin resp)
+    print("q" in ['a'...'z', 'A'...'Z'])
+    print("Q" in ['a'...'z'])
+    print("7" in [\d])
+    print("_" in [\w])
+    print("\t" in [\s])
+    print("x" notin [\s])
+    let a = 4
+    let b = 6
+    print(5 in [a...b])
+    print(7 in [a...b])
+    print(-1 in [a & 7...b + 1])
+    let lo = -3
+    print(-2 in [lo...0])
+    print(-4 in [lo...0])
+    return 0
+end

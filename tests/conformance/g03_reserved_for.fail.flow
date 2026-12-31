@@ -1,0 +1,7 @@
+# Audit G3 (Designer B3): a reserved name as a loop variable is rejected
+fn main() -> i64 begin
+    for DEBUG = 0 to 3 begin
+        print(DEBUG)
+    end
+    return 0
+end

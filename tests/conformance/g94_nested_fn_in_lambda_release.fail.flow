@@ -1,0 +1,18 @@
+# Nested fn inside a lambda is a clean error (never silently dropped).
+fn id(v: i64) -> i64 begin
+    return v + 100
+end
+fn outer() -> i64 begin
+    let lam = |x: i64| begin
+        fn id(v: i64) -> i64 begin
+            return v + 1
+        end
+        return id(x)
+    end
+    print(lam(1))
+    return id(1)
+end
+fn main() -> i64 begin
+    print(outer())
+    return 0
+end

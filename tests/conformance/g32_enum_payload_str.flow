@@ -1,0 +1,16 @@
+# #109: a rich enum with a str payload constructs and matches in heap
+# mode even without a closure (the emit used to cast FlowStr to int64_t).
+type Holder = enum { None, Some(str) }
+
+fn show(h: Holder) -> str begin
+    match h begin
+        case None: return "empty"
+        case Some(s): return s
+    end
+end
+
+fn main() -> i64 begin
+    print(show(Holder.Some("ab" + "cd")))
+    print(show(Holder.None))
+    return 0
+end

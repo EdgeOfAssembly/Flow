@@ -1,0 +1,27 @@
+# #91: f32 elements read as floats (not int64_t) through call results, named lists, fields
+# and nests.
+type F = struct { v: list[f32], m: list[list[f32]] }
+fn fl() -> list[f32] begin
+    return [1.25, 2.5]
+end
+fn fm() -> list[list[f32]] begin
+    return [[0.5, 1.25], [2.0, 4.0]]
+end
+fn main() -> i64 begin
+    let a = fl()[0]
+    print(a * 2.0)
+    let b = fm()[0][1]
+    print(b / 2.0)
+    let xs: list[f32] = [1.25, 2.5]
+    let c = xs[1]
+    print(c / 2.0)
+    let f = F { v = [1.25], m = [[0.5, 1.25]] }
+    let d = f.v[0]
+    print(d / 2.0)
+    let e = f.m[0][1]
+    print(e / 2.0)
+    for x in fl() begin
+        print(x / 2.0)
+    end
+    return 0
+end

@@ -1,0 +1,10 @@
+type I = f64
+type H = fn(fn(I) -> void) -> void
+fn use(f: fn(I) -> void) -> void begin f(1.5) end
+fn main() -> i64 begin
+    type I = i64
+    let xs: list[H] = [use]
+    
+    xs[0](print)
+    return 0
+end

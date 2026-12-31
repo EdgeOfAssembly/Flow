@@ -1,0 +1,6 @@
+fn main() -> i64 begin
+    let g = |x: f64| x * 2.0
+    let h: fn(i64) -> i64 = g
+    print(h(3))
+    return 0
+end

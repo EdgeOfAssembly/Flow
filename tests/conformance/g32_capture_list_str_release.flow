@@ -1,0 +1,25 @@
+# #58 step 2: a closure capturing a list and a string outlives its creator.
+# (release build variant)
+fn make_lookup(xs: list[i64], label: str) -> fn(i64) -> str begin
+    return |i| label + ":" + i64_to_str(xs[i])
+end
+
+fn make_summer(xs: list[i64]) -> fn(i64) -> i64 begin
+    return |k| begin
+        let s = 0
+        for x in xs begin
+            s = s + x * k
+        end
+        return s
+    end
+end
+
+fn main() -> i64 begin
+    let get = make_lookup([10, 20, 30], "item")
+    print(get(0))
+    print(get(2))
+    let sum = make_summer([1, 2, 3, 4])
+    print(sum(1))
+    print(sum(10))
+    return 0
+end

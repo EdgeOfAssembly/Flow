@@ -1,0 +1,31 @@
+# Unannotated generic calls infer T from the argument's declared type: f32, f64, u64,
+# the narrow ints, and list elements (previously everything numeric became id__i64).
+type P = struct { x: f32, u: u64 }
+fn id[T](x: T) -> T = x
+fn first[T](xs: list[T]) -> T = xs[0]
+fn mk() -> f32 = 2.5
+fn main() -> i64 begin
+    let a: f32 = 1.5
+    print(id(a) + 0.25)
+    let b: f64 = 1.5
+    print(id(b) + 0.25)
+    let c: u64 = 18446744073709551615
+    print(id(c))
+    let d: i32 = -5
+    print(id(d))
+    let e: u8 = 200
+    print(id(e))
+    let z = 1.5f
+    print(id(z) + 0.25)
+    print(id(1.5f) + 0.25)
+    let p = P { x = 1.5, u = 18446744073709551615 }
+    print(id(p.x) + 0.25)
+    print(id(p.u))
+    print(id(mk()) + 0.25)
+    let lf: list[f32] = [1.5]
+    print(first(lf) + 0.25)
+    let lu: list[u64] = [18446744073709551615]
+    print(first(lu))
+    print(id(7))
+    return 0
+end

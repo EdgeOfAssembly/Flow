@@ -1,0 +1,16 @@
+# #58: under memory strategy "stack" a captured struct that holds a list
+# would dangle once the closure outlives the frame: rejected at compile time.
+let MEMORY_STRATEGY: str = "stack"
+
+type Box = struct { xs: list[i64] }
+
+fn mk() -> fn(i64) -> i64 begin
+    let b: Box = Box { xs = [10, 20, 30] }
+    return |i| b.xs[i]
+end
+
+fn main() -> i64 begin
+    let f = mk()
+    print(f(2))
+    return 0
+end

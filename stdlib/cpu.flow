@@ -1,0 +1,21 @@
+# cpu.flow — CPU feature query (F-076)
+#
+# Builtin is always available when called; this module documents the API.
+#
+# Usage:
+#   import "cpu.flow"
+#   if cpu_has("avx2") != 0 begin ... end
+#
+# See docs/CPU_FEATURES.md
+
+fn cpu_has(feature: str) -> i64
+    # 1 if host CPU (+ OS for AVX-family) has feature; else 0.
+    # Unknown / empty / non-x86 → 0.
+
+# Multi-version (F-077): declare a default fn, then specialized siblings:
+#
+#   fn work(x: i64) -> i64 begin ... end
+#   @cpu("avx2")
+#   fn work(x: i64) -> i64 begin ... end
+#
+# flowc emits once-init dispatcher selected by cpu_has. See docs/CPU_FEATURES.md.

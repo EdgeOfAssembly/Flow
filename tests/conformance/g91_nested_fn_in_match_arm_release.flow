@@ -1,0 +1,22 @@
+# Nested fn declared inside a match arm is collected and emitted cleanly.
+type E = enum { A(i64), B }
+fn id(v: i64) -> i64 begin
+    return v + 100
+end
+fn outer(e: E) -> i64 begin
+    match e begin
+        case A(x): begin
+            fn id(v: i64) -> i64 begin
+                return v + 1
+            end
+            print(id(x))
+        end
+        case B: print(0)
+    end
+    return id(5)
+end
+fn main() -> i64 begin
+    print(outer(E.A(1)))
+    print(id(1))
+    return 0
+end

@@ -1,0 +1,16 @@
+// #119 S2 (PR #162 review): inferred list[fn] and list[list[fn]]: slot read, then overwritten.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+fn main() -> i64 begin
+    let k = 3
+    let fs = [|x: i64| x + k, |x: i64| x * k]
+    let g = fs[0]
+    fs[0] = |x: i64| x - k
+    print(g(1))
+    print(fs[0](1))
+    let o = [[|x: i64| x + k]]
+    let p = o[0]
+    o[0] = [|x: i64| x * 2]
+    print(p[0](4))
+    print(o[0][0](4))
+    return 0
+end

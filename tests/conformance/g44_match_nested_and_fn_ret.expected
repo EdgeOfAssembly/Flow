@@ -1,0 +1,7 @@
+ll y
+make y
+make2 x
+pick z
+rec x
+mut y
+rc=0

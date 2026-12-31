@@ -1,0 +1,6 @@
+type S = struct { f: fn(f64) -> void }
+fn main() -> i64 begin
+    let t: S = S { f = print }
+    t.f(print)
+    return 0
+end

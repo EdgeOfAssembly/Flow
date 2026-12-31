@@ -1,0 +1,28 @@
+type Inner = enum { I(f64), K }
+type E = enum { A(Inner), N }
+fn show(v: Inner) begin
+    match v begin
+        case I(z): print(z)
+        case K: print(0)
+    end
+end
+fn main() -> i64 begin
+    let e = E.A(Inner.I(7.5))
+    match e begin
+        case A(x): begin
+            show(x)
+            let y = x
+            match y begin
+                case I(z): print(z)
+                case K: print(0)
+            end
+            let ff = |k: i64| show(x)
+            ff(1)
+        end
+        case N: print(0)
+    end
+    let q: Inner = Inner.I(1.5)
+    let r = q
+    show(r)
+    return 0
+end

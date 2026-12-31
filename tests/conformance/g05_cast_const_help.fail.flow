@@ -1,0 +1,5 @@
+# Safe-runtime 3b: the compile error for a constant cast suggests wrap[T]
+fn main() -> i64 begin
+    print(cast[i8](-129))
+    return 0
+end

@@ -1,0 +1,5 @@
+# print as a value in an untyped context needs an annotation
+fn main() -> i64 begin
+    let xs = [print]
+    return 0
+end

@@ -1,0 +1,10 @@
+fn apply(f: fn(f64) -> i64, x: f64) -> i64 begin
+    return f(x)
+end
+fn main() -> i64 begin
+    fn id[T](v: T) -> i64 begin
+        return 7
+    end
+    print(apply(id, 1.5))
+    return 0
+end

@@ -1,0 +1,16 @@
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    let a: u8 = (1 << 7) + 127
+    let b: i8 = -(64 + 64)
+    let c: u64 = 1 << 63
+    let d: i64 = -(1 << 63)
+    let e: list[list[u8]] = [[1 + 1, 255], [3]]
+    print(a)
+    print(b)
+    print(c)
+    print(d)
+    print(e)
+    return 0
+end

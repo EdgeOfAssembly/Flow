@@ -1,0 +1,16 @@
+# #103: 3- and 4-level currying with mixed i64 / f64 params (annotated), fully and partially applied.
+fn main() -> i64 begin
+    let f3 = |a: i64| |b: f64| |c: i64| a * b + c
+    print(f3(2)(1.5)(3))
+    let g = f3(4)
+    let h = g(0.5)
+    print(h(1))
+    print(h(2))
+    let f4 = |a: f64| |b: i64| |c: f64| |d: i64| a * c + b * d
+    print(f4(1.5)(2)(2.0)(3))
+    let p = f4(0.5)(10)
+    let q = p(4.0)
+    print(q(1))
+    print(q(2))
+    return 0
+end

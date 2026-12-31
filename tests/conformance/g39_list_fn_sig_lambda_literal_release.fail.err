@@ -1,0 +1,1 @@
+a fn value of type fn\(f64\) -> f64 cannot be used where fn\(i64\) -> i64 is expected

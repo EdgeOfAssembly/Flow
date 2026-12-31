@@ -1,0 +1,35 @@
+# convert.flow — string ↔ i64/f64 (F-066)
+# Builtins always available; this module documents the API.
+#
+# Format:
+#   i64_to_str(n) / f64_to_str(x) → decimal str
+#   f64_to_fixed(x, decimals) → "%.*f", decimals clamped to 0..17
+# Parse (strict; trim space/tab ends only; full consume):
+#   parse_i64(s) / parse_f64(s) → value (0 / 0.0 on fail)
+#   parse_i64_ok(s) / parse_f64_ok(s) → 1 if ok, else 0
+#
+# Implicit: "msg " + n  and  n + " msg"  coerce via to_str (f64 uses f64_to_str).
+# No: let s: str = 7
+
+fn i64_to_str(n: i64) -> str
+    # Decimal; negatives; exact i64 min/max.
+
+fn f64_to_str(x: f64) -> str
+    # %.17g; nan / inf / -inf lowercase.
+
+fn f64_to_fixed(x: f64, decimals: i64) -> str
+    # C %.*f: exact binary value rounded, ties-to-even only for exact ties
+    # (0.5 -> "0", 1.5 -> "2", 2.675 -> "2.67").  decimals < 0 -> 0, > 17 -> 17 (no trap).
+    # nan / inf / -inf as f64_to_str; -0.0 keeps its sign ("-0.000").
+
+fn parse_i64(s: str) -> i64
+    # Strict decimal; 0 if fail (check parse_i64_ok).
+
+fn parse_i64_ok(s: str) -> i64
+    # 1 if parse_i64 would succeed.
+
+fn parse_f64(s: str) -> f64
+    # Strict float; 0.0 if fail (check parse_f64_ok).
+
+fn parse_f64_ok(s: str) -> i64
+    # 1 if parse_f64 would succeed.

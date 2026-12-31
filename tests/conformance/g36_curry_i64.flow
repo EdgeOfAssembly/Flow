@@ -1,0 +1,20 @@
+# #103: currying works at any depth. i64 lambdas at 3 and 4 levels, called fully applied
+# and partially applied with the intermediate fns kept in lets (each reused).
+fn main() -> i64 begin
+    let f3 = |a: i64| |b: i64| |c: i64| a + b + c
+    print(f3(1)(2)(3))
+    let g = f3(10)
+    let h = g(20)
+    print(h(30))
+    print(h(31))
+    print(g(1)(1))
+    let f4 = |a: i64| |b: i64| |c: i64| |d: i64| a * 1000 + b * 100 + c * 10 + d
+    print(f4(1)(2)(3)(4))
+    let p1 = f4(5)
+    let p2 = p1(6)
+    let p3 = p2(7)
+    print(p3(8))
+    print(p3(9))
+    print(p2(1)(2))
+    return 0
+end

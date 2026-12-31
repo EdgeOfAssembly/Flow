@@ -1,0 +1,11 @@
+# #130: f32 call sites give the parameter f32 (single-precision arithmetic).
+fn main() -> i64 begin
+    let s = |a| a * 2.0f
+    let x: f32 = 1.5f
+    print(s(x))
+    let t = |a, b| a + b
+    print(t(0.1f, 0.2f))
+    let lit = |a| a * 3.0
+    print(lit(1.5f))
+    return 0
+end

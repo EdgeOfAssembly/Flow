@@ -1,0 +1,1 @@
+^flow: index 3 out of bounds for i32\[3\] at .*g33_struct_fixed_array_oob\.flow:6:[0-9]+$

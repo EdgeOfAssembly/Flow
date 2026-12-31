@@ -1,0 +1,66 @@
+# types.flow — type aliases, struct, enum, bit-packed struct
+
+import "math.flow"
+
+# Type aliases
+type UserId = i32
+type Name = str
+type Score = f64
+
+# Struct type
+type Point = struct { x: f64, y: f64 }
+
+# Struct with multiple fields
+type Token = struct {
+    kind: str,
+    value: str,
+    line: i64,
+    col: i64
+}
+
+# Enum type
+type Color = enum { Red, Green, Blue }
+
+# Enum with more members
+type TokenType = enum {
+    Identifier,
+    Keyword,
+    Number,
+    String,
+    EOF
+}
+
+# Using structs
+fn make_point(x: f64, y: f64) -> Point begin
+    Point { x = x, y = y }
+end
+
+fn distance(p: Point) -> f64 begin
+    # sqrt is a stdlib function
+    sqrt(p.x * p.x + p.y * p.y)
+end
+
+# Using enums
+fn color_name(c: Color) -> str begin
+    if c == Color.Red do return "red"
+    elseif c == Color.Green do return "green"
+    else do return "blue"
+end
+
+# Bit-packed struct (default: ALIGN_STRUCTS = false)
+# Fields are packed sequentially with no padding
+type TCPFlags = struct {
+    ns: bit1, cwr: bit1, ece: bit1, urg: bit1,
+    ack: bit1, psh: bit1, rst: bit1, syn: bit1, fin: bit1
+}
+# Total size: 9 bits -> 2 bytes (bit-packed, no padding)
+
+# Struct with mixed bit and scalar fields
+type PacketHeader = struct {
+    version: bit4,
+    ihl: bit4,
+    dscp: bit6,
+    ecn: bit2,
+    total_length: bit16,
+    identification: bit16
+}

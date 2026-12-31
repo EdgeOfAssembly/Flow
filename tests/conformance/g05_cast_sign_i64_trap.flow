@@ -1,0 +1,12 @@
+# Safe-runtime 3b (Arch): cast[i64] of a u64 above INT64_MAX traps in DEBUG
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(cast[i64](idu(7)))
+    print(cast[i64](idu(0xffffffffffffffff)))
+    return 0
+end

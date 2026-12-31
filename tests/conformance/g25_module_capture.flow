@@ -1,0 +1,10 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# issue #58: a capturing lambda at module scope captures the global by value.
+let threshold = 10
+let above = |x| x > threshold
+
+fn main() -> i64 begin
+    print(above(11))
+    print(above(9))
+    return 0
+end

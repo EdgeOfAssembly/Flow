@@ -1,0 +1,9 @@
+# #160: a missing payload variant is an error.
+type Opt = enum { None, Some(i64) }
+fn main() -> i64 begin
+    let o = Opt.Some(3)
+    match o begin
+        case None: print_str("n")
+    end
+    return 0
+end

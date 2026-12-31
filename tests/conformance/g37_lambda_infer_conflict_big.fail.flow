@@ -1,0 +1,8 @@
+# #130 review (Math): an integer literal above 2^53 does not fit f64 exactly, so mixing it
+# with an f64 argument is a conflict (it used to print 9007199254740992.0 for ...993).
+fn main() -> i64 begin
+    let f = |a| a
+    print(f(9007199254740993))
+    print(f(1.5))
+    return 0
+end

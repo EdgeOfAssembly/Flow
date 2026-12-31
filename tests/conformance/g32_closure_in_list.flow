@@ -1,0 +1,23 @@
+# #58 step 2: closures stored in list elements and struct fields keep their envs.
+type Op = struct { name: str, run: fn(i64) -> i64 }
+
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+
+fn main() -> i64 begin
+    let a = 2
+    let b = 7
+    let ops: list[fn(i64) -> i64] = [|x| x + a, |x| x - b, scaler(3)]
+    print(ops[0](10))
+    print(ops[1](10))
+    print(ops[2](10))
+    ops[1] = scaler(5)
+    print(ops[1](10))
+    let o = Op { name = "triple", run = scaler(3) }
+    print(o.name)
+    print(o.run(4))
+    o.run = |x| x + a + b
+    print(o.run(4))
+    return 0
+end

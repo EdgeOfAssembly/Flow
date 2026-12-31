@@ -1,0 +1,25 @@
+# #141 follow-up: an unannotated `|p| p.x` called with a struct literal takes that struct.
+type P = struct { x: i64, y: f64 }
+type Q = struct { x: i64, y: f64 }
+fn mk(n: i64) -> P begin
+    return P { x = n, y = 0.5 }
+end
+fn run() -> i64 begin
+    let st = |a| a.x
+    return st(P { x = 3, y = 0.5 })
+end
+fn main() -> i64 begin
+    let st = |p| p.x
+    print(st(P { x = 7, y = 2.0 }))
+    let g = |a| a.y
+    let h = |q: i64| g(P { x = 1, y = 2.5 })
+    print(run())
+    print(h(0))
+    let w = |a| a.x + 1
+    print(w(P { x = 1, y = 2.5 }))
+    let k = |a| a.x
+    print(k(P { x = 9, y = 0.5 }) + k(mk(5)))
+    let m = |a| a.y
+    print(m(Q { x = 1, y = 4.5 }))
+    return 0
+end

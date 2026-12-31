@@ -1,0 +1,18 @@
+# #58: an unannotated global bound to a fn-returning call keeps the returned
+# fn type, so calls through it use the right C signature.
+fn mk(k: i64) -> fn() -> i64 begin
+    return | | k + 41
+end
+
+fn mk2(k: i64) -> fn(i64, i64) -> i64 begin
+    return |a, b| a * b + k
+end
+
+let g = mk(1)
+let h = mk2(2)
+
+fn main() -> i64 begin
+    print(g())
+    print(h(3, 4))
+    return 0
+end

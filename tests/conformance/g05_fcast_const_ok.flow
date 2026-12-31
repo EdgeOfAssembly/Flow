@@ -1,0 +1,9 @@
+# Safe-runtime 3b: float constants that truncate into range compile (edges included)
+fn main() -> i64 begin
+    print(cast[u8](255.9))
+    print(cast[u64](-0.9))
+    print(cast[i8](-128.9))
+    print(cast[i64](9223372036854774784.0) == 9223372036854774784)
+    print(as[u32](4294967295.5) == 4294967295)
+    return 0
+end

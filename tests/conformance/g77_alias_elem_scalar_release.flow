@@ -1,0 +1,56 @@
+# #204 review: element types reached through a type alias (type Al = f64,
+# type Bl = bool, chains included) are resolved, so filter/map results of
+# list[Al] keep the float element kind and printing list[Bl] shows true/false.
+type Al = f64
+type Fl = f32
+type Bl = bool
+type B2 = Bl
+type Ul = u64
+type LA = list[Al]
+
+fn mkf() -> list[Al] begin
+    return [1.5, 2.5]
+end
+
+fn mk32() -> list[Fl] begin
+    return [1.5, 2.5]
+end
+
+fn mkb() -> list[Bl] begin
+    return [true, false]
+end
+
+fn mkb2() -> list[B2] begin
+    return [false, true]
+end
+
+fn mku() -> list[Ul] begin
+    return [18446744073709551615, 2]
+end
+
+fn mkla() -> LA begin
+    return [4.5, 5.5]
+end
+
+fn main() -> i64 begin
+    let ys = filter(mkf(), |x| x > 2.0)
+    print(ys[0])
+    print(ys)
+    let zs = filter(mk32(), |x| x > 2.0)
+    print(zs[0])
+    let ms = map(mkf(), |x| x * 2.0)
+    print(ms[0])
+    print(ms)
+    print(mkb())
+    let bs: list[Bl] = [false, true]
+    print(bs)
+    print(mkb2())
+    print(mku())
+    let fs = filter(mkla(), |x| x > 5.0)
+    print(fs[0])
+    let g: list[list[Al]] = [[1.5, 2.5]]
+    print(g[0][1])
+    let row = g[0]
+    print(row)
+    return 0
+end

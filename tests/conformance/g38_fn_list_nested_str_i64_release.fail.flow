@@ -1,0 +1,5 @@
+fn main() -> i64 begin
+    let o = [[|x: str| len(x)], [|y: i64| y + 1]]
+    print(o[1][0](1))
+    return 0
+end

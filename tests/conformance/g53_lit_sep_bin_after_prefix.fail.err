@@ -1,0 +1,1 @@
+:2:15: lexer error: digit separator '_' in binary literal '0b_1' must come after a digit

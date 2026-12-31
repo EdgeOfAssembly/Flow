@@ -1,0 +1,13 @@
+# Semantic analysis resolves a local alias at its declaration point
+# even when a later redeclaration in the same block makes it non-fn.
+type H = fn(i64) -> i64
+fn main() -> i64 begin
+    type G = H
+    fn apply(f: G) -> i64 begin
+        return f(10)
+    end
+    type H = i64
+    let k = 5
+    print(apply(|x: i64| x + k))
+    return 0
+end

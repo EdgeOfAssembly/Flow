@@ -1,0 +1,70 @@
+# #15: untyped function parameters as implicit type parameters
+type Point = struct { x: i64, y: i64 }
+type Vec2 = struct { x: i64, y: i64 }
+
+fn fill(xs) begin
+    xs[0] = 7
+end
+
+fn forward_fill(xs) begin
+    fill(xs)
+end
+
+fn first(xs) begin
+    return xs[0]
+end
+
+fn sum_rec(xs, i) -> i64 begin
+    let n: i64 = len(xs)
+    if i >= n begin
+        return 0
+    end
+    return xs[i] + sum_rec(xs, i + 1)
+end
+
+fn add_xy(p) -> i64 begin
+    return p.x + p.y
+end
+
+fn sum_each(xs) -> i64 begin
+    let total: i64 = 0
+    for v in xs begin
+        total = total + v
+    end
+    return total
+end
+
+# Type-agnostic function: stays single non-generic version (no bloat)
+fn ident(x) begin
+    return x
+end
+
+fn main() -> i64 begin
+    let ys: list[i64] = [1, 2, 3]
+    fill(ys)
+    print(ys[0])
+
+    let zs: list[i64] = [10, 20]
+    forward_fill(zs)
+    print(zs[0])
+
+    let b = alloca(4)
+    b[0] = 0
+    fill(b)
+    print(b[0])
+
+    let ss: list[str] = ["hello", "world"]
+    print(first(ss))
+
+    let nums: list[i64] = [1, 2, 3, 4]
+    print(sum_rec(nums, 0))
+    print(sum_each(nums))
+
+    let pt = Point { x = 3, y = 4 }
+    let v2 = Vec2 { x = 10, y = 20 }
+    print(add_xy(pt))
+    print(add_xy(v2))
+
+    print(ident(99))
+    return 0
+end

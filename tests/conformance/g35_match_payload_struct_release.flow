@@ -1,0 +1,19 @@
+# #128 review: a lambda in a match arm captures a struct payload bind and reads its fields.
+type Pt = struct { x: i64, y: f64 }
+type Shape = enum { Dot(Pt), Blank }
+fn weight(s: Shape) -> f64 begin
+    let r: f64 = 0.0
+    match s begin
+        case Dot(p): begin
+            let g = |k: i64| p.y * 2.0 + p.x
+            r = g(0)
+        end
+        case Blank: r = -1.0
+    end
+    return r
+end
+fn main() -> i64 begin
+    print(weight(Shape.Dot(Pt { x = 3, y = 1.25 })))
+    print(weight(Shape.Blank))
+    return 0
+end

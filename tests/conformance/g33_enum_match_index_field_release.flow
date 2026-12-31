@@ -1,0 +1,50 @@
+# Issue #144: match scrutinee enum-type resolution for list index and struct field
+# (including payload enums with str/i64 payloads and forward-declared enums in structs).
+
+type W = struct { e: R, n: i64 }
+type R = enum { Ok(str), Err(i64) }
+type Color = enum { Red, Green, Blue }
+type WU = struct { c: Color }
+
+fn main() -> i64 begin
+    let xs: list[R] = [R.Ok("from_list"), R.Err(7)]
+    match xs[0] begin
+        case Ok(s): print_str(s)
+        case Err(n): print(n)
+    end
+    match xs[1] begin
+        case Ok(s): print_str(s)
+        case Err(n): print(n)
+    end
+
+    let ys = [R.Ok("inferred"), R.Err(42)]
+    match ys[0] begin
+        case Ok(s): print_str(s)
+        case Err(n): print(n)
+    end
+    match ys[1] begin
+        case Ok(s): print_str(s)
+        case Err(n): print(n)
+    end
+
+    let w = W { e = R.Ok("from_struct"), n = 9 }
+    match w.e begin
+        case Ok(s): print_str(s)
+        case Err(n): print(n)
+    end
+
+    let cs: list[Color] = [Color.Green, Color.Blue]
+    match cs[0] begin
+        case Red: print(1)
+        case Green: print(2)
+        case Blue: print(3)
+    end
+
+    let wu = WU { c = Color.Blue }
+    match wu.c begin
+        case Red: print(10)
+        case Green: print(20)
+        case Blue: print(30)
+    end
+    return 0
+end

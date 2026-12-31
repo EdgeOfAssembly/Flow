@@ -1,0 +1,32 @@
+# An alias body that binds `let g: fn(i64) -> i64 = mk(k)` (the alias captures `mk` at its definition
+# site), and an unannotated `let r = getf(3)` where getf returns a fn, compile on gcc and tcc.
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x| x + k
+end
+fn mkf(k: f32) begin
+    return |x: f32| x * k
+end
+alias twice = |k| begin
+    let g: fn(i64) -> i64 = mk(k)
+    g(g(1))
+end
+alias scaled = |k| begin
+    let h = mkf(k)
+    h(2.0f)
+end
+fn getf(n: i64) begin
+    return |x: i64| x * n
+end
+fn getu(n: u64) begin
+    return |x: u64| x - n
+end
+fn main() -> i64 begin
+    print(twice(10))
+    print(scaled(0.25f))
+    let r = getf(3)
+    print(r(5))
+    let u = getu(1)
+    print(u(18446744073709551615))
+    print(getf(4)(2))
+    return 0
+end

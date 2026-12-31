@@ -1,0 +1,9 @@
+# Audit G2: list write out of range traps in DEBUG
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    let i = 3
+    print(1)
+    xs[i] = 9
+    print(xs[0])
+    return 0
+end

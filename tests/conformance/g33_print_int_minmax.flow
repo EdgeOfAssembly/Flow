@@ -1,0 +1,34 @@
+# G14: print is exact for every integer width and signedness (was %g: 2.14748e+09)
+fn main() -> i64 begin
+    let i8min: i8 = -128
+    let i8max: i8 = 127
+    let i16min: i16 = -32768
+    let i16max: i16 = 32767
+    let i32min: i32 = -2147483648
+    let i32max: i32 = 2147483647
+    let i64min: i64 = -9223372036854775807 - 1
+    let i64max: i64 = 9223372036854775807
+    let u8max: u8 = 255
+    let u16max: u16 = 65535
+    let u32max: u32 = 4294967295
+    let u64max: u64 = 18446744073709551615
+    let zero: u64 = 0
+    print(i8min)
+    print(i8max)
+    print(i16min)
+    print(i16max)
+    print(i32min)
+    print(i32max)
+    print(i64min)
+    print(i64max)
+    print(zero)
+    print(u8max)
+    print(u16max)
+    print(u32max)
+    print(u64max)
+    print(1000000)
+    print(123456789)
+    print(2.5)
+    print(1.0e10)
+    return 0
+end

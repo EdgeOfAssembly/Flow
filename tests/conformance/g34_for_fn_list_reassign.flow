@@ -1,0 +1,42 @@
+# #123 review: the loop variable of `for f in fs` is retained for the iteration, and the
+# loop retains the iterated list, so reassigning the list, overwriting slots, or
+# reassigning through an alias / struct field inside the body is safe (ASan/LSan-clean).
+type Bag = struct { fs: list[fn(i64) -> i64] }
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn build() -> list[fn(i64) -> i64] begin
+    return [scaler(4), scaler(5), scaler(6)]
+end
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> i64] = [scaler(4), scaler(5)]
+    for f in fs begin
+        fs[0] = scaler(9)
+        fs[1] = scaler(9)
+        print(f(1))
+    end
+    let gs: list[fn(i64) -> i64] = [scaler(4), scaler(5)]
+    let al = gs
+    for f in gs begin
+        al = [scaler(7)]
+        gs = al
+        print(f(1))
+    end
+    let b: Bag = Bag { fs = [scaler(2), scaler(3)] }
+    for f in b.fs begin
+        b = Bag { fs = [scaler(8)] }
+        print(f(1))
+    end
+    for f in fs begin
+        fs = [scaler(7)]
+        print(f(1))
+        break
+    end
+    for f in fs begin
+        fs = build()
+        print(f(1))
+        continue
+    end
+    print(fs[0](1))
+    return 0
+end

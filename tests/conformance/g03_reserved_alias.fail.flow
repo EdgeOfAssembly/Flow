@@ -1,0 +1,8 @@
+# Audit G3 / PR #6 NF1: a token alias may not take a reserved name (alias DEBUG = false would silently drop every when DEBUG block)
+alias DEBUG = false
+fn main() -> i64 begin
+    when DEBUG begin
+        print(1)
+    end
+    return 0
+end

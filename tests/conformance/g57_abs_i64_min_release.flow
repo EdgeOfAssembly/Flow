@@ -1,0 +1,8 @@
+# #44: (--release) abs(i64 min) is i64 min (two's-complement wrap, no trap, no UB)
+fn idmin() -> i64 begin return -9223372036854775807 - 1 end
+fn main() -> i64 begin
+    print(abs(idmin()) == idmin())
+    print(abs(-9223372036854775807 - 1) == -9223372036854775808)
+    print(abs(idmin()) + 1 == -9223372036854775807)
+    return 0
+end

@@ -1,0 +1,21 @@
+# #130: a lambda called from another unannotated lambda is typed through the chain;
+# a captured float and a call in a loop work too.
+fn main() -> i64 begin
+    let f = |a| a * 2
+    let g = |b| f(b) + 1
+    print(g(1.5))
+    let scale = 0.5
+    let h = |v| v * scale
+    print(h(3.0))
+    let tot = 0.0
+    let acc = |v| v + 0.25
+    for i in 0..3 begin
+        tot = acc(tot)
+    end
+    print(tot)
+    let id = |x| x
+    print(id("hi"))
+    let neg = |x| -x
+    print(neg(2.5))
+    return 0
+end

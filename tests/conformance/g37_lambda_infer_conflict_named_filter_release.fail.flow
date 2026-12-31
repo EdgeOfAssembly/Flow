@@ -1,0 +1,9 @@
+# #130 review (Network): same for filter over f64 elements with an i64 variable call.
+fn main() -> i64 begin
+    let d = |a| a > 1
+    let xs = [1.5, 2.5]
+    print(len(filter(xs, d)))
+    let n: i64 = 3
+    print(d(n))
+    return 0
+end

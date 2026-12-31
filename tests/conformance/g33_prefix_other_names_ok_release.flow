@@ -1,0 +1,29 @@
+# (--release) #97: `__` and prefixes that merely resemble flow_ stay legal in user identifiers (a__b, __x, flow, flowing, Flow_x, my_flow_x)
+type Pair__t = struct { left__v: i64, right__v: i64 }
+type Mode__e = enum { On__x, Off__x }
+fn add__two(a__1: i64, b__1: i64) -> i64 begin
+    let sum__s = a__1 + b__1
+    return sum__s
+end
+let g__lobal = 7
+fn __under(x: i64) -> i64 begin
+    return x * 2
+end
+fn main() -> i64 begin
+    let a__b = add__two(1, 2)
+    let flow = 10
+    let flowing = 20
+    let Flow_x = 30
+    let my_flow_x = 40
+    let p = Pair__t { left__v = a__b, right__v = flow }
+    print(p.left__v + p.right__v)
+    print(flowing + Flow_x + my_flow_x)
+    print(g__lobal)
+    print(__under(4))
+    let m = Mode__e.On__x
+    match m begin
+        case On__x: print(1)
+        case Off__x: print(0)
+    end
+    return 0
+end

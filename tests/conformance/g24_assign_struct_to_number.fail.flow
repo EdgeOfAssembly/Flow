@@ -1,0 +1,10 @@
+# Issue #66: reassigning a struct to a number variable is a type error.
+type Pair = struct { a: i64, b: i64 }
+fn mk() -> Pair begin
+    return Pair { a = 1, b = 2 }
+end
+fn main() -> i64 begin
+    let d = 1
+    d = mk()
+    return 0
+end

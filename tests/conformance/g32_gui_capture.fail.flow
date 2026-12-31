@@ -1,0 +1,7 @@
+# #58 step 2: GUI callbacks are bare C function pointers; closures are rejected.
+fn main() -> i64 begin
+    let w = window_new("t", 100, 100)
+    let n = 3
+    window_on_key(w, |k| k + n)
+    return 0
+end

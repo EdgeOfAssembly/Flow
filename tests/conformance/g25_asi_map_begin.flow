@@ -1,0 +1,16 @@
+# issue #89: begin pushes a fresh statement-level depth, so a statement
+# starting with '(' inside a multi-line lambda passed to map( still splits.
+# (`let n = x` / `(inc)(n)` must not parse as `let n = x(inc)(n)`.)
+fn inc(x: i64) -> i64 = x + 1
+
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    let ys = map(xs, |x| begin
+        let n = x
+        (inc)(n)
+    end)
+    print(ys[0])
+    print(ys[1])
+    print(ys[2])
+    return 0
+end

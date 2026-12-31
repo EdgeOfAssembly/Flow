@@ -1,0 +1,15 @@
+# Assigning print to a variable annotated with a local alias to a global alias
+# resolves the local alias name in the scope where the variable was declared.
+type F = fn(f64) -> void
+type L = fn(i64) -> void
+fn main() -> i64 begin
+    type L = F
+    let p: L = print
+    p = print
+    p(1.5)
+    type L2 = F
+    let q: L2 = print
+    q = print
+    q(2.5)
+    return 0
+end

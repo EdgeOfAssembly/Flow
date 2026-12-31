@@ -1,0 +1,17 @@
+# Safe-runtime 3b (Arch): float -> int cast[T] truncates toward zero; the edges that fit pass
+fn fv(x: f64) -> f64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(cast[i64](fv(9223372036854774784.0)) == 9223372036854774784)
+    print(cast[i64](fv(-9223372036854775808.0)) < -9223372036854775807)
+    print(cast[u64](fv(-0.9)) == 0)
+    print(cast[u64](fv(18446744073709549568.0)) == 18446744073709549568)
+    print(cast[i32](fv(-2.9)) == -2)
+    print(cast[u8](fv(255.9)) == 255)
+    print(cast[i8](fv(-128.9)) == -128)
+    print(cast[i16](fv(32767.5)) == 32767)
+    print(cast[u32](fv(4294967295.9)) == 4294967295)
+    print(cast[u16](fv(-0.5)) == 0)
+    return 0
+end

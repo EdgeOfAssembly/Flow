@@ -1,0 +1,46 @@
+# Issue #150: string literals containing /*, */, /* ... */, //, and escaped quotes
+# must produce byte-identical output on gcc and tcc (libtcc, --no-libtcc, --release).
+let G1: str = "/*"
+let G2: str = "a /* b */ c"
+
+type Box = struct {
+    s: str
+}
+
+fn check(s: str) -> str begin
+    if s == "/*" then begin
+        return "matched /*"
+    end
+    return "other"
+end
+
+fn main() -> i64 begin
+    let x: i64 = 7
+    let s1: str = "/*"
+    let s2: str = "*/"
+    let s3: str = "//"
+    let s4: str = "x /* x */ // x \"x\" /*"
+    let s5: str = "\"/*\" \\/*\\"
+    let b = Box { s = "/*" }
+    let lst: list[str] = ["/*", "*/", "//", "/* */"]
+    let f = |k: i64| begin
+        let t: str = "k /* k */ // k"
+        return t + "/* \{k}"
+    end
+    print(G1)
+    print(G2)
+    print(s1)
+    print(s2)
+    print(s3)
+    print(s4)
+    print(s5)
+    print(b.s)
+    print(lst[0])
+    print(lst[1])
+    print(lst[2])
+    print(lst[3])
+    print(check("/*"))
+    print(f(x))
+    print("interp /* \{x} */ //")
+    return 0
+end

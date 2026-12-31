@@ -1,0 +1,21 @@
+# Unary minus keeps the unsigned type (0 stays 0); ~ stays inside the type:
+# ~0 of u8 is 255, not the promoted int -1. Issue #46.
+fn main() -> i64 begin
+    let z8: u8 = 0
+    let z16: u16 = 0
+    let z32: u32 = 0
+    let a: u8 = 5
+    let nz = -z8
+    let n8 = ~z8
+    let n16 = ~z16
+    let n32 = ~z32
+    let m8 = ~a
+    print(nz)
+    print(n8)
+    print(n16)
+    print(n32 / 65536)
+    print(m8)
+    let t: u8 = ~z8
+    print(t)
+    return 0
+end

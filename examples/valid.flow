@@ -1,0 +1,128 @@
+# valid.flow — smoke-test: import stdlib + core v1.0 features
+
+import "stdlib.flow"
+
+# Type aliases
+type Count = i32
+type Name = str
+
+# Struct and enum
+type Point = struct { x: f64, y: f64 }
+type Color = enum { Red, Green, Blue }
+
+# Bit-packed struct
+type Flags = struct { a: bit1, b: bit1, c: bit1 }
+
+# alias metaprogramming
+alias log = |msg: str| begin
+    when DEBUG begin
+        print("[LOG] " + msg)
+    end
+end
+
+# Variables with type annotations
+let answer: i32 = 42
+let pi: f64 = 3.14159
+let greeting: str = "Hello, Flow!"
+let flag: bool = true
+let avogadro = 6.022e23
+
+# Functions — expression body
+fn add(a: i32, b: i32) -> i32 = a + b
+fn square(x: f64) -> f64 = x * x
+
+# Functions — block body with return
+fn max(a: i32, b: i32) -> i32 begin
+    if a > b begin
+        return a
+    end else begin
+        return b
+    end
+end
+
+# Lambda
+let double = |x| x * 2
+
+# Piping
+fn process(n: i32) -> i32 begin
+    n |> add(1) |> double
+end
+
+# Control flow — if/elseif/else with do form
+fn classify(n: i32) begin
+    if n > 0 do print("positive")
+    elseif n < 0 do print("negative")
+    else do print("zero")
+end
+
+# for loop
+fn sum_range(n: i32) -> i32 begin
+    let total = 0
+    for i = 1 to n + 1 begin
+        total = total + i
+    end
+    cast[i32](total)
+end
+
+# while loop
+fn countdown(n: i32) begin
+    while n > 0 begin
+        n = n - 1
+    end
+end
+
+# Membership — in and notin
+fn is_weekend(day: str) -> bool begin
+    day in ["Saturday", "Sunday"]
+end
+
+fn grade(score: i32) -> str begin
+    if score in [0...59] do return "F"
+    elseif score in [60...79] do return "C"
+    elseif score in [80...89] do return "B"
+    else do return "A"
+end
+
+# List literals, indexing, slicing + stdlib helpers
+fn list_demo() begin
+    let nums = [1, 2, 3, 4, 5]
+    let first = nums[0]
+    let slice = nums[1..3]
+    let count = len(nums)
+    let zeros = list_repeat(3, 0)
+    let found = binary_search([1, 3, 5, 7, 9], 5)
+    let sorted = quicksort([3, 1, 2])
+end
+
+# Bit types
+fn bit_demo() begin
+    let reg: bit16 = 0xABCD
+    let low: bit8 = reg[0..8]
+    let high: bit8 = reg[8..16]
+    let masked = reg & 0x00FF
+    let rotated = reg <<< 4
+end
+
+# Memory — alloca and rawptr
+fn mem_demo() begin
+    let p = alloca(256)
+    let bp: byteptr = cast[byteptr](p)
+    bp[0] = 0x42
+    release(p)
+end
+
+# Main entry point
+fn main() begin
+    log("starting")
+    let x = add(10, 20)
+    let y = square(3.0)
+    classify(x)
+    let s = sum_range(10)
+    countdown(5)
+    list_demo()
+    bit_demo()
+    mem_demo()
+    when DEBUG begin
+        print("debug mode active")
+    end
+end

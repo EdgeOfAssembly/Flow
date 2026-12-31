@@ -1,0 +1,17 @@
+# #101: a signed return value for an unsigned return type is mixed-sign.
+fn id(v: i64) -> i64 begin
+    return v
+end
+fn idu8(v: u8) -> u8 begin
+    return v
+end
+fn idu32(v: u32) -> u32 begin
+    return v
+end
+fn n(x: i64) -> u8 begin
+    return x
+end
+fn main() -> i64 begin
+    print(n(id(5)))
+    return 0
+end

@@ -1,0 +1,8 @@
+# #78: the user str_split(n: i64) wins, so a (str, str) call is a type error.
+fn str_split(n: i64) -> i64 begin
+    return n
+end
+fn main() -> i64 begin
+    let parts = "a,b" |> str_split(",")
+    return 0
+end

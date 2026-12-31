@@ -1,0 +1,6 @@
+# A negative literal does not fit an unsigned list element
+fn main() -> i64 begin
+    let a: list[u64] = [1, -1]
+    print(a)
+    return 0
+end

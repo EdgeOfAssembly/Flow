@@ -1,0 +1,6 @@
+# #42: += is not defined on bool.
+fn main() -> i64 begin
+    let b = true
+    b += true
+    return 0
+end

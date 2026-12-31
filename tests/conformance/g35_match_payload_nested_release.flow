@@ -1,0 +1,38 @@
+# #128 review: nested matches; the inner scrutinee is itself an arm bind of enum type, and
+# lambdas at both levels capture float, str and shadowed binds.
+type Inner = enum { F(f64), T(str), Z }
+type Outer = enum { Wrap(Inner), Plain(f64), Nil }
+fn run(o: Outer) -> str begin
+    let r = ""
+    match o begin
+        case Wrap(i): begin
+            match i begin
+                case F(v): begin
+                    let g = |k: i64| v * 4.0
+                    print(g(1))
+                    r = "f"
+                end
+                case T(s): begin
+                    let g = |k: i64| s + s
+                    r = g(0)
+                end
+                case Z: r = "z"
+            end
+        end
+        case Plain(v): begin
+            let g = |k: i64| v + 0.5
+            print(g(0))
+            r = "p"
+        end
+        case Nil: r = "nil"
+    end
+    return r
+end
+fn main() -> i64 begin
+    print(run(Outer.Wrap(Inner.F(1.125))))
+    print(run(Outer.Wrap(Inner.T("ab"))))
+    print(run(Outer.Wrap(Inner.Z)))
+    print(run(Outer.Plain(2.25)))
+    print(run(Outer.Nil))
+    return 0
+end

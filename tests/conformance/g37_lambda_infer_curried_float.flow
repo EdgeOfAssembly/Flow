@@ -1,0 +1,14 @@
+# #130: a 3-level curried lambda infers every level from its call chain
+# (it used to default every level to i64: 1.5 + 2.5 + 3.0 printed 6).
+fn main() -> i64 begin
+    let add3 = |a| |b| |c| a + b + c
+    print(add3(1.5)(2.5)(3.0))
+    let sc = |a| |b| |c| a * b + c
+    print(sc(2.5)(2.0)(0.5))
+    let ints = |a| |b| |c| a + b + c
+    print(ints(1)(2)(3))
+    let s1 = add3(1.0)
+    let s2 = s1(2.0)
+    print(s2(4.5))
+    return 0
+end

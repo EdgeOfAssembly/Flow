@@ -1,0 +1,22 @@
+# #119 S5: escaping closures capturing heap str (returned, stored in list, returned from body).
+fn make_greeter(prefix: str) -> fn(str) -> str begin
+    let p = prefix + ": "
+    return |name: str| p + name
+end
+
+fn make_const_str(a: str, b: str) -> fn() -> str begin
+    let s = a + b
+    return | | s
+end
+
+fn main() -> i64 begin
+    let g1 = make_greeter("hi")
+    let g2 = make_greeter("yo")
+    let gs: list[fn(str) -> str] = [g1, g2]
+    print(gs[0]("flow"))
+    print(gs[1]("rc"))
+    let c = make_const_str("alpha-", "beta")
+    print(c())
+    print(c())
+    return 0
+end

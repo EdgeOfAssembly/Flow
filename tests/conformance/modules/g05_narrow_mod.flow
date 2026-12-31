@@ -1,0 +1,4 @@
+# Helper module for g05_trap_module_file (not a test on its own).
+fn to_u8(x: i64) -> u8 begin
+    return cast[u8](x)
+end

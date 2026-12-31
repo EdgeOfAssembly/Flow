@@ -1,0 +1,33 @@
+# #119 S2: a returned list is +1 for the caller (named fns, unannotated fns,
+# lambdas, block tails); temporaries read by a borrowing use are released
+# at the end of the statement.
+fn mk(n: i64) -> list[i64] begin
+    let xs: list[i64] = []
+    for i = 0 to n do xs = xs + [i * i]
+    return xs
+end
+fn mk2(n: i64) begin
+    return [n, n + 1]
+end
+fn pick(a: list[i64], b: list[i64], first: bool) -> list[i64] begin
+    if first do return a
+    return b
+end
+fn main() -> i64 begin
+    let t = 0
+    for i = 0 to 100 begin
+        t = t + mk(4)[3] + len(mk2(i)) + mk2(i)[1]
+    end
+    print(t)
+    let f = |n: i64| [n, n * 2, n * 3]
+    print(f(5)[2] + len(f(1)))
+    let a = mk(3)
+    let b = mk2(7)
+    let c = pick(a, b, false)
+    print(c[0] + len(pick(a, b, true)))
+    let d = mk(5)[1..4]
+    print(d[0] + d[1] + d[2])
+    let e = mk2(1) + mk2(10) + [100]
+    print(len(e) + e[4])
+    return 0
+end

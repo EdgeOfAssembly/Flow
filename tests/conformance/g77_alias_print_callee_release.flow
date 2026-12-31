@@ -1,0 +1,12 @@
+# A callee parameter type is resolved where the function was declared,
+# not in a caller that shadows the alias.
+type I = i64
+fn apply(f: fn(I) -> void) -> i64 begin
+    f(7)
+    return 0
+end
+fn main() -> i64 begin
+    type I = f64
+    apply(print)
+    return 0
+end

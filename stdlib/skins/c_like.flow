@@ -1,0 +1,8 @@
+# skins/c_like.flow — C-flavoured syntax skin for Flow
+# Import this file to write almost-C-looking Flow.
+#
+# Token-level aliases (hygienic, bidirectional, last definition wins):
+
+alias def = fn
+alias { begin
+alias } end

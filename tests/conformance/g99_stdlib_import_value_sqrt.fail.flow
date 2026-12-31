@@ -1,0 +1,5 @@
+import "stdlib.flow"
+fn main() -> i64 begin
+  let v = sqrt
+  return 0
+end

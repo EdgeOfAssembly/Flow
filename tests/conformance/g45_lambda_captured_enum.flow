@@ -1,0 +1,119 @@
+# #149: lambda returning a captured enum bind (unit-only, payload, S3 RC payload).
+type Color = enum { Red, Green, Blue }
+type Shape = enum { Circle(i64), Empty }
+type Wrap = enum { Box(Shape), Nil }
+type Pack = struct { xs: list[i64], f: fn(i64) -> i64 }
+type Item = enum { Nums(list[i64]), Op(fn(i64) -> i64), Packed(Pack), Empty }
+
+fn color_code(c: Color) -> i64 begin
+    match c begin
+        case Red: return 1
+        case Green: return 2
+        case Blue: return 3
+    end
+end
+
+fn shape_val(s: Shape) -> i64 begin
+    match s begin
+        case Circle(r): return r
+        case Empty: return 0
+    end
+end
+
+fn eval_item(it: Item) -> i64 begin
+    match it begin
+        case Nums(xs): return xs[0] + xs[2]
+        case Op(f): return f(5)
+        case Packed(p): return p.xs[0] + p.f(p.xs[1])
+        case Empty: return -1
+    end
+end
+
+fn relay_color(c: Color) -> Color begin
+    let g = |k: i64| c
+    return g(0)
+end
+
+fn relay_item(it: Item) -> Item begin
+    let g = |k: i64| it
+    return g(0)
+end
+
+fn main() -> i64 begin
+    let col = Color.Green
+    let gc = |k: i64| col
+    let c1 = gc(0)
+    print(color_code(c1))
+    print(color_code(gc(1)))
+    print(color_code(relay_color(Color.Blue)))
+    match gc(2) begin
+        case Red: print(10)
+        case Green: print(20)
+        case Blue: print(30)
+    end
+
+    let sh = Shape.Circle(42)
+    let gs = |k: i64| sh
+    let s1 = gs(0)
+    print(shape_val(s1))
+    match gs(1) begin
+        case Circle(r): print(r + 1)
+        case Empty: print(0)
+    end
+    let gblk = |k: i64| begin
+        if k > 0 do return sh
+        return Shape.Empty
+    end
+    print(shape_val(gblk(1)))
+    print(shape_val(gblk(0)))
+    let gtail = |k: i64| begin
+        let y = sh
+        y
+    end
+    print(shape_val(gtail(0)))
+
+    let gchain = |k: i64| gs(k)
+    let sc = gchain(0)
+    print(shape_val(sc))
+    let mk = |a: i64| |b: i64| sh
+    let inner = mk(1)
+    print(shape_val(inner(2)))
+
+    let w = Wrap.Box(Shape.Circle(77))
+    match w begin
+        case Box(bs): begin
+            let gb = |k: i64| bs
+            let bres = gb(0)
+            print(shape_val(bres))
+        end
+        case Nil: print(0)
+    end
+
+    let colors: list[Color] = [Color.Red, Color.Blue]
+    let csum: i64 = 0
+    for e in colors begin
+        let gf = |k: i64| e
+        csum = csum + color_code(gf(0))
+    end
+    print(csum)
+
+    let bias: i64 = 100
+    let it = Item.Packed(Pack { xs = [10, 20], f = |v: i64| v + bias })
+    let git = |k: i64| it
+    it = Item.Empty
+    let r1 = git(0)
+    let r2 = git(1)
+    print(eval_item(r1))
+    print(eval_item(r2))
+    print(eval_item(git(2)))
+    match git(3) begin
+        case Nums(xs): print(xs[0])
+        case Op(f): print(f(1))
+        case Packed(p): print(p.xs[1] + p.f(1))
+        case Empty: print(-1)
+    end
+    let it2 = Item.Nums([5, 6, 7])
+    let r3 = relay_item(it2)
+    print(eval_item(r3))
+    return 0
+end

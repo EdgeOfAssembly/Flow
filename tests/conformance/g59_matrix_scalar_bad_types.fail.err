@@ -1,0 +1,5 @@
+invalid operands to '\*': matrix and string
+invalid operands to '\*': matrix and matrix
+invalid operands to '\+': matrix and number
+invalid operands to '%': matrix and number
+invalid operands to '\*': bool and matrix

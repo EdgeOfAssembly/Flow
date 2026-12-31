@@ -1,0 +1,5 @@
+# Safe-runtime 3b (Arch): cast[u64](-1.0) of a constant is a compile error
+fn main() -> i64 begin
+    print(cast[u64](-1.0))
+    return 0
+end

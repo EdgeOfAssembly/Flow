@@ -1,0 +1,16 @@
+# Safe-runtime 3b (Arch): wrap[T] reinterprets across signedness, never traps (--release, identical to debug)
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(wrap[u64](id(-1)) == 0xffffffffffffffff)
+    print(wrap[i64](idu(0xffffffffffffffff)))
+    print(wrap[i32](id(4294967295)))
+    print(wrap[u16](id(-2)))
+    print(wrap[u8](300))
+    print(wrap[i8](-129))
+    return 0
+end

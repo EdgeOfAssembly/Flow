@@ -1,0 +1,22 @@
+# #58 step 2: make_adder returns a heap closure; each call gets its own env.
+fn make_adder(n: i64) -> fn(i64) -> i64 begin
+    return |x| x + n
+end
+
+fn main() -> i64 begin
+    let add3 = make_adder(3)
+    let add10 = make_adder(10)
+    print(add3(1))
+    print(add10(1))
+    let f = add3
+    f = make_adder(100)
+    print(f(1))
+    print(add3(2))
+    let total = 0
+    for i in 0..5 begin
+        let g = make_adder(i)
+        total = total + g(10)
+    end
+    print(total)
+    return 0
+end

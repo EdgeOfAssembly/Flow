@@ -1,0 +1,22 @@
+# #145 review: an unannotated 'let gs = build(n)' of a list[fn(i64) -> P] keeps the element
+# signature, so gs[i](x) is a P (it used to emit 'int64_t p = <P>': a C compile error).
+type P = struct { x: i64, y: i64 }
+fn dbl(a: i64) -> P begin
+    return P { x = a * 2, y = 0 }
+end
+fn build(n: i64) -> list[fn(i64) -> P] begin
+    let r: list[fn(i64) -> P] = [dbl, |a: i64| P { x = a + n, y = a }]
+    return r
+end
+fn main() -> i64 begin
+    let gs = build(3)
+    let p = gs[1](2)
+    print(p.x)
+    print(p.y)
+    print(gs[0](5).x)
+    let hs = gs
+    let q = hs[1](10)
+    print(q.x + q.y)
+    print(build(7)[1](1).x)
+    return 0
+end

@@ -1,0 +1,24 @@
+# A lambda capturing an unannotated `let g = outer()` (a fn) captures a FlowFn with the inferred
+# signature, never an int64_t. Also a captured alias of a lambda variable.
+fn outer() begin
+    return |x: f32| x + 1.0f
+end
+fn outer2() begin
+    return outer()
+end
+fn main() -> i64 begin
+    let g = outer()
+    let h = |y: f32| g(y) * 2.0f
+    print(h(1.0f))
+    let g2 = outer2()
+    let h2 = |y: f32| begin
+        let z = g2(y)
+        return z * 3.0f
+    end
+    print(h2(1.0f))
+    let l8 = |x: i8| x
+    let cp = l8
+    let hc = |v: i8| cp(v)
+    print(hc(-128))
+    return 0
+end

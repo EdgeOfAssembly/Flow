@@ -1,0 +1,17 @@
+# #61: s[i] is a byte; comparing it with a one-byte literal is numeric (all six operators)
+fn main() -> i64 begin
+    let s = "x9\n~A"
+    if s[0] == 'x' do print_str("eq")
+    if s[0] != 'y' do print_str("ne")
+    if 'x' == s[0] do print_str("rev-eq")
+    if s[1] < 'a' do print_str("lt")
+    if s[1] <= '9' do print_str("le")
+    if s[1] > '0' do print_str("gt")
+    if s[1] >= '9' do print_str("ge")
+    if s[2] == "\n" do print_str("nl")
+    if s[4] == "\x41" do print_str("hex")
+    if s[3] > 'z' do print_str("tilde")
+    if s[0] == 'y' do print_str("BAD")
+    if s[0] != 'x' do print_str("BAD")
+    return 0
+end

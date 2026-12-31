@@ -1,0 +1,10 @@
+# A list variable keeps its integer element slot; passing it to a generic
+# list[T] parameter instantiated with f64 cannot be converted.
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn main() -> i64 begin
+    let a = [5, 6]
+    print(first[f64](a))
+    return 0
+end

@@ -1,0 +1,1 @@
+:2:15: lexer error: consecutive digit separators in decimal literal '1__000'

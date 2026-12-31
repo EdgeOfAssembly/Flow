@@ -1,0 +1,5 @@
+# Audit G5: a negative literal for u64 is a compile error
+fn main() -> i64 begin
+    let d: u64 = -5
+    return 0
+end

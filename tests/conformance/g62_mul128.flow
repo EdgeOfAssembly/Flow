@@ -1,0 +1,83 @@
+# #49: mulhi(a, b) and mulmod(a, b, m) on u64 with an exact 128-bit product.
+# Works for every u64 value, including moduli above 2^63.
+
+fn is_prime(n: u64) -> bool begin
+    if n < 2u do return false
+    if n % 2u == 0u do return n == 2u
+    # write n - 1 = d * 2^s
+    let d: u64 = n - 1u
+    let s: i64 = 0
+    while d % 2u == 0u begin
+        d = d / 2u
+        s = s + 1
+    end
+    let bases: list[u64] = [2u, 3u, 5u, 7u, 11u, 13u, 17u, 19u, 23u, 29u, 31u, 37u]
+    for b in bases begin
+        if b < n begin
+            let x: u64 = powmod(b, d, n)
+            if x != 1u and x != n - 1u begin
+                let r: i64 = 1
+                let composite = true
+                while r < s begin
+                    x = mulmod(x, x, n)
+                    if x == n - 1u begin
+                        composite = false
+                        break
+                    end
+                    r = r + 1
+                end
+                if composite do return false
+            end
+        end
+    end
+    return true
+end
+
+fn powmod(b: u64, e: u64, m: u64) -> u64 begin
+    let result: u64 = 1u
+    let base: u64 = mulmod(b, 1u, m)
+    while e > 0u begin
+        if e % 2u == 1u do result = mulmod(result, base, m)
+        base = mulmod(base, base, m)
+        e = e / 2u
+    end
+    return result
+end
+
+fn show(a: u64, b: u64, m: u64) begin
+    print(mulhi(a, b))
+    print(mulmod(a, b, m))
+end
+
+fn main() -> i64 begin
+    let umax: u64 = 18446744073709551615u
+    let p: u64 = 18446744073709551557u    # 2^64 - 59, largest 64-bit prime
+    print(mulhi(0u, umax))
+    print(mulhi(1u, umax))
+    print(mulhi(umax, umax))
+    print(mulhi(4294967296u, 4294967296u))
+    print(mulhi(4294967295u, 4294967295u))
+    print(mulhi(9223372036854775808u, 2u))
+    print(mulmod(umax, umax, 1u))
+    print(mulmod(umax, umax, umax))
+    print(mulmod(umax, umax, p))
+    print(mulmod(p - 1u, p - 1u, p))
+    print(mulmod(9223372036854775808u, 2u, 9223372036854775837u))
+    print(mulmod(7u, 6u, 5u))
+    print(mulmod(0u, 0u, 9u))
+    # literals: unsuffixed and above INT64_MAX
+    print(mulmod(18446744073709551615, 3, 1000000007))
+    print(mulhi(18446744073709551615, 2))
+    show(umax - 5u, 12345u, 9223372036854775783u)
+    # smaller unsigned types widen to u64
+    let w: u32 = 4294967295u
+    print(mulhi(w, w))
+    # Miller-Rabin on 64-bit primes above 2^62
+    print(is_prime(p))
+    print(is_prime(9223372036854775783u))
+    print(is_prime(umax))
+    print(is_prime(p - 2u))
+    print(is_prime(18446744073709551557u - 6u))
+    print(powmod(3u, umax, p))
+    return 0
+end

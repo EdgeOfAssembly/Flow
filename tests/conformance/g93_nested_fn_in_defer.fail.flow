@@ -1,0 +1,14 @@
+# Nested fn inside a defer block is a clean error.
+fn outer() -> i64 begin
+    defer begin
+        fn kz() -> i64 begin
+            return 3
+        end
+        print(kz())
+    end
+    return 0
+end
+fn main() -> i64 begin
+    outer()
+    return 0
+end

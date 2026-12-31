@@ -1,0 +1,7 @@
+type B = u8[4]
+let g: B
+fn main() -> i64 begin
+    g[1] = 9
+    print(g[1])
+    return 0
+end

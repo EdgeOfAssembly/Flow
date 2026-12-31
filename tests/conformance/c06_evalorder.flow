@@ -1,0 +1,19 @@
+# Operand evaluation order (spec fixes left-to-right only for and/or)
+fn s(tag: str, v: i64) -> i64 begin
+    print(tag)
+    return v
+end
+fn l(tag: str) -> list[i64] begin
+    print(tag)
+    return [1]
+end
+fn two(x: i64, y: i64) -> i64 begin
+    return x - y
+end
+fn main() -> i64 begin
+    print(s("a", 1) + s("b", 2))
+    print(two(s("c", 5), s("d", 3)))
+    let z = l("e") + l("f")
+    print(len(z))
+    return 0
+end

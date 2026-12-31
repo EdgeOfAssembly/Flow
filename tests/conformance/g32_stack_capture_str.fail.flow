@@ -1,0 +1,14 @@
+# #58: under memory strategy "stack" a str lives in the creating frame's pool,
+# so a closure that captures one could outlive it: rejected at compile time.
+let MEMORY_STRATEGY: str = "stack"
+
+fn mk_str(a: str) -> fn() -> str begin
+    let s = a + "!"
+    return | | s
+end
+
+fn main() -> i64 begin
+    let f = mk_str("ab")
+    print(f())
+    return 0
+end

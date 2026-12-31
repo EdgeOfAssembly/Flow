@@ -1,0 +1,9 @@
+# Audit G5: x / 0 at run time must trap with rc 134, not SIGFPE
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(1)
+    print(10 / id(0))
+    return 0
+end

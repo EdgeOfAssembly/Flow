@@ -1,0 +1,12 @@
+type H = fn(f64) -> void
+fn main() -> i64 begin
+    let g = |x: H| begin
+        x(1.5)
+        return
+    end
+    type H = fn(i64) -> void
+    g(print)
+    let g2 = g
+    g2(print)
+    return 0
+end

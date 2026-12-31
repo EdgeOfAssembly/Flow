@@ -1,0 +1,61 @@
+# Release bug 5: a nested generic fn shadows a top-level generic of the same
+# name inside its enclosing function (also before its declaration, through an
+# explicit type argument, from a lambda body and from a nested non-generic
+# fn); the top-level generic is still used everywhere else.
+fn id[T](v: T) -> T begin
+    return v
+end
+
+fn a() -> i64 begin
+    fn id[T](v: T) -> i64 begin
+        return 7
+    end
+    print(id(1.5))
+    return 0
+end
+
+fn b() -> i64 begin
+    fn id[T](v: T) -> i64 begin
+        return 8
+    end
+    fn inner() -> i64 begin
+        print(id(1.5))
+        return 0
+    end
+    inner()
+    print(id[f64](1.5))
+    return 0
+end
+
+fn c() -> i64 begin
+    print(id(1.5))
+    fn id[T](v: T) -> i64 begin
+        if false begin
+            return id(1)
+        end
+        return 9
+    end
+    let f = |x: f64| id(x)
+    print(f(2.5))
+    return 0
+end
+
+fn d() -> i64 begin
+    print(id(1.5))
+    if true begin
+        fn id[T](v: T) -> i64 begin
+            return 6
+        end
+    end
+    print(id(2.5))
+    return 0
+end
+
+fn main() -> i64 begin
+    a()
+    b()
+    c()
+    d()
+    print(id(1.5))
+    return 0
+end

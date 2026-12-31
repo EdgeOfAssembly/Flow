@@ -1,0 +1,21 @@
+# #119 S2 (design 4.1): a parameter read from a global, a field or an element
+# is pinned by the caller; reassigning the source inside the callee must not
+# free the list the callee is still reading.
+type Box = struct { xs: list[i64] }
+let g = [1, 2, 3]
+fn via_global(xs: list[i64]) -> i64 begin
+    g = [9]
+    return xs[0] + xs[2] + len(xs)
+end
+fn via_elem(m: list[list[i64]], xs: list[i64]) -> i64 begin
+    m[0] = [0]
+    return xs[1] + len(xs)
+end
+fn main() -> i64 begin
+    print(via_global(g))
+    print(g[0])
+    let m: list[list[i64]] = [[4, 5, 6], [7]]
+    print(via_elem(m, m[0]))
+    print(len(m[0]))
+    return 0
+end

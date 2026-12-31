@@ -1,0 +1,11 @@
+# An unannotated let of a nested non-generic fn, and a copy of it, hold its closure.
+fn main() -> i64 begin
+    fn helper(v: i64) -> i64 begin
+        return v + 1
+    end
+    let f = helper
+    print(f(1))
+    let g = f
+    print(g(2))
+    return 0
+end

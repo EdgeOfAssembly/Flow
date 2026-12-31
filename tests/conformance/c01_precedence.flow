@@ -1,0 +1,16 @@
+# spec-docs/lang 02-grammar.tex, Precedence Table (tab:precedence)
+fn main() -> i64 begin
+    print(1 + 2 << 3)      # + looser than << : 1 + 16 = 17
+    print(1 | 2 + 4)       # | tighter than + : 3 + 4 = 7
+    print(2 * 3 & 1)       # & tighter than * : 2 * 1 = 2
+    print(1 << 2 & 3)      # & tighter than << : 1 << 2 = 4
+    print(5 & 3 ^ 1)       # ^ tighter than & : 5 & 2 = 0
+    print(6 - 2 - 1)       # left assoc : 3
+    print(100 / 10 / 5)    # left assoc : 2
+    print(2 * 3 % 4)       # same level, left : 2
+    print(-2 * 3)          # unary binds tightest : -6
+    print(1 + 2 * 3)       # 7
+    print(10 - 4 + 1)      # 7
+    print(1 < 2 == 3 < 4)  # relational tighter than equality : true == true
+    return 0
+end

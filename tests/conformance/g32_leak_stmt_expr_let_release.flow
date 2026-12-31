@@ -1,0 +1,17 @@
+# #107: `let`s inside a macro-expanded block used as a value (a GNU statement
+# expression in the C output) own closures and release them when the block ends.
+type Op = struct { run: fn(i64) -> i64 }
+alias with_f = |k| begin
+    let f = |x: i64| x * k
+    f(5)
+end
+alias with_op = |k| begin
+    let o: Op = Op { run = |x: i64| x + k }
+    o.run(5)
+end
+fn main() -> i64 begin
+    print(with_f(3))
+    print(with_op(4))
+    print(with_f(2) + with_op(1))
+    return 0
+end

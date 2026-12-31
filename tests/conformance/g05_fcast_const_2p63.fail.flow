@@ -1,0 +1,5 @@
+# Safe-runtime 3b (Arch): 2^63 as a constant does not fit i64 (no compare against (double)INT64_MAX)
+fn main() -> i64 begin
+    print(as[i64](9223372036854775808.0))
+    return 0
+end

@@ -1,0 +1,7 @@
+# PR #6 follow-up (Network): the i64 minimum literal is valid in a when condition, as in let
+fn main() -> i64 begin
+    when -9223372036854775808 < 0 begin
+        print(1)
+    end
+    return 0
+end

@@ -1,0 +1,60 @@
+# Nested fns and `when` / `alt` blocks: a call inside a when or alt block in
+# the enclosing function uses the nested fn, and a nested fn declared inside
+# a when block is scoped like one declared in an if arm. Outside the
+# enclosing function the top-level fn is used.
+fn id(v: f64) -> f64 begin
+    return v
+end
+
+fn in_when() -> i64 begin
+    when true begin
+        print(id(1.5))
+    end
+    when DEBUG begin
+        print(id(2.5))
+    end
+    alt begin
+        default:
+            print(id(4.5))
+        "sse2":
+            print(id(4.5))
+    end
+    fn id(v: f64) -> i64 begin
+        return 7
+    end
+    return 0
+end
+
+fn declared_in_when() -> i64 begin
+    when true begin
+        fn id(v: f64) -> i64 begin
+            return 6
+        end
+        print(id(1.5))
+    end
+    print(id(3.5))
+    return 0
+end
+
+fn generic_in_when() -> i64 begin
+    when true begin
+        print(gid(1.5))
+    end
+    fn gid(v: f64) -> i64 begin
+        return 4
+    end
+    return 0
+end
+
+fn gid[T](v: T) -> T begin
+    return v
+end
+
+fn main() -> i64 begin
+    in_when()
+    declared_in_when()
+    generic_in_when()
+    print(id(1.5))
+    print(gid(1.5))
+    return 0
+end

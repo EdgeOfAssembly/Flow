@@ -1,0 +1,14 @@
+# #159: the scrutinee's enum is unknown (a call of a fn without a declared return type) and
+# the arm variant Y is declared by both A and B: ambiguous, a compile error.
+type A = enum { X, Y }
+type B = enum { Y, Z }
+fn pick(xs: list[B], i: i64) begin
+    return xs[i]
+end
+fn main() -> i64 begin
+    let xs = [B.Z, B.Y]
+    match pick(xs, 0) begin
+        case Y: print_str("y")
+    end
+    return 0
+end

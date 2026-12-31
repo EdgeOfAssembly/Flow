@@ -1,0 +1,1 @@
+code bug: flowc accepts 'true < false'; spec sec:relops says ordering is not defined for bool.

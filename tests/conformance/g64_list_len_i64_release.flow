@@ -1,0 +1,21 @@
+# len() on a list is an i64, so comparing it with an i64 must not warn.
+fn main() -> i64 begin
+    let xs: list[i64] = [4, 5, 6]
+    let i: i64 = 0
+    while i < len(xs) begin
+        i = i + 1
+    end
+    print(i)
+    if i == xs.len() begin
+        print(1)
+    end
+    if i >= xs.len begin
+        print(2)
+    end
+    if (xs |> len) > i - 1 begin
+        print(3)
+    end
+    let tail: list[i64] = xs[1..]
+    print(len(tail) - 3)
+    return 0
+end

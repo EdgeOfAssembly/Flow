@@ -1,0 +1,8 @@
+# #42: compound assignment is not allowed inside a condition.
+fn main() -> i64 begin
+    let b = 1
+    if b += 1 begin
+        print(1)
+    end
+    return 0
+end

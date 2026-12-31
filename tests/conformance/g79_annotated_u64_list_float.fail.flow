@@ -1,0 +1,6 @@
+# A float element in a declared list[u64] is a compile error, like list[i64].
+fn main() -> i64 begin
+    let a: list[u64] = [2.5]
+    print(a[0])
+    return 0
+end

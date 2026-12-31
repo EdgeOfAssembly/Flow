@@ -1,0 +1,39 @@
+# Lexical block scoping for local type aliases: same-block redeclaration,
+# sibling blocks, local fn alias shadowing a global, and unannotated lambda
+# lets called from an inner shadowing block.
+type I = str
+type P = fn(i64) -> void
+
+fn main() -> i64 begin
+    let g: P = print
+    type P = fn(f64) -> void
+    let l: P = print
+    g(7)
+    l(1.5)
+
+    begin
+        type I = i64
+        let p: fn(I) -> void = print
+        p(8)
+    end
+    begin
+        type I = f64
+        let q: fn(I) -> void = print
+        q(2.5)
+    end
+    let r: fn(I) -> void = print
+    r("ok")
+
+    type K = f64
+    let run = |f: fn(K) -> void| begin
+        type K = i64
+        f(3.5)
+        return 0
+    end
+    begin
+        type K = bool
+        let run2 = run
+        run2(print)
+    end
+    return 0
+end

@@ -1,0 +1,9 @@
+# #58: a foreign C function returns a bare C function pointer, not a Flow
+# closure, so a fn-typed return on a body-less fn is rejected.
+fn c_get_cb() -> fn(i64) -> i64
+
+fn main() -> i64 begin
+    let g = c_get_cb()
+    print(g(5))
+    return 0
+end

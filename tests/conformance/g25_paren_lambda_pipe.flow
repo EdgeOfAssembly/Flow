@@ -1,0 +1,12 @@
+# issue #89: a parenthesized capturing lambda may start a statement after
+# `let n = 3` (no semicolon); it is not parsed as a call of `3`.
+fn keep(f: fn(i64) -> i64) -> i64 begin
+    print(f(10))
+    return 0
+end
+
+fn main() -> i64 begin
+    let n = 3
+    (|x| x + n) |> keep
+    return 0
+end

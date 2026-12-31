@@ -1,0 +1,9 @@
+# #15: indexing an untyped fn parameter on a read instantiates per call.
+fn first(xs) begin
+    return xs[0]
+end
+
+fn main() -> i64 begin
+    print(first([4, 5]))
+    return 0
+end

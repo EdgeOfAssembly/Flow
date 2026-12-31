@@ -1,0 +1,26 @@
+# Safe-runtime 3b (Arch): --release float -> int saturates, NaN is 0, in-range edges are exact
+fn fv(x: f64) -> f64 begin
+    return x
+end
+fn zero() -> f64 begin
+    return 0.0
+end
+fn main() -> i64 begin
+    print(cast[i64](fv(9223372036854775808.0)) == 9223372036854775807)
+    print(cast[i64](fv(9223372036854774784.0)) == 9223372036854774784)
+    print(cast[i64](fv(-1e30)) < -9223372036854775807)
+    print(cast[i64](fv(-9223372036854775808.0)) < -9223372036854775807)
+    print(cast[u64](fv(-0.9)) == 0)
+    print(cast[u64](fv(-1.0)) == 0)
+    print(cast[u64](fv(18446744073709551616.0)) == 0xffffffffffffffff)
+    print(cast[u64](fv(18446744073709549568.0)) == 18446744073709549568)
+    print(cast[u64](fv(1.0) / zero()) == 0xffffffffffffffff)
+    print(cast[u64](zero() / zero()) == 0)
+    print(cast[i32](zero() / zero()) == 0)
+    print(cast[i32](fv(1.0) / zero()) == 2147483647)
+    print(cast[i8](fv(-1.0) / zero()) == -128)
+    print(cast[u8](fv(256.0)) == 255)
+    print(cast[i8](fv(-129.0)) == -128)
+    print(cast[u8](fv(-5.0)) == 0)
+    return 0
+end

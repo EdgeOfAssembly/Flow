@@ -1,0 +1,21 @@
+# Audit G5 / PR #22: signed MIN % -1 is 0 in every width (no trap, no SIGFPE)
+fn id8(x: i8) -> i8 begin
+    return x
+end
+fn id16(x: i16) -> i16 begin
+    return x
+end
+fn id32(x: i32) -> i32 begin
+    return x
+end
+fn id64(x: i64) -> i64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(id8(-128) % id8(-1))
+    print(id16(-32768) % id16(-1))
+    print(id32(-2147483648) % id32(-1))
+    print((id64(-9223372036854775807) - 1) % id64(-1))
+    print(-9223372036854775808 % -1)
+    return 0
+end

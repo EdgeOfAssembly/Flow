@@ -1,0 +1,6 @@
+# Concatenating integer and float lists with + is a compile error.
+fn main() -> i64 begin
+    let ys = [1] + [3.5]
+    print(ys[0])
+    return 0
+end

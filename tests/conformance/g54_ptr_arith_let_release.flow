@@ -1,0 +1,17 @@
+# issue #17: `let q = b + 4` on a byteptr stays a byteptr (was typed as a list:
+# list bounds trap / memory corruption). Also `4 + b` and pointer arithmetic on
+# the result of pointer arithmetic.
+fn main() -> i64 begin
+    let b = alloca(8)
+    let q = b + 4
+    q[0] = 7
+    print(b[4])
+    let r = 5 + b
+    r[1] = 9
+    print(b[6])
+    let s = q + 2
+    s[0] = 3
+    print(b[6])
+    print(q[2])
+    return 0
+end

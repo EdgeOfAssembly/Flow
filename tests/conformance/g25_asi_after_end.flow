@@ -1,0 +1,16 @@
+# issue #89: begin/end is a statement, not an expression, so KW_END is
+# not a postfix-ending token. A '(' after end already starts a new statement.
+fn keep(f: fn(i64) -> i64) -> i64 begin
+    print(f(10))
+    return 0
+end
+
+fn main() -> i64 begin
+    let n = 3
+    begin
+        let x = 1
+        print(x)
+    end
+    (|k| k + n) |> keep
+    return 0
+end

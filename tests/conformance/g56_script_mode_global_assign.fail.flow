@@ -1,0 +1,13 @@
+# Issue #92 addendum: top-level let referenced by a fn stays a module global.
+let g = 10
+
+fn read_g() -> i64 begin
+    return g
+end
+
+let bad = |x| begin
+    g = g + 1
+    x
+end
+print(read_g())
+print(bad(1))

@@ -1,0 +1,11 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# Now legal: returning a capturing lambda from a function.
+fn make(n: i64) -> fn(i64) -> i64 begin
+    return |x| x + n
+end
+
+fn main() -> i64 begin
+    let add = make(3)
+    print(add(10))
+    return 0
+end

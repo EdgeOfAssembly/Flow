@@ -1,0 +1,12 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# #76 / #58 step 2: a fn-typed parameter may be handed to thread_spawn; the
+# thread retains the closure until it ends.
+fn start(f: fn() -> i64) -> i64 begin
+    let t = thread_spawn(f)
+    return thread_wait(t)
+end
+fn main() -> i64 begin
+    let k = 7
+    print(start(| | k * 6))
+    return 0
+end

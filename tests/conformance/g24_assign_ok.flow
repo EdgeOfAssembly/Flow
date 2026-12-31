@@ -1,0 +1,28 @@
+# Reassignment of compatible types still compiles and works (#66 must not over-reject).
+type Pt = struct { x: f64, name: str }
+fn mk(v: f64) -> Pt begin
+    return Pt { x = v, name = "mk" }
+end
+fn main() -> i64 begin
+    let n = 1
+    n = n + 41
+    let f: f64 = 0.5
+    f = f * 3
+    let s = "a"
+    s = s + "b"
+    let p = mk(1.5)
+    p = mk(2.5)
+    p.x = 4.5
+    p.name = "z"
+    let xs: list[i64] = [1, 2, 3]
+    xs[1] = 20
+    let ys = [4, 5]
+    ys = xs
+    print(n)
+    print(f)
+    print(s)
+    print(p.x)
+    print(p.name)
+    print(ys[1])
+    return 0
+end

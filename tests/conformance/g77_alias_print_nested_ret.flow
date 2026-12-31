@@ -1,0 +1,20 @@
+type I = f64
+type H = fn(fn(I) -> void) -> i64
+fn use(f: fn(I) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+fn topmk() -> H begin
+    return use
+end
+fn main() -> i64 begin
+    type I = i64
+    fn mk() -> H begin
+        return use
+    end
+    let h = mk()
+    h(print)
+    mk()(print)
+    topmk()(print)
+    return 0
+end

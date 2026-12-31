@@ -1,0 +1,11 @@
+// sec:membership: a cast[T] / wrap[T] on the left uses T for the range compare.
+// Sign-changing reinterpretation is wrap[T] (cast[T] of -1 to u64 traps, spec 04 sec:cast-checked).
+fn main() -> i64 begin
+    let m: i64 = -1
+    print(wrap[u64](m) in [1 ... 0xffffffffffffffff])
+    let k: u64 = 0xffffffffffffffff
+    print(wrap[i64](k) in [-2 ... 0])
+    let s: i64 = 7
+    print(cast[u64](s) in [1 ... 0xffffffffffffffff])
+    return 0
+end

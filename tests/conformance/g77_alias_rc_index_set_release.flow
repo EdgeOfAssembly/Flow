@@ -1,0 +1,25 @@
+# #77 follow-up: `g[i] = [...]` on a list of lists reached through a type alias
+# (`type Grid = list[list[i64]]`, `list[Ints]`, alias chains) stores an owned
+# inner list and releases the replaced one (flowc used to crash).
+type Ints = list[i64]
+type Grid = list[list[i64]]
+type GridA = Grid
+type Rows = list[Ints]
+
+fn main() -> i64 begin
+    let g: Grid = [[1, 2], [3, 4]]
+    g[0] = [5, 6]
+    print(g[0][1])
+    print(g[1][0])
+    let a: GridA = [[1, 2], [3, 4]]
+    a[1] = []
+    print(len(a[1]))
+    let r: Rows = [[1, 2], [3, 4]]
+    r[0] = [7, 8, 9]
+    print(r[0][2])
+    let src: Ints = [10, 11]
+    r[1] = src
+    print(r[1][1])
+    print(src[0])
+    return 0
+end

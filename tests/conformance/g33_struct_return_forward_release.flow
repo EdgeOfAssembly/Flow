@@ -1,0 +1,18 @@
+type P = struct { x: i64, y: i64 }
+fn main() -> i64 begin
+    let c = chain2(5)
+    print(c.x + c.y)
+    let o = later(4)
+    let p = o
+    print(p.x * p.y)
+    return 0
+end
+fn chain2(a: i64) begin
+    return chain1(a + 1)
+end
+fn chain1(a: i64) begin
+    return later(a)
+end
+fn later(a: i64) begin
+    return P { x = a, y = a + 1 }
+end

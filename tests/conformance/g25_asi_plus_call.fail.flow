@@ -1,0 +1,9 @@
+# issue #89: inside '(', do not insert ';'. `let r = (1 +\n 2\n (3))`
+# therefore parses as `(1 + 2(3))` and is a type error, not "unexpected ';'".
+fn main() -> i64 begin
+    let r = (1 +
+        2
+        (3))
+    print(r)
+    return 0
+end

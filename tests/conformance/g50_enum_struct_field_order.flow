@@ -1,0 +1,57 @@
+# Issue #55 / #144: struct and enum typedefs must be emitted in dependency order.
+# A struct with an enum-typed field used to be emitted before the enum typedef
+# ("unknown type name"), as did a struct whose field is a struct declared later.
+
+type Light = enum { Red, Green, Yellow }
+type Car = struct { color: Light, speed: i64 }
+
+# enum declared after the structs that use it, nested struct field
+type Inner = struct { e: Light, n: i64 }
+type Outer = struct { i: Inner, c: Light }
+
+# fixed-array field of enum type
+type Palette = struct { colors: Light[2], n: i64 }
+
+# struct declared before the struct it contains
+type Q = struct { p: P }
+type P = struct { x: i64 }
+
+# alias of an enum used as a field type
+type L = Light
+type Aliased = struct { c: L }
+
+# rich (payload) enum as a struct field
+type R = enum { Ok(i64), Err(i64) }
+type Box = struct { r: R, n: i64 }
+
+fn describe(c: Car) -> str begin
+    match c.color begin
+        case Red: return "red"
+        case Green: return "green"
+        case Yellow: return "yellow"
+    end
+end
+
+fn unbox(b: Box) -> i64 begin
+    match b.r begin
+        case Ok(v): return v
+        case Err(e): return 0 - e
+    end
+end
+
+fn main() -> i64 begin
+    let c: Car = Car { color = Light.Green, speed = 3 }
+    print(c.speed)
+    print_str(describe(c))
+    let o: Outer = Outer { i = Inner { e = Light.Yellow, n = 7 }, c = Light.Red }
+    print(o.i.n)
+    let pal: Palette = Palette { colors = [Light.Green, Light.Red], n = 2 }
+    print(pal.n)
+    let q = Q { p = P { x = 2 } }
+    print(q.p.x)
+    let a: Aliased = Aliased { c = Light.Red }
+    if a.c == Light.Red do print_str("alias-red")
+    print(unbox(Box { r = R.Ok(4), n = 1 }))
+    print(unbox(Box { r = R.Err(9), n = 1 }))
+    return 0
+end

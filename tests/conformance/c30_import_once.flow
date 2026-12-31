@@ -1,0 +1,16 @@
+# Duplicate and diamond stdlib imports are deduplicated (include-once).
+import "result_option.flow"
+import "convert.flow"
+import "math.flow"
+import "stdlib.flow"
+import "result_option.flow"
+import "convert.flow"
+
+fn main() -> i64 begin
+    let f = factorial(5)
+    let g = gcd(48, 18)
+    let r: ResultI64 = ResultI64 { ok = f.ok, value = f.value, err = f.err }
+    let o: OptionI64 = OptionI64 { ok = 1, value = g.value }
+    print(i64_to_str(r.value + o.value))
+    return 0
+end

@@ -1,0 +1,1 @@
+^flow: integer overflow in u8: 250 \+ 10 at .*g58_compound_overflow_trap\.flow:5:[0-9]+

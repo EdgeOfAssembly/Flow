@@ -1,0 +1,50 @@
+# #94 review: a let / for / match binding / nested-lambda local inside a lambda that
+# shadows a captured name reads the capture in its initialiser, and later uses read the new local
+# #94 review: a let / for / match binding / nested-lambda local inside a lambda that
+# shadows a captured name reads the capture in its initialiser, and later uses read the new local
+type Res = enum {
+    Ok(i64),
+    Err(i64)
+}
+fn main() -> i64 begin
+    let n = 3
+    let x = 100
+    let f = |k| begin
+        let x = x + k
+        return x + n
+    end
+    print(f(1))
+    print(x)
+    let g = |k| begin
+        let x = x + k
+        let x = x * 2
+        return x + n
+    end
+    print(g(1))
+    let h = |k| begin
+        let total = 0
+        for n in 1..k+1 begin
+            total = total + n
+        end
+        return total + n + x
+    end
+    print(h(4))
+    let r: Res = Res.Ok(7)
+    let m = |r: Res, k| begin
+        match r begin
+            case Ok(x): return x + k + n
+            case Err(e): return e
+        end
+    end
+    print(m(r, 1))
+    let w = |k| begin
+        let inner = |q| begin
+            let n = n + q
+            return n * x
+        end
+        let n = k
+        return inner(1) + n
+    end
+    print(w(10))
+    return 0
+end

@@ -1,0 +1,392 @@
+# urlget.flow — URL parse + HTTP request builder (F-072 0.1)
+#
+# Parse matches C parse_url (http/https, host, port, path, query-only).
+# Request matches C GET/HEAD: Host, User-Agent, Accept, Connection: close.
+# Fetch lives in tools/urlget/main.flow (network / https modules).
+
+type Url = struct { host: str, port: i64, path: str, https: i64 }
+
+# Default User-Agent (same string as C urlget / current CLI).
+let URLGET_UA: str = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+
+fn url_starts_with(s: str, p: str) -> i64 begin
+    if s.len < p.len begin
+        return 0
+    end
+    let i = 0
+    while i < p.len begin
+        if s[i] != p[i] begin
+            return 0
+        end
+        i = i + 1
+    end
+    return 1
+end
+
+fn url_slice(s: str, a: i64, b: i64) -> str begin
+    if a < 0 begin
+        a = 0
+    end
+    if b > s.len begin
+        b = s.len
+    end
+    if a >= b begin
+        return ""
+    end
+    return s[a..b]
+end
+
+# Decimal digits in s[a..b); non-digit → 0 (then caller applies default port).
+fn url_parse_port(s: str, a: i64, b: i64) -> i64 begin
+    let n = 0
+    let i = a
+    while i < b begin
+        let d = s[i] - 48
+        if d < 0 or d > 9 begin
+            return 0
+        end
+        n = n * 10 + d
+        i = i + 1
+    end
+    return n
+end
+
+# 1 if s[a..b) is all ASCII digits (an empty range counts), else 0.
+fn url_all_digits(s: str, a: i64, b: i64) -> i64 begin
+    let i = a
+    while i < b begin
+        let d = s[i] - 48
+        if d < 0 or d > 9 begin
+            return 0
+        end
+        i = i + 1
+    end
+    return 1
+end
+
+fn url_parse(url: str) -> Url begin
+    let https = 0
+    let rest = url
+    if url_starts_with(url, "https://") == 1 begin
+        https = 1
+        rest = url_slice(url, 8, url.len)
+    end elseif url_starts_with(url, "http://") == 1 begin
+        rest = url_slice(url, 7, url.len)
+    end
+    # RFC 3986 §3.5 / RFC 9110 §4.2.4: the fragment is never sent
+    let hash = str_find(rest, "#")
+    if hash >= 0 begin
+        rest = url_slice(rest, 0, hash)
+    end
+
+    let path = "/"
+    let hostport = rest
+    let slash = str_find(rest, "/")
+    let qmark = str_find(rest, "?")
+    let sep = slash
+    if qmark >= 0 begin
+        if sep < 0 or qmark < sep begin
+            sep = qmark
+        end
+    end
+    if sep >= 0 begin
+        hostport = url_slice(rest, 0, sep)
+        if rest[sep] == 63 begin
+            # 63 = '?' → C query-only path: "/?" + rest of query
+            path = "/" + url_slice(rest, sep, rest.len)
+        end else begin
+            path = url_slice(rest, sep, rest.len)
+        end
+    end
+
+    let host = hostport
+    let port = 80
+    if https == 1 begin
+        port = 443
+    end
+    let defport = port
+    # RFC 3986 §3.2.2: an IPv6 literal is bracketed, "[::1]" or "[::1]:8080";
+    # the host keeps its brackets (Host header form; url_connect_host strips).
+    # After "]" only ":port" (digits, may be empty) may follow ("/", "?" and
+    # "#" were split off above).  A missing "]", "[]", anything else after
+    # "]" or a non-digit port gives host "" (invalid URL).
+    let col = -1
+    if hostport.len > 0 and hostport[0] == 91 begin
+        let rb = str_find(hostport, "]")
+        if rb <= 1 begin
+            host = ""
+        end elseif rb + 1 == hostport.len begin
+            host = url_slice(hostport, 0, rb + 1)
+        end elseif hostport[rb + 1] == 58 and url_all_digits(hostport, rb + 2, hostport.len) == 1 begin
+            host = url_slice(hostport, 0, rb + 1)
+            col = rb + 1
+        end else begin
+            host = ""
+        end
+    end else begin
+        col = str_find(hostport, ":")
+        if col >= 0 begin
+            host = url_slice(hostport, 0, col)
+        end
+    end
+    if col >= 0 begin
+        port = url_parse_port(hostport, col + 1, hostport.len)
+        if port == 0 begin
+            port = defport
+        end
+    end
+
+    return Url { host = host, port = port, path = path, https = https }
+end
+
+fn url_build_request(method: str, path: str, host: str, ua: str) -> str begin
+    let req = method + " " + path + " HTTP/1.1\r\n"
+    req = req + "Host: " + host + "\r\n"
+    req = req + "User-Agent: " + ua + "\r\n"
+    req = req + "Accept: */*\r\n"
+    req = req + "Connection: close\r\n\r\n"
+    return req
+end
+
+# Host header value (RFC 9110 §7.2): host as written in the URL (a trailing
+# dot is kept), plus ":port" when the port is not the scheme default.
+fn url_host_header(u: Url) -> str begin
+    let defport = 80
+    if u.https == 1 begin
+        defport = 443
+    end
+    if u.port == defport begin
+        return u.host
+    end
+    let host: str = u.host
+    return host + ":" + i64_to_str(u.port)
+end
+
+# Host for tcp_connect / getaddrinfo: the URL host without IPv6 brackets.
+fn url_connect_host(u: Url) -> str begin
+    let host: str = u.host
+    if host.len > 2 and host[0] == 91 and host[host.len - 1] == 93 begin
+        return url_slice(host, 1, host.len - 1)
+    end
+    return host
+end
+
+# --- HTTP/1.1 response framing helpers (pure; used by tools/urlget) ---
+# A response head is the status line + header lines up to and including the
+# blank line. Header names are matched case-insensitively.
+
+# Byte count of the head in buf (index after "\r\n\r\n" or "\n\n"), or -1.
+fn http_head_end(buf: str) -> i64 begin
+    let n = buf.len
+    if n >= 4 begin
+        if buf[n - 4] == 13 and buf[n - 3] == 10 and buf[n - 2] == 13 and buf[n - 1] == 10 begin
+            return n
+        end
+    end
+    if n >= 2 begin
+        if buf[n - 2] == 10 and buf[n - 1] == 10 begin
+            return n
+        end
+    end
+    return -1
+end
+
+# Strip spaces, tabs and CR/LF at both ends.
+fn http_trim(s: str) -> str begin
+    let a = 0
+    let b = s.len
+    while a < b and (s[a] == 32 or s[a] == 9 or s[a] == 13 or s[a] == 10) begin
+        a = a + 1
+    end
+    while b > a and (s[b - 1] == 32 or s[b - 1] == 9 or s[b - 1] == 13 or s[b - 1] == 10) begin
+        b = b - 1
+    end
+    return url_slice(s, a, b)
+end
+
+# Status code from "HTTP/1.x NNN reason", or -1.
+fn http_status(head: str) -> i64 begin
+    if url_starts_with(head, "HTTP/") == 0 begin
+        return -1
+    end
+    let sp = str_find(head, " ")
+    if sp < 0 or sp + 4 > head.len begin
+        return -1
+    end
+    let code = url_parse_port(head, sp + 1, sp + 4)
+    if code < 100 or code > 999 begin
+        return -1
+    end
+    return code
+end
+
+# Trimmed value of header `name` (lowercase, no colon); "" when absent.
+fn http_header(head: str, name: str) -> str begin
+    let lines = str_split(head, "\n")
+    let want = name + ":"
+    let i = 1
+    while i < len(lines) begin
+        let line = lines[i]
+        if line.len > want.len begin
+            let lo = str_lower(url_slice(line, 0, want.len))
+            if lo == want begin
+                return http_trim(url_slice(line, want.len, line.len))
+            end
+        end
+        i = i + 1
+    end
+    return ""
+end
+
+fn http_has_header(head: str, name: str) -> i64 begin
+    let lines = str_split(head, "\n")
+    let want = name + ":"
+    let i = 1
+    while i < len(lines) begin
+        let line = lines[i]
+        if line.len >= want.len begin
+            if str_lower(url_slice(line, 0, want.len)) == want begin
+                return 1
+            end
+        end
+        i = i + 1
+    end
+    return 0
+end
+
+# Transfer-Encoding (RFC 9112 §6.1, §6.3): 0 absent, 1 present and the
+# final coding is exactly "chunked" (case-insensitive, whole token),
+# 2 present with another final coding (body then runs to connection close).
+# Several Transfer-Encoding lines form one list in order.
+fn http_transfer_coding(head: str) -> i64 begin
+    let lines = str_split(head, "\n")
+    let want = "transfer-encoding:"
+    let found = 0
+    let last = ""
+    let i = 1
+    while i < len(lines) begin
+        let line = lines[i]
+        if line.len >= want.len begin
+            if str_lower(url_slice(line, 0, want.len)) == want begin
+                found = 1
+                let toks = str_split(url_slice(line, want.len, line.len), ",")
+                let k = 0
+                while k < len(toks) begin
+                    let t = str_lower(http_trim(toks[k]))
+                    if t.len > 0 begin
+                        last = t
+                    end
+                    k = k + 1
+                end
+            end
+        end
+        i = i + 1
+    end
+    if found == 0 begin
+        return 0
+    end
+    if last == "chunked" begin
+        return 1
+    end
+    return 2
+end
+
+# 1 if the body is chunked (Transfer-Encoding ends in "chunked").
+fn http_is_chunked(head: str) -> i64 begin
+    if http_transfer_coding(head) == 1 begin
+        return 1
+    end
+    return 0
+end
+
+# Decimal digits only, at most 18; -2 otherwise.
+fn http_parse_len(v: str) -> i64 begin
+    if v.len == 0 or v.len > 18 begin
+        return -2
+    end
+    let n = 0
+    let i = 0
+    while i < v.len begin
+        let d = v[i] - 48
+        if d < 0 or d > 9 begin
+            return -2
+        end
+        n = n * 10 + d
+        i = i + 1
+    end
+    return n
+end
+
+# Content-Length: >= 0 value, -1 absent, -2 invalid. Every Content-Length
+# line and every comma-separated value must agree (RFC 9112 §6.3 rule 5):
+# "5" twice or "5, 5" is 5; "5" and "12" is -2.
+fn http_content_length(head: str) -> i64 begin
+    let lines = str_split(head, "\n")
+    let want = "content-length:"
+    let val = -1
+    let i = 1
+    while i < len(lines) begin
+        let line = lines[i]
+        if line.len >= want.len begin
+            if str_lower(url_slice(line, 0, want.len)) == want begin
+                let toks = str_split(url_slice(line, want.len, line.len), ",")
+                let k = 0
+                while k < len(toks) begin
+                    let n = http_parse_len(http_trim(toks[k]))
+                    if n < 0 begin
+                        return -2
+                    end
+                    if val >= 0 and n != val begin
+                        return -2
+                    end
+                    val = n
+                    k = k + 1
+                end
+            end
+        end
+        i = i + 1
+    end
+    return val
+end
+
+# 1 when the response to this request has no body (HEAD, 1xx, 204, 304).
+fn http_no_body(head_only: i64, status: i64) -> i64 begin
+    if head_only == 1 or status == 204 or status == 304 begin
+        return 1
+    end
+    if status >= 100 and status < 200 begin
+        return 1
+    end
+    return 0
+end
+
+# Chunk-size line ("1a3f[;ext]\r\n") → size, or -1 if malformed.
+fn http_chunk_size(line: str) -> i64 begin
+    let s = http_trim(line)
+    let semi = str_find(s, ";")
+    if semi >= 0 begin
+        s = http_trim(url_slice(s, 0, semi))
+    end
+    if s.len == 0 or s.len > 15 begin
+        return -1
+    end
+    let n = 0
+    let i = 0
+    while i < s.len begin
+        let c = s[i]
+        let d = -1
+        if c >= 48 and c <= 57 begin
+            d = c - 48
+        end elseif c >= 97 and c <= 102 begin
+            d = c - 87
+        end elseif c >= 65 and c <= 70 begin
+            d = c - 55
+        end
+        if d < 0 begin
+            return -1
+        end
+        n = n * 16 + d
+        i = i + 1
+    end
+    return n
+end

@@ -1,0 +1,9 @@
+# #97: a match binding whose name starts with the reserved prefix flow_ is a compile error
+type R = enum { Ok(i64), Err(i64) }
+fn main() -> i64 begin
+    let r = R.Ok(1)
+    match r begin
+        case Ok(flow_v): return flow_v
+        case Err(e): return e
+    end
+end

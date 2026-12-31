@@ -1,0 +1,66 @@
+# Generic list[T] parameters instantiated with a float T convert integer
+# list-literal arguments, like an annotated `let xs: list[f64] = [5, 6]`.
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn pick[T](t: T, xs: list[T]) -> T begin
+    print(t)
+    return xs[0]
+end
+fn pick2[T](xs: list[T], t: T) -> T begin
+    print(t)
+    return xs[0]
+end
+fn head2[T](xs: list[list[T]]) -> T begin
+    return xs[0][1]
+end
+fn npick[T](t: T, xs: list[list[T]]) -> T begin
+    print(t)
+    return xs[0][1]
+end
+fn field[T]() -> T begin
+    type Box = struct { xs: list[T] }
+    let b: Box = Box { xs = [5, 6] }
+    return b.xs[0]
+end
+fn mk[T]() -> list[T] begin
+    return [5, 6]
+end
+fn nmk[T]() -> list[list[T]] begin
+    return [[5, 6]]
+end
+fn fwd[T](xs: list[T]) -> T begin
+    return first(xs)
+end
+
+fn main() -> i64 begin
+    # explicit T
+    print(first[f64]([5, 6]))
+    print(first[f32]([5, 6]))
+    print(first[f64](([5, 6])))
+    print(first[f64]([5, 6][1..]))
+    print(first[f64]([5] + [6]))
+    print(head2[f64]([[5, 6], [7, 8]]))
+    print(head2[f32]([[5, 6]]))
+    print(pick[f64](1, [5, 6]))
+    # inferred T from a float argument
+    print(pick(1.5, [5, 6]))
+    print(pick2([5, 6], 1.5))
+    print(npick(1.5, [[5, 6]]))
+    # inferred T from float list elements
+    print(first([5.5, 6.0]))
+    print(head2([[5.5, 6.5]]))
+    # integer instantiation is unchanged
+    print(first([5, 6]))
+    print(head2([[5, 6]]))
+    # generic struct field, generic returns, nested generic call, named argument
+    print(field[f64]())
+    print(field[f32]())
+    let a: list[f64] = mk[f64]()
+    print(a[0])
+    let b: list[list[f32]] = nmk[f32]()
+    print(b[0][1])
+    print(fwd[f64]([5, 6]))
+    print(first[f64](xs: [5, 6]))
+    return 0
+end

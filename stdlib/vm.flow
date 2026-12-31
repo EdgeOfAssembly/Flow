@@ -1,0 +1,126 @@
+# vm.flow — tiny i64 stack VM (F-089 0.1)
+#
+# Fetch/decode/execute with real `repeat`/`until`, `break`, `continue`,
+# and `dispatch_i64` for unary NEG. Not a full emulator.
+#
+#   import "vm.flow"
+#   print(vm_run([2, 3, 2, 4, 3, 0]))  # PUSH 3, PUSH 4, ADD, HALT → 7
+#
+# Opcodes (i64 words):
+#   0 HALT  break out of the run loop
+#   1 NOP   pc = pc+1 then continue
+#   2 PUSH  next word is immediate; push; pc += 2
+#   3 ADD   pop a, pop b, push b+a
+#   4 SUB   pop a, pop b, push b-a
+#   5 MUL   pop a, pop b, push b*a
+#   6 NEG   pop a, push dispatch_i64(0, a, [neg])  neg = |x| 0 - x
+#
+# Underflow (pop empty) → 0. pc OOB → break. Empty stack result → 0.
+# Stack: pop via stack[len-1] + slice stack[0..len-1]. Push stack + [x].
+
+import "dispatch.flow"
+
+fn vm_run(code: list[i64]) -> i64 begin
+    let stack: list[i64] = []
+    let pc = 0
+    let n = len(code)
+    let halt = 0
+    let op = 0
+    let a = 0
+    let b = 0
+    let slen = 0
+    let rest_n = 0
+    let neg: fn(i64) -> i64 = |x| 0 - x
+    let nop_u: fn(i64) -> i64 = |x| x
+    repeat begin
+        if pc < 0 or pc >= n begin
+            halt = 1
+            break
+        end
+        op = code[pc]
+        if op == 0 begin
+            halt = 1
+            break
+        end
+        if op == 1 begin
+            pc = pc + 1
+            continue
+        end
+        if op == 2 begin
+            if pc + 1 >= n begin
+                halt = 1
+                break
+            end
+            stack = stack + [code[pc + 1]]
+            pc = pc + 2
+        end elseif op == 3 begin
+            slen = len(stack)
+            a = 0
+            if slen > 0 begin
+                a = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            slen = len(stack)
+            b = 0
+            if slen > 0 begin
+                b = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            stack = stack + [b + a]
+            pc = pc + 1
+        end elseif op == 4 begin
+            slen = len(stack)
+            a = 0
+            if slen > 0 begin
+                a = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            slen = len(stack)
+            b = 0
+            if slen > 0 begin
+                b = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            stack = stack + [b - a]
+            pc = pc + 1
+        end elseif op == 5 begin
+            slen = len(stack)
+            a = 0
+            if slen > 0 begin
+                a = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            slen = len(stack)
+            b = 0
+            if slen > 0 begin
+                b = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            stack = stack + [b * a]
+            pc = pc + 1
+        end elseif op == 6 begin
+            slen = len(stack)
+            a = 0
+            if slen > 0 begin
+                a = stack[slen - 1]
+                rest_n = slen - 1
+                stack = stack[0..rest_n]
+            end
+            stack = stack + [dispatch_i64(0, a, [neg, nop_u])]
+            pc = pc + 1
+        end else begin
+            pc = pc + 1
+        end
+    end until halt == 1
+    slen = len(stack)
+    if slen <= 0 begin
+        return 0
+    end
+    return stack[slen - 1]
+end

@@ -1,0 +1,14 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# Now legal: thread_spawn of a lambda whose nested lambda captures an outer `k`.
+fn main() -> i64 begin
+    let k = 3
+    let t = thread_spawn(| | begin
+        let inner = |q| begin
+            let n = q
+            return n + k
+        end
+        return inner(1)
+    end)
+    print(thread_wait(t))
+    return 0
+end

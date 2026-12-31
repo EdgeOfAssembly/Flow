@@ -1,0 +1,14 @@
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    let u: u64 = 18446744073709551615
+    let q: list[list[u64]] = [[u, 1]]
+    let p1: list[list[u64]] = id(q)
+    let p2: list[list[u64]] = id([[u, 1]])
+    let p3: list[list[u64]] = id([[u]])
+    print(p1)
+    print(p2)
+    print(p3)
+    return 0
+end

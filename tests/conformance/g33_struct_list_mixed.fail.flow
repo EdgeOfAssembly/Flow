@@ -1,0 +1,6 @@
+type P = struct { x: i64 }
+type Q = struct { y: i64 }
+fn main() -> i64 begin
+    let xs = [P { x = 1 }, Q { y = 2 }]
+    return 0
+end

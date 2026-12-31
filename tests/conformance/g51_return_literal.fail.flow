@@ -1,0 +1,8 @@
+# #101: a literal return value that does not fit the return type.
+fn f() -> u8 begin
+    return 300
+end
+fn main() -> i64 begin
+    print(f())
+    return 0
+end

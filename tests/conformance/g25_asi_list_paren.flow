@@ -1,0 +1,9 @@
+# issue #89: do not insert ';' inside a list; [a, b\n (c)] is three elements.
+fn main() -> i64 begin
+    let xs = [1, 2,
+        (3)]
+    print(xs[0])
+    print(xs[1])
+    print(xs[2])
+    return 0
+end

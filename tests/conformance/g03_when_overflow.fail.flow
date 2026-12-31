@@ -1,0 +1,7 @@
+# Audit G3 (Network SF1): integer overflow in a when condition is a compile error
+fn main() -> i64 begin
+    when 9223372036854775807 + 1 < 0 begin
+        print(1)
+    end
+    return 0
+end

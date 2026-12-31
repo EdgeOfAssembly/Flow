@@ -1,0 +1,18 @@
+# #101: a signed argument for an unsigned parameter is mixed-sign.
+fn id(v: i64) -> i64 begin
+    return v
+end
+fn idu8(v: u8) -> u8 begin
+    return v
+end
+fn idu32(v: u32) -> u32 begin
+    return v
+end
+fn f(x: u8) -> u8 begin
+    return x
+end
+fn main() -> i64 begin
+    let s: i64 = id(5)
+    print(f(s))
+    return 0
+end

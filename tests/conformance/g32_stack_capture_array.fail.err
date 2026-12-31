@@ -1,0 +1,1 @@
+captures 'names' \(a str\) under memory strategy "stack"

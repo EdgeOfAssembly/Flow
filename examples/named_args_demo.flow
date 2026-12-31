@@ -1,0 +1,11 @@
+# Named arguments — readable call sites
+fn kmeans_like(points: matrix, k: i32, max_iter: i32) -> i32 begin
+    return k + max_iter + matrix_rows(points)
+end
+
+fn demo() begin
+    let data = matrix[[1.0, 1.0], [2.0, 2.0]]
+    let r = kmeans_like(points: data, k: 2, max_iter: 10)
+    print(r)
+    return 0
+end

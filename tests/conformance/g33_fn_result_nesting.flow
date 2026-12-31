@@ -1,0 +1,91 @@
+# Lambda results keep their full type: list element type, fns returned by fns to any depth,
+# and a list of fns returned by an unannotated fn.
+fn mkls() begin
+    return |x: i64| ["a", "bb", "ccc"]
+end
+fn mkli() begin
+    return |x: i64| [10, 20, 30]
+end
+fn mklf() begin
+    return |x: i64| [1.5, 2.5]
+end
+fn mklb() begin
+    return |x: i64| begin
+        let l = ["p", "q"]
+        l
+    end
+end
+fn nl() begin
+    return ["a", "bb"]
+end
+fn two() begin
+    return |n: i64| |x: u16| x
+end
+fn three() begin
+    return |n: i64| |m: i64| |x: i8| x
+end
+fn four() begin
+    return |a: i64| begin
+        return |b: i64| begin
+            let c = |x: i64| |y: u32| y
+            return c
+        end
+    end
+end
+fn named() begin
+    return |x: i8| x
+end
+fn mklist() begin
+    let l = [|x: i8| x, |x: i8| x]
+    return l
+end
+fn mklist2() begin
+    return [|x: i64| x + 1, |x: i64| x + 2]
+end
+fn main() -> i64 begin
+    let hs = mkls()
+    print(hs(1)[1])
+    let r = hs(1)
+    print(r[2])
+    print(len(r))
+    let hi = mkli()
+    print(hi(1)[2])
+    let ri = hi(1)
+    print(ri[0] + ri[1])
+    let hf = mklf()
+    print(hf(1)[1])
+    let rf = hf(1)
+    print(rf[0])
+    let hb = mklb()
+    print(hb(1)[1])
+    print(nl()[1])
+    let u: u16 = 65535
+    let h2 = two()
+    let g = h2(1)
+    print(g(u))
+    print(h2(1)(u))
+    let a: i8 = -128
+    let h3 = three()
+    print(h3(1)(2)(a))
+    let g2 = h3(1)
+    let g3 = g2(2)
+    print(g3(a))
+    let m: u32 = 4294967295
+    let h4 = four()
+    print(h4(1)(2)(3)(m))
+    let k1 = h4(1)
+    let k2 = k1(2)
+    let k3 = k2(3)
+    print(k3(m))
+    let ll = mklist()
+    print(ll[1](a))
+    let f = ll[0]
+    print(f(a))
+    for q in mklist() begin
+        print(q(a))
+    end
+    let l2 = mklist2()
+    print(l2[0](1) + l2[1](1))
+    print(mklist2()[1](5))
+    return 0
+end

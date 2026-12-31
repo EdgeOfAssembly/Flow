@@ -1,0 +1,13 @@
+# issue #58 step 1: passing a capturing lambda to an untyped parameter is
+# rejected at the call site (default-deny). Annotate the parameter as fn(...).
+let G: fn(i64) -> i64 = |x| x
+
+fn keep(f) begin
+    G = f
+end
+
+fn main() -> i64 begin
+    let n = 3
+    keep(|x| x + n)
+    return 0
+end

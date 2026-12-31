@@ -1,0 +1,9 @@
+# #130 review (Network): parallel_for hands i64 indices, so also calling the let-bound lambda
+# with an f64 is a conflict.
+fn main() -> i64 begin
+    let d = |i| i * 2
+    let ys = parallel_for(0, 4, d, 2)
+    print(ys[3])
+    print(d(1.5))
+    return 0
+end

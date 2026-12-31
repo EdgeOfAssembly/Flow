@@ -1,0 +1,40 @@
+# #119 S3: list[Struct] and list[Enum] containing RC fields (concat, slice, overwrite, field update, loop).
+type Bag = struct { xs: list[i64] }
+type Opt = enum { Some(list[i64]), None }
+
+fn make_bags() -> list[Bag] begin
+    let bs: list[Bag] = [Bag { xs = [1, 2] }]
+    bs = bs + [Bag { xs = [3, 4, 5] }]
+    return bs
+end
+
+fn make_opts() -> list[Opt] begin
+    let os: list[Opt] = [Opt.Some([10, 20]), Opt.None]
+    os = os + [Opt.Some([30, 40, 50])]
+    return os
+end
+
+fn main() -> i64 begin
+    let bs = make_bags()
+    let sl = bs[0..2]
+    bs[0] = Bag { xs = [100, 200] }
+    bs[1].xs = [7, 8]
+    let s1: i64 = 0
+    for b in bs do s1 = s1 + b.xs[0] + b.xs[1]
+    let s2: i64 = 0
+    for b in sl do s2 = s2 + len(b.xs)
+    print(s1)
+    print(s2)
+
+    let os = make_opts()
+    os[1] = Opt.Some([5, 6])
+    let s3: i64 = 0
+    for o in os begin
+        match o begin
+            case Some(xs): s3 = s3 + xs[0]
+            case None: s3 = s3 + 0
+        end
+    end
+    print(s3)
+    return 0
+end

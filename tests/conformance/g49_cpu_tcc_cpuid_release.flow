@@ -1,0 +1,23 @@
+# #35: cpu_patch / cpu_has on the TinyCC path. The emitted runtime used to
+# #include <cpuid.h> (a GCC/Clang builtin header TinyCC does not ship) and
+# used the `xgetbv` mnemonic (unknown to TinyCC's assembler), so the native
+# tcc build failed. Both backends must compile and agree.
+fn main() -> i64 begin
+    cpu_patch("sse2", "nop", "pause")
+    print(1)
+    print(cpu_has(""))
+    print(cpu_has("no_such_feature_xyz"))
+    print(cpu_has("sse2"))
+    let a = cpu_has("avx2")
+    let ok = 0
+    if a == 0 begin
+        ok = 1
+    end
+    if a == 1 begin
+        ok = 1
+    end
+    print(ok)
+    print(cpu_has("sse4.2") == cpu_has("sse4_2"))
+    print(cpu_has("avx") == cpu_has("avx"))
+    return 0
+end

@@ -1,0 +1,19 @@
+# #20 S9: indexing a call result of type list[Pt], and a list[str] field
+# element indexed again, lower as the element type.
+type Pt = struct { x: i64, y: i64 }
+type N = struct { names: list[str] }
+
+fn get_pts() -> list[Pt] begin
+    return [Pt { x = 1, y = 2 }, Pt { x = 3, y = 4 }]
+end
+
+fn main() -> i64 begin
+    print(get_pts()[0].x)
+    print(get_pts()[1].y)
+    let p = get_pts()[1]
+    print(p.x)
+    let n = N { names = ["ab", "cd"] }
+    print(n.names[0][1])
+    print(n.names[1][0])
+    return 0
+end

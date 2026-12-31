@@ -1,0 +1,41 @@
+# #58: overwriting a stored closure releases the old one (field, list slot,
+# global, parameter, local); the new value is owned before the old is released.
+type Op = struct { name: str, run: fn(i64) -> i64 }
+
+let g: fn(i64) -> i64 = |x| x
+
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+
+fn bump(f: fn(i64) -> i64, n: i64) -> i64 begin
+    for i in 0..n begin
+        f = scaler(i)
+    end
+    return f(3)
+end
+
+fn main() -> i64 begin
+    let o = Op { name = "op", run = scaler(1) }
+    let ops: list[fn(i64) -> i64] = [scaler(1), scaler(2)]
+    let loc = scaler(1)
+    for i in 0..1000 begin
+        o.run = scaler(i)
+        ops[0] = scaler(i)
+        g = scaler(i)
+        loc = scaler(i)
+    end
+    print(o.run(2))
+    print(ops[0](2))
+    print(ops[1](2))
+    print(g(2))
+    print(loc(2))
+    print(bump(scaler(5), 10))
+    # self-assignment keeps the closure alive
+    o.run = o.run
+    ops[1] = ops[1]
+    g = g
+    loc = loc
+    print(o.run(1) + ops[1](1) + g(1) + loc(1))
+    return 0
+end

@@ -1,0 +1,5 @@
+# #97: a struct field whose name starts with the reserved prefix flow_ is a compile error
+type T = struct { flow_x: i64 }
+fn main() -> i64 begin
+    return 0
+end

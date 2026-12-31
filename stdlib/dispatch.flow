@@ -1,0 +1,35 @@
+# dispatch.flow — i64 opcode dispatch (F-083 named, F-084 list[fn])
+#
+# dispatch4_i64: four named fn(i64)->i64 handlers.
+# dispatch_i64:  list[fn(i64)->i64] table; index + call.
+# Miss / OOB (including negative op) → 0. Bounds-check before index
+# (debug runtime aborts on raw OOB).
+#
+# 0.1: fn(i64) -> i64 only in the list table.
+#
+# Usage:
+#   import "dispatch.flow"
+#   let add1: fn(i64) -> i64 = |x| x + 1
+#   print(dispatch4_i64(0, 10, add1, mul2, neg, nop))  # 11
+#   print(dispatch_i64(0, 10, [add1, mul2]))           # 11
+
+fn dispatch4_i64(op: i64, arg: i64, h0: fn(i64) -> i64, h1: fn(i64) -> i64, h2: fn(i64) -> i64, h3: fn(i64) -> i64) -> i64 begin
+    if op == 0 begin
+        return h0(arg)
+    end elseif op == 1 begin
+        return h1(arg)
+    end elseif op == 2 begin
+        return h2(arg)
+    end elseif op == 3 begin
+        return h3(arg)
+    end
+    return 0
+end
+
+fn dispatch_i64(op: i64, arg: i64, handlers: list[fn(i64) -> i64]) -> i64 begin
+    if op < 0 or op >= len(handlers) begin
+        return 0
+    end
+    let h = handlers[op]
+    return h(arg)
+end

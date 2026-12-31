@@ -1,0 +1,7 @@
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    print(id[u8](-(-(200 + 100))))
+    return 0
+end

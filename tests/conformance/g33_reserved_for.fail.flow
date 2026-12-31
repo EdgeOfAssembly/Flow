@@ -1,0 +1,7 @@
+# #97: a for variable whose name starts with the reserved prefix flow_ is a compile error
+fn main() -> i64 begin
+    for flow_i in 0..3 begin
+        print(flow_i)
+    end
+    return 0
+end

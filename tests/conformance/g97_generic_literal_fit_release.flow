@@ -1,0 +1,17 @@
+# Explicit generic args check integer literals against the instantiated type (in range: accepted).
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    print(first[u8]([255, 0]))
+    print(id[u8](200))
+    print(first[i8]([-128, 1]))
+    print(id[i16](-300))
+    print(first[u64]([18446744073709551615u]))
+    print(id[u64](18446744073709551615))
+    print(id(300))
+    return 0
+end

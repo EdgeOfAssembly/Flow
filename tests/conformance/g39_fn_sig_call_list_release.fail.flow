@@ -1,0 +1,11 @@
+fn mk2(x: f64) -> fn(f64) -> f64 begin
+    return |y: f64| y + x
+end
+fn mk1(x: i64) -> fn(i64) -> i64 begin
+    return |y: i64| y + x
+end
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> i64] = [mk2(1.5)]
+    print(fs[0](1))
+    return 0
+end

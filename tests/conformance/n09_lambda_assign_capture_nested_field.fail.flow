@@ -1,0 +1,14 @@
+# issue #62 / spec 03 sec:lambdas: a write through a nested field is still a
+# write to the captured root (`b.p.x = n`).
+type Point = struct { x: i64, y: i64 }
+type Box = struct { p: Point }
+
+fn main() -> i64 begin
+    let b = Box { p = Point { x = 0, y = 0 } }
+    let setx = |n| begin
+        b.p.x = n
+        0
+    end
+    print(setx(1))
+    return 0
+end

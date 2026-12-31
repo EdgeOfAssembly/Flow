@@ -1,0 +1,11 @@
+# #15: untyped parameter indexed inside fn is an implicit type parameter (instantiated per call).
+fn fill(xs) begin
+    xs[0] = 7
+    return 0
+end
+fn main() -> i64 begin
+    let ys: list[i64] = [1, 2, 3]
+    fill(ys)
+    print(ys[0])
+    return 0
+end

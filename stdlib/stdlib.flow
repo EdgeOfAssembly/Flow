@@ -1,0 +1,269 @@
+# stdlib.flow — Flow Standard Library v1.0
+#
+# This file is the authoritative standard library for Flow v1.0.
+# It provides global configuration knobs, memory management primitives,
+# container helpers, matrix operations, and classic algorithms.
+# All definitions are overridable per the Flow metaprogramming model.
+#
+# Generic [T] monomorphization is implemented (max 3 type params; see
+# generic_list.flow / generic_str.flow / F-013 / F-073). Some matrix
+# algos remain i64-concrete.
+#
+# NOTE: import "matrix.flow" is first so nested-import splicing keeps all
+# symbols that follow visible to importers (flowc leaves flow_ast_root on
+# the last nested import's program node; pre-import siblings are dropped).
+
+# =============================================================================
+# SECTION 0 — MATRIX + CLASSIC ALGORITHMS (import first)
+# =============================================================================
+# Authoritative implementations live in matrix.flow (primitives + kmeans,
+# floyd, nearest_indices) and algos.flow (factorial, gcd, fibonacci,
+# power_iteration, collatz). Import pulls them into this compilation unit.
+# matrix.flow must come first; algos.flow re-imports it for standalone use.
+
+import "matrix.flow"
+import "algos.flow"
+import "network.flow"
+import "generic_list.flow"
+
+# =============================================================================
+# SECTION 1 — GLOBAL KNOBS
+# =============================================================================
+
+# DEBUG / RELEASE are predefined by flowc (debug by default; flowc --release).
+let ARENA_SIZE_KB: i64 = 64 * 1024         # default arena size (64 MiB)
+let ARENA_EAGER_FREE: bool = false         # lazy free by default
+let ARENA_STRATEGY: str = "arena"          # arena strategy constant
+let HEAP_STRATEGY:  str = "heap"           # heap strategy constant
+let STACK_STRATEGY: str = "stack"          # stack strategy constant (LIFO pool)
+# flowc resolves MEMORY_STRATEGY at compile time (AST + optional --memory=).
+# Default HEAP so container alloc matches historical flowc (malloc). Opt into
+# arena/stack via `let MEMORY_STRATEGY = ARENA_STRATEGY` or `--memory=arena`.
+let MEMORY_STRATEGY: str = HEAP_STRATEGY   # active memory strategy (flowc default: heap)
+
+let BIT_MAX_WIDTH: i64 = 1024              # maximum bit[N] width
+
+let STACK_INITIAL_KB: i64 = 8192           # 8 MiB initial stack arena size
+let STACK_SIZE_CAP: i64 = 65536            # 64 MiB default cap; 0 = unlimited
+
+let ALIGN_STRUCTS: bool = false            # default: bit-packed, no padding
+
+# =============================================================================
+# SECTION 2 — MATH PRIMITIVES (foreign, no body)
+# =============================================================================
+
+fn sqrt(x: f64) -> f64
+    # Foreign function from C math library.
+
+# =============================================================================
+# SECTION 3 — MEMORY PRIMITIVES (built-in, no body)
+# =============================================================================
+
+fn arena_alloc(size: i64) -> rawptr
+    # Allocate `size` bytes from the arena.  Returns a rawptr.
+    # Growable chunked bump (64 KiB init, double-on-overflow, no total byte cap).
+    # Old slabs retained until arena_reset() or process exit so pointers stay valid.
+    # Returns none/NULL only when the OS refuses malloc.
+    # Lowered by flowc to flow_arena_alloc (16-byte align).
+    # ARENA_SIZE_KB is a live cap (KiB) when a const i64; 0 = unlimited-until-OOM.
+
+fn arena_reset()
+    # Free all arena chunks and reset the bump pointer to empty.
+    # ALL prior arena_alloc pointers become invalid after this call.
+    # Next arena_alloc starts a fresh chunk chain.
+    # Lowered by flowc to flow_arena_reset().
+
+fn arena_resize(new_size_kb: i64)
+    # Resize the arena to `new_size_kb` kilobytes.
+    # May trigger a sweep of lazy-free blocks.
+    # Spec surface for 1.0.  Not lowered by current flowc (pool grows
+    # automatically via arena_alloc).
+
+fn alloca(size: i64) -> rawptr
+    # Allocate `size` bytes from the external raw heap.
+    # Returns a rawptr with reference count 1.
+    # Always uses OS-level malloc/mmap, independent of MEMORY_STRATEGY.
+    # Built-in primitive.
+
+fn retain(p: rawptr) -> rawptr
+    # Increment the reference count of `p` and return `p`.
+    # Built-in primitive.
+
+fn release(p: rawptr)
+    # Decrement the reference count of `p`.
+    # If count reaches 0, memory is reclaimed (eagerly or lazily).
+    # Built-in primitive.
+
+# =============================================================================
+# SECTION 4 — STACK STRATEGY (built-in, no body)
+# =============================================================================
+# Design D: growable LIFO pool with frames.
+# Auto frames: when a function/lambda body uses stack_alloc, flowc inserts
+#   flow_stack_frame_push() at entry and flow_stack_frame_pop() on every exit.
+# Manual frames for nested sub-scopes inside a function:
+#   stack_frame_push()  — save mark (inner frame)
+#   stack_alloc(n)      — allocate n bytes (16-byte aligned) from pool
+#   stack_frame_pop()   — restore mark (LIFO free of all allocs since push)
+# Runtime: streaming chunked slabs; STACK_INITIAL_KB / STACK_SIZE_CAP
+# are live const-i64 knobs (0 cap = unlimited-until-OOM).
+# Nested frames: growable (not limited to 64).
+# frame_pop free()s fully abandoned newer slabs under LIFO.
+
+fn stack_alloc(size: i64) -> rawptr
+    # Allocate `size` bytes from the stack pool (16-byte aligned).
+    # Triggers auto function frame when used in a fn/lambda body.
+    # Streaming: new slab on overflow (2x cap); older slabs kept until
+    # frame_pop reclaims them under LIFO. STACK_SIZE_CAP is a live byte cap.
+    # Lowered by flowc to flow_stack_alloc.
+
+fn stack_frame_push()
+    # Save the current stack pool mark (push a nested frame).
+    # Use for sub-scopes; outer auto frame (if any) remains.
+    # Lowered by flowc to flow_stack_frame_push.
+
+fn stack_frame_pop()
+    # Restore the last saved mark (LIFO free of allocations in this frame).
+    # Lowered by flowc to flow_stack_frame_pop.
+
+fn stack_size() -> i64
+    # Returns the current number of bytes in use in the stack pool.
+    # Spec surface for 1.0.  Not lowered by current flowc.
+
+fn stack_size_cap() -> i64
+    # Spec surface: query STACK_SIZE_CAP.  Not lowered (use the let).
+
+fn stack_resize_cap(new_cap_kb: i64)
+    # Resize the cap to `new_cap_kb` kilobytes.
+    # Fails with a diagnostic if current usage exceeds the new cap.
+    # Spec surface for 1.0.  Not lowered by current flowc.
+
+# =============================================================================
+# SECTION 5 — CORE HELPERS (built-in, no body)
+# =============================================================================
+
+fn len(container) -> i64
+    # Returns the length of a str, list[T], or matrix.
+    # For str: number of UTF-8 bytes.
+    # For list[T]: number of elements.
+    # For matrix[r,c]: number of rows.
+    # Built-in primitive.
+
+fn print(s: str)
+    # Print a string to standard output.
+    # Built-in primitive.
+
+# =============================================================================
+# SECTION 6 — LIST HELPERS
+# =============================================================================
+# filter / map / set_at are compiler built-ins.
+# - i64 lists: flow_list_filter / flow_list_map (default)
+# - string lists: flow_list_filter_str / flow_list_map_str when list is
+#   list[str] / string literal list, or lambda param is `|s: str|`
+# - f64 lists: flow_list_filter_f64 / flow_list_map_f64 when list is
+#   list[f64] / float literal list, or lambda param is `|x: f64|`
+# - join(list, sep) — string-list join builtin
+# range is also a built-in; the Flow body below is a reference implementation.
+#
+# set_at(list, index, value) — built-in only (no Flow body).
+# set_at_2d — not provided yet (nested list[list[i64]] emit is incomplete).
+
+fn range(start: i64, stop: i64) -> list[i64] begin
+    # Create a list of integers from `start` (inclusive) to `stop` (exclusive).
+    let result: list[i64] = []
+    for i = start to stop begin
+        result = result + [i]
+    end
+    return result
+end
+
+fn list_repeat(n: i64, value: i64) -> list[i64] begin
+    # Create a list of length `n` where every element is `value`.
+    # Named list_repeat: `repeat` is the post-test loop keyword.
+    let result: list[i64] = []
+    for i = 0 to n begin
+        result = result + [value]
+    end
+    return result
+end
+
+# =============================================================================
+# SECTION 7 — LIST ALGORITHMS (i64-only; no [T] until monomorphization)
+# =============================================================================
+# quicksort uses explicit loops (not filter+lambda) so --emit-c works when
+# this file is pulled in via import (lambda capture emit is still fragile).
+
+fn quicksort(list: list[i64]) -> list[i64] begin
+    if len(list) <= 1 begin
+        return list
+    end
+
+    let pivot = list[0]
+    let left: list[i64] = []
+    let right: list[i64] = []
+    for i = 1 to len(list) begin
+        let x = list[i]
+        if x < pivot begin
+            left = left + [x]
+        end else begin
+            right = right + [x]
+        end
+    end
+
+    return quicksort(left) + [pivot] + quicksort(right)
+end
+
+fn binary_search(haystack: list[i64], needle: i64) -> i64 begin
+    let low = 0
+    let high = len(haystack) - 1
+
+    while low <= high begin
+        let mid = (low + high) / 2
+        if haystack[mid] == needle begin
+            return mid
+        end elseif haystack[mid] < needle begin
+            low = mid + 1
+        end else begin
+            high = mid - 1
+        end
+    end
+
+    return -1
+end
+
+fn linear_search(haystack: list[i64], needle: i64) -> i64 begin
+    # First index of needle in haystack, or -1 if absent. O(n).
+    for i = 0 to len(haystack) begin
+        if haystack[i] == needle begin
+            return i
+        end
+    end
+    return -1
+end
+
+fn count(haystack: list[i64], needle: i64) -> i64 begin
+    # Number of occurrences of needle in haystack. O(n).
+    let c: i64 = 0
+    for i = 0 to len(haystack) begin
+        if haystack[i] == needle begin
+            c = c + 1
+        end
+    end
+    return c
+end
+
+# =============================================================================
+# SECTION 8 — DEBUG GUARD BLOCK
+# =============================================================================
+
+when DEBUG begin
+    # All heavy runtime safety checks live here and are completely removed
+    # when DEBUG = false (zero-cost release mode).
+    #
+    # Examples of what belongs here:
+    #   - Bounds-checking wrappers for list/str/matrix access
+    #   - Alignment verification for pointer casts
+    #   - Stack arena usage warnings
+    #   - Bit-width overflow assertions
+    #   - Reference-count integrity checks
+    #   - Detailed diagnostic logging
+end

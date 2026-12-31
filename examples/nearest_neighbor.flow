@@ -1,0 +1,10 @@
+# 1-NN via matrix.flow
+import "matrix.flow"
+
+fn demo() begin
+    let train = matrix[[0.0,0.0],[10.0,10.0],[0.0,1.0]]
+    let query = matrix[[0.1,0.1]]
+    let idx = nearest_indices(train, query)
+    print(idx[0, 0])
+    return 0
+end

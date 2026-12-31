@@ -1,0 +1,150 @@
+# PR #22: for-range continue stack grows past 64 nested loops (70 deep).
+# Innermost is a stepped exclusive loop whose `continue` must still hit
+# the overflow guard (exact sequence, not a sum).
+fn main() -> i64 begin
+    for i0 = 0 to 1 begin
+        for i1 = 0 to 1 begin
+            for i2 = 0 to 1 begin
+                for i3 = 0 to 1 begin
+                    for i4 = 0 to 1 begin
+                        for i5 = 0 to 1 begin
+                            for i6 = 0 to 1 begin
+                                for i7 = 0 to 1 begin
+                                    for i8 = 0 to 1 begin
+                                        for i9 = 0 to 1 begin
+                                            for i10 = 0 to 1 begin
+                                                for i11 = 0 to 1 begin
+                                                    for i12 = 0 to 1 begin
+                                                        for i13 = 0 to 1 begin
+                                                            for i14 = 0 to 1 begin
+                                                                for i15 = 0 to 1 begin
+                                                                    for i16 = 0 to 1 begin
+                                                                        for i17 = 0 to 1 begin
+                                                                            for i18 = 0 to 1 begin
+                                                                                for i19 = 0 to 1 begin
+                                                                                    for i20 = 0 to 1 begin
+                                                                                        for i21 = 0 to 1 begin
+                                                                                            for i22 = 0 to 1 begin
+                                                                                                for i23 = 0 to 1 begin
+                                                                                                    for i24 = 0 to 1 begin
+                                                                                                        for i25 = 0 to 1 begin
+                                                                                                            for i26 = 0 to 1 begin
+                                                                                                                for i27 = 0 to 1 begin
+                                                                                                                    for i28 = 0 to 1 begin
+                                                                                                                        for i29 = 0 to 1 begin
+                                                                                                                            for i30 = 0 to 1 begin
+                                                                                                                                for i31 = 0 to 1 begin
+                                                                                                                                    for i32 = 0 to 1 begin
+                                                                                                                                        for i33 = 0 to 1 begin
+                                                                                                                                            for i34 = 0 to 1 begin
+                                                                                                                                                for i35 = 0 to 1 begin
+                                                                                                                                                    for i36 = 0 to 1 begin
+                                                                                                                                                        for i37 = 0 to 1 begin
+                                                                                                                                                            for i38 = 0 to 1 begin
+                                                                                                                                                                for i39 = 0 to 1 begin
+                                                                                                                                                                    for i40 = 0 to 1 begin
+                                                                                                                                                                        for i41 = 0 to 1 begin
+                                                                                                                                                                            for i42 = 0 to 1 begin
+                                                                                                                                                                                for i43 = 0 to 1 begin
+                                                                                                                                                                                    for i44 = 0 to 1 begin
+                                                                                                                                                                                        for i45 = 0 to 1 begin
+                                                                                                                                                                                            for i46 = 0 to 1 begin
+                                                                                                                                                                                                for i47 = 0 to 1 begin
+                                                                                                                                                                                                    for i48 = 0 to 1 begin
+                                                                                                                                                                                                        for i49 = 0 to 1 begin
+                                                                                                                                                                                                            for i50 = 0 to 1 begin
+                                                                                                                                                                                                                for i51 = 0 to 1 begin
+                                                                                                                                                                                                                    for i52 = 0 to 1 begin
+                                                                                                                                                                                                                        for i53 = 0 to 1 begin
+                                                                                                                                                                                                                            for i54 = 0 to 1 begin
+                                                                                                                                                                                                                                for i55 = 0 to 1 begin
+                                                                                                                                                                                                                                    for i56 = 0 to 1 begin
+                                                                                                                                                                                                                                        for i57 = 0 to 1 begin
+                                                                                                                                                                                                                                            for i58 = 0 to 1 begin
+                                                                                                                                                                                                                                                for i59 = 0 to 1 begin
+                                                                                                                                                                                                                                                    for i60 = 0 to 1 begin
+                                                                                                                                                                                                                                                        for i61 = 0 to 1 begin
+                                                                                                                                                                                                                                                            for i62 = 0 to 1 begin
+                                                                                                                                                                                                                                                                for i63 = 0 to 1 begin
+                                                                                                                                                                                                                                                                    for i64 = 0 to 1 begin
+                                                                                                                                                                                                                                                                        for i65 = 0 to 1 begin
+                                                                                                                                                                                                                                                                            for i66 = 0 to 1 begin
+                                                                                                                                                                                                                                                                                for i67 = 0 to 1 begin
+                                                                                                                                                                                                                                                                                    for i68 = 0 to 1 begin
+                                                                                                                                                                                                                                                                                        for i69 = 0 to 1 begin
+                                                                                                                                                                                                                                                                                            for j = 1 to 10 step 3 begin
+                                                                                                                                                                                                                                                                                                print(j)
+                                                                                                                                                                                                                                                                                                continue
+                                                                                                                                                                                                                                                                                            end
+                                                                                                                                                                                                                                                                                        end
+                                                                                                                                                                                                                                                                                    end
+                                                                                                                                                                                                                                                                                end
+                                                                                                                                                                                                                                                                            end
+                                                                                                                                                                                                                                                                        end
+                                                                                                                                                                                                                                                                    end
+                                                                                                                                                                                                                                                                end
+                                                                                                                                                                                                                                                            end
+                                                                                                                                                                                                                                                        end
+                                                                                                                                                                                                                                                    end
+                                                                                                                                                                                                                                                end
+                                                                                                                                                                                                                                            end
+                                                                                                                                                                                                                                        end
+                                                                                                                                                                                                                                    end
+                                                                                                                                                                                                                                end
+                                                                                                                                                                                                                            end
+                                                                                                                                                                                                                        end
+                                                                                                                                                                                                                    end
+                                                                                                                                                                                                                end
+                                                                                                                                                                                                            end
+                                                                                                                                                                                                        end
+                                                                                                                                                                                                    end
+                                                                                                                                                                                                end
+                                                                                                                                                                                            end
+                                                                                                                                                                                        end
+                                                                                                                                                                                    end
+                                                                                                                                                                                end
+                                                                                                                                                                            end
+                                                                                                                                                                        end
+                                                                                                                                                                    end
+                                                                                                                                                                end
+                                                                                                                                                            end
+                                                                                                                                                        end
+                                                                                                                                                    end
+                                                                                                                                                end
+                                                                                                                                            end
+                                                                                                                                        end
+                                                                                                                                    end
+                                                                                                                                end
+                                                                                                                            end
+                                                                                                                        end
+                                                                                                                    end
+                                                                                                                end
+                                                                                                            end
+                                                                                                        end
+                                                                                                    end
+                                                                                                end
+                                                                                            end
+                                                                                        end
+                                                                                    end
+                                                                                end
+                                                                            end
+                                                                        end
+                                                                    end
+                                                                end
+                                                            end
+                                                        end
+                                                    end
+                                                end
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return 0
+end

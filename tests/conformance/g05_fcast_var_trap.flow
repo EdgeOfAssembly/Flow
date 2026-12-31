@@ -1,0 +1,8 @@
+# Safe-runtime 3b (Arch): float arithmetic on variables is range-checked in DEBUG
+fn main() -> i64 begin
+    let a: f64 = 200.0
+    let b: f64 = 100.0
+    print(cast[u8](a - b))
+    print(cast[u8](a + b))
+    return 0
+end

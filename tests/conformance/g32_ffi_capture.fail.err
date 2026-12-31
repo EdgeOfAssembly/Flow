@@ -1,0 +1,1 @@
+takes a C function pointer; only named functions and non-capturing lambda literals

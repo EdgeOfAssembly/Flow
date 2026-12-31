@@ -1,0 +1,40 @@
+# Thin string helpers (F-073) — pure Flow where cheap.
+# Prefer existing str builtins (str_split, str_find, …) for heavy work.
+# See docs/MONO_STDLIB.md
+
+import "generic_list.flow"
+
+fn str_is_empty(s: str) -> i64 begin
+    if len(s) == 0 begin
+        return 1
+    end
+    return 0
+end
+
+# Join list[str] with separator (empty sep → concat).
+fn str_join(parts: list[str], sep: str) -> str begin
+    let n = len(parts)
+    if n == 0 begin
+        return ""
+    end
+    let out = parts[0]
+    let i = 1
+    while i < n begin
+        out = out + sep + parts[i]
+        i = i + 1
+    end
+    return out
+end
+
+fn str_repeat(s: str, n: i64) -> str begin
+    if n <= 0 begin
+        return ""
+    end
+    let out = ""
+    let i = 0
+    while i < n begin
+        out = out + s
+        i = i + 1
+    end
+    return out
+end

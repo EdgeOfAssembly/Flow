@@ -1,0 +1,23 @@
+# #119 S2: xs[i] = v on a list of lists retains the new inner list, stores
+# it, then releases the old one (freed here: no other owner); self- and
+# alias-assignment keep the element alive.
+fn row(n: i64, v: i64) -> list[i64] begin
+    let r: list[i64] = []
+    for i = 0 to n do r = r + [v]
+    return r
+end
+fn main() -> i64 begin
+    let m: list[list[i64]] = [row(3, 1), row(3, 2)]
+    m[0] = row(2, 9)
+    print(len(m[0]))
+    print(m[0][1])
+    m[1] = m[1]
+    print(m[1][2])
+    let keep = m[1]
+    m[1] = [5, 6]
+    print(keep[0] + len(keep))
+    print(m[1][0] + m[1][1])
+    for i = 0 to 50 do m[0] = row(4, i)
+    print(m[0][3])
+    return 0
+end

@@ -1,0 +1,126 @@
+# scan.flow — immutable string cursor (F-082 0.1)
+#
+# Cursor on `src`. Every function that advances returns a new Scan
+# (copy `src` + new `pos`). No PEG.
+#
+#   import "scan.flow"
+#   let s = scan_new("  42,x")
+#   s = scan_skip_ws(s)
+#
+# peek is a byte 0..255, or -1 at eof.
+# skip_ws eats ASCII space / tab / newline / cr.
+# span is half-open src[start..pos].
+#
+# Bind `let src: str = s.src` before len/index/slice: untyped field
+# copies emit as i64/list (same class of bug as F-057 / L001).
+
+type Scan = struct { src: str, pos: i64 }
+
+fn scan_new(s: str) -> Scan begin
+    return Scan { src = s, pos = 0 }
+end
+
+fn scan_eof(s: Scan) -> i64 begin
+    let src: str = s.src
+    if s.pos >= len(src) begin
+        return 1
+    end
+    return 0
+end
+
+fn scan_peek(s: Scan) -> i64 begin
+    let src: str = s.src
+    if s.pos >= len(src) begin
+        return -1
+    end
+    return src[s.pos]
+end
+
+fn scan_bump(s: Scan) -> Scan begin
+    let src: str = s.src
+    if s.pos >= len(src) begin
+        return s
+    end
+    return Scan { src = src, pos = s.pos + 1 }
+end
+
+fn scan_skip_ws(s: Scan) -> Scan begin
+    let src: str = s.src
+    let p = s.pos
+    let n = len(src)
+    let go = 1
+    while go == 1 begin
+        if p >= n begin
+            go = 0
+        end else begin
+            let c = src[p]
+            if c == 32 or c == 9 or c == 10 or c == 13 begin
+                p = p + 1
+            end else begin
+                go = 0
+            end
+        end
+    end
+    return Scan { src = src, pos = p }
+end
+
+fn scan_starts(s: Scan, lit: str) -> i64 begin
+    let src: str = s.src
+    let n = len(lit)
+    let a = s.pos
+    if a + n > len(src) begin
+        return 0
+    end
+    let i = 0
+    while i < n begin
+        if src[a + i] != lit[i] begin
+            return 0
+        end
+        i = i + 1
+    end
+    return 1
+end
+
+fn scan_take_lit(s: Scan, lit: str) -> Scan begin
+    if scan_starts(s, lit) == 0 begin
+        return s
+    end
+    let src: str = s.src
+    return Scan { src = src, pos = s.pos + len(lit) }
+end
+
+fn scan_take_digits(s: Scan) -> Scan begin
+    let src: str = s.src
+    let p = s.pos
+    let n = len(src)
+    let go = 1
+    while go == 1 begin
+        if p >= n begin
+            go = 0
+        end else begin
+            let c = src[p]
+            if c >= 48 and c <= 57 begin
+                p = p + 1
+            end else begin
+                go = 0
+            end
+        end
+    end
+    return Scan { src = src, pos = p }
+end
+
+fn scan_span(s: Scan, start: i64) -> str begin
+    let src: str = s.src
+    let a = start
+    let b = s.pos
+    if a < 0 begin
+        a = 0
+    end
+    if b > len(src) begin
+        b = len(src)
+    end
+    if a >= b begin
+        return ""
+    end
+    return src[a..b]
+end

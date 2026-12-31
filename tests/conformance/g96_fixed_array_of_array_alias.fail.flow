@@ -1,0 +1,9 @@
+# Fixed array whose element type is a fixed-array alias (type G = R[2]) is a clean error.
+type R = i64[3]
+type G = R[2]
+fn main() -> i64 begin
+    let g: G
+    g[1][2] = 6
+    print(g[1][2])
+    return 0
+end

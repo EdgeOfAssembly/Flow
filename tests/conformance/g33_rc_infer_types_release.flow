@@ -1,0 +1,21 @@
+// #119 S2 (PR #162 review): first element is a local list, a call result or a literal; nested three deep.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn main() -> i64 begin
+    let q = [7, 8]
+    let ll = [q, mk(2), [5, 6]]
+    let x = ll[0]
+    ll[0] = [0]
+    q[0] = 71
+    print(x[0])
+    let lm = [[[1], [2]], [[3]]]
+    let y = lm[0][1]
+    let z = lm[1]
+    lm[0] = z
+    lm[1][0] = y
+    print(y[0])
+    print(lm[0][0][0])
+    return 0
+end

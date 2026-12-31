@@ -1,0 +1,7 @@
+# f64 -> f32 is not implicit (spec 04 sec:float-mixing): needs cast[f32](x).
+fn main() -> i64 begin
+    let w: f64 = 2.0
+    let y: f32 = w
+    print(y)
+    return 0
+end

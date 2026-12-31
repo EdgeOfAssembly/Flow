@@ -1,0 +1,1 @@
+^flow: (division|modulo) by zero in i64.* at .*g05_mod_zero\.flow:7:[0-9]+$

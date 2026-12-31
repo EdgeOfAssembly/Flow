@@ -1,0 +1,13 @@
+# Safe-runtime 3b (Arch): signed op unsigned comparison is a compile error
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    let a: i64 = id(3)
+    let u: u64 = idu(5)
+    print(a < u)
+    return 0
+end

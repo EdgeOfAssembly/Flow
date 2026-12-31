@@ -1,0 +1,11 @@
+# algos.flow collatz_steps: 3n+1 past i64 max returns MATH_EOVERFLOW instead of wrapping
+# 3074457345618258602 is the largest odd-step n with 3n+1 <= i64 max; one more overflows
+import "algos.flow"
+fn main() -> i64 begin
+    let r = collatz_steps(9223372036854775807)
+    print(r.ok)
+    print(r.err == MATH_EOVERFLOW)
+    let s = collatz_steps(3074457345618258603)
+    print(s.err == MATH_EOVERFLOW)
+    return 0
+end

@@ -1,0 +1,7 @@
+type I = f64
+fn main() -> i64 begin
+    let h = |f: fn(I) -> void| f(1.5)
+    type I = i64
+    h(print)
+    return 0
+end

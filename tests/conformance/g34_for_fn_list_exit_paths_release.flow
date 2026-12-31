@@ -1,0 +1,57 @@
+# #123 review: the retained loop variable and a temporary iterable are released on early
+# `return`, `break`, nested loops, and a loop variable returned from the function.
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn build() -> list[fn(i64) -> i64] begin
+    return [scaler(4), scaler(5), scaler(6)]
+end
+fn early(fs: list[fn(i64) -> i64]) -> i64 begin
+    for f in fs begin
+        return f(2)
+    end
+    return 0
+end
+fn early_tmp() -> i64 begin
+    for f in build() begin
+        return f(2)
+    end
+    return 0
+end
+fn brk_tmp() -> i64 begin
+    let t: i64 = 0
+    for f in build() begin
+        t = t + f(1)
+        break
+    end
+    return t
+end
+fn nested() -> i64 begin
+    let t: i64 = 0
+    let outer: list[fn(i64) -> i64] = build()
+    for f in outer begin
+        for g in build() begin
+            outer = [scaler(9)]
+            t = t + f(1) + g(1)
+            break
+        end
+    end
+    return t
+end
+fn keep() -> fn(i64) -> i64 begin
+    let fs: list[fn(i64) -> i64] = build()
+    for f in fs begin
+        return f
+    end
+    return scaler(0)
+end
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> i64] = build()
+    print(early(fs))
+    print(early_tmp())
+    print(brk_tmp())
+    print(nested())
+    let k = keep()
+    print(k(1))
+    return 0
+end

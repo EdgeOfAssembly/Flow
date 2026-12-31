@@ -1,0 +1,12 @@
+# Safe-runtime 3b (Arch): a `wrap` defined inside one function shadows the builtin only there
+fn shadowed() -> i64 begin
+    fn wrap[T](x: T) -> T begin
+        return x + x
+    end
+    return wrap[i64](7)
+end
+fn main() -> i64 begin
+    print(shadowed())
+    print(wrap[u8](300))
+    return 0
+end

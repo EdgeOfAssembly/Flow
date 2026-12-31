@@ -1,0 +1,38 @@
+# metaprogramming_demo.flow — alias + pipe + when (the power trio)
+#
+# Token-level alias (skins): rename keywords and delimiters.
+# AST-level alias: bind names to lambdas (hygienic, type-checked).
+# Pipe: compose without nesting.
+# when: zero-cost compile-time stripping.
+
+alias def = fn
+alias { begin
+alias } end
+
+# AST-level: trace is a real callable binding (not a C preprocessor macro)
+alias trace = |msg: str| begin
+    when DEBUG begin
+        print(msg)
+    end
+    msg
+end
+
+def double(x: i32) -> i32 {
+    x * 2
+}
+
+def inc(x: i32) -> i32 {
+    x + 1
+}
+
+def pipeline(n: i32) -> i32 {
+    n |> inc |> double |> inc
+}
+
+def main() {
+    when DEBUG begin
+        trace("debug build")
+    end
+    let v = pipeline(10)   # ((10+1)*2)+1 = 23
+    print(v)
+}

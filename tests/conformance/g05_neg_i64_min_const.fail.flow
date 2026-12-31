@@ -1,0 +1,5 @@
+# PR #22: constant unary minus of i64 min is a compile error
+fn main() -> i64 begin
+    print(-(-9223372036854775808))
+    return 0
+end

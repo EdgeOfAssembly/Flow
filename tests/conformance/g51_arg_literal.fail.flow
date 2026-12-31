@@ -1,0 +1,8 @@
+# #101: a literal argument that does not fit the parameter type.
+fn f(x: u8) -> u8 begin
+    return x
+end
+fn main() -> i64 begin
+    print(f(300))
+    return 0
+end

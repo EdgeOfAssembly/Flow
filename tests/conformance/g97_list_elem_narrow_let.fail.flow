@@ -1,0 +1,12 @@
+fn first[T](xs: list[T]) -> T begin
+    return xs[0]
+end
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    let z: i64 = 300
+    let b: list[u8] = [z]
+    print(b)
+    return 0
+end

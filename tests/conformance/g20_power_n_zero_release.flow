@@ -1,0 +1,19 @@
+# algos.flow: n=0 is an empty column; normalize_col and power_iteration
+# return MATH_EDOMAIN (not an empty ok matrix)
+import "algos.flow"
+fn main() -> i64 begin
+    let z = normalize_col(zeros(0, 1), 0)
+    print(z.ok)
+    print(z.err == MATH_EDOMAIN)
+    let A = ones(0, 0)
+    let r = power_iteration(A, 0, 0)
+    print(r.ok)
+    print(r.err == MATH_EDOMAIN)
+    let s = power_iteration(A, 0, 5)
+    print(s.ok)
+    print(s.err == MATH_EDOMAIN)
+    let p = pagerank_lite(A, 0, 0)
+    print(p.ok)
+    print(p.err == MATH_EDOMAIN)
+    return 0
+end

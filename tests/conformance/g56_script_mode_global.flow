@@ -1,0 +1,11 @@
+# Issue #92: top-level let referenced by a fn stays a module global initialized in order.
+let base = 10
+let g = base + 5
+
+fn read_g() -> i64 begin
+    return g
+end
+
+print(read_g())
+g = 42
+print(read_g())

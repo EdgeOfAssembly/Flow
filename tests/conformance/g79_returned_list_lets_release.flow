@@ -1,0 +1,40 @@
+# Unannotated fns returning lists whose elements are lets, bools or f32 values.
+fn g(a: f64) begin
+    let b = a
+    return [b]
+end
+fn f() -> f64 begin
+    return 2.5
+end
+fn h() begin
+    let b = f()
+    return [b]
+end
+fn gb(a: bool) begin
+    return [a, a]
+end
+fn gf(a: f32) begin
+    return [a]
+end
+fn hs() begin
+    let b: str = "zz"
+    return [b]
+end
+fn gi(a: i64) begin
+    let b = a
+    return [b]
+end
+fn main() -> i64 begin
+    let xs = g(1.5)
+    print(xs[0])
+    print(g(2)[0])
+    let ys = h()
+    print(ys[0])
+    print(h()[0])
+    print(gb(true)[0])
+    let fs = gf(1.5f)
+    print(fs[0])
+    print(hs()[0])
+    print(gi(3)[0])
+    return 0
+end

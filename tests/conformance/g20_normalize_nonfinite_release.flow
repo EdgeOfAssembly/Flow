@@ -1,0 +1,31 @@
+# algos.flow normalize_col: NaN and Inf entries return MATH_EDOMAIN
+import "algos.flow"
+fn main() -> i64 begin
+    let inf = 1.0e308 * 10.0
+    let nan = inf - inf
+    let a = zeros(2, 1)
+    a[0, 0] = nan
+    a[1, 0] = 0.0
+    let ra = normalize_col(a, 2)
+    print(ra.ok)
+    print(ra.err == MATH_EDOMAIN)
+    let b = zeros(2, 1)
+    b[0, 0] = inf
+    b[1, 0] = 0.0
+    let rb = normalize_col(b, 2)
+    print(rb.ok)
+    print(rb.err == MATH_EDOMAIN)
+    let c = zeros(2, 1)
+    c[0, 0] = 1.0
+    c[1, 0] = nan
+    let rc = normalize_col(c, 2)
+    print(rc.ok)
+    print(rc.err == MATH_EDOMAIN)
+    let d = zeros(2, 1)
+    d[0, 0] = 1.0
+    d[1, 0] = inf
+    let rd = normalize_col(d, 2)
+    print(rd.ok)
+    print(rd.err == MATH_EDOMAIN)
+    return 0
+end

@@ -1,0 +1,12 @@
+type A = struct { x: i64 }
+type B = struct { y: i64 }
+fn bad(c: i64) begin
+    if c == 1 begin
+        return A { x = 1 }
+    end
+    B { y = 2 }
+end
+fn main() -> i64 begin
+    let r = bad(1)
+    return 0
+end

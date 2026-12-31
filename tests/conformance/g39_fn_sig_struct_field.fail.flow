@@ -1,0 +1,7 @@
+type H = struct { f: fn(i64) -> i64 }
+fn main() -> i64 begin
+    let g = |x: f64| x * 2.0
+    let h = H { f = g }
+    print(h.f(3))
+    return 0
+end

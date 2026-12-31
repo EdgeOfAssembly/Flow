@@ -1,0 +1,21 @@
+# Unannotated @cpu multi-version functions with inferred u64 return.
+fn f() begin return 18446744073709551615u end
+@cpu("avx2")
+fn f() begin return 18446744073709551615u end
+
+fn g(x: u64) begin return x end
+@cpu("avx2")
+fn g(x: u64) begin return x end
+
+fn h() begin return 5 end
+@cpu("avx2")
+fn h() begin return 18446744073709551615u end
+
+fn main() -> i64 begin
+    let u: u64 = 18446744073709551615
+    print(f())
+    print(g(u))
+    let hv = h()
+    print(hv == 5 || hv == 18446744073709551615u)
+    return 0
+end

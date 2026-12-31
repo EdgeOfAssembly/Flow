@@ -1,0 +1,18 @@
+# A void call as the last expression of a body makes the fn void (no return 0 needed).
+fn show(n: i64) begin
+    print(n)
+end
+fn run(f: fn(i64) -> void, x: i64) begin
+    let g: fn(i64) -> void = f
+    g(x)
+end
+fn twice(f: fn(i64) -> void, x: i64) begin
+    f(x)
+    show(x + 1)
+end
+fn main() -> i64 begin
+    run(show, 4)
+    twice(show, 5)
+    run(print, 9)
+    return 0
+end

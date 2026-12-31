@@ -1,0 +1,17 @@
+# Statement-expression blocks (alias macro bodies) that yield a list[fn] keep list[fn] and the element signature.
+alias blkl = |k| begin
+    let fs: list[fn(i64) -> i64] = [|x: i64| x + k, |x: i64| x * k]
+    fs
+end
+alias blku = |k| begin
+    let fs = [|x: i64| x + k, |x: i64| x * k]
+    fs
+end
+fn main() -> i64 begin
+    let ll = blkl(3)
+    print(ll[0](1))
+    print(ll[1](2))
+    let lu = blku(3)
+    print(lu[1](4))
+    return 0
+end

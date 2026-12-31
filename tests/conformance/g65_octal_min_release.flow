@@ -1,0 +1,17 @@
+# Octal literals go through the same constant folding as hex and binary:
+# -0o1000000000000000000000 is INT64_MIN, an octal literal above INT64_MAX
+# is u64, and `when` can read octal.
+fn main() -> i64 begin
+    print(-0o1000000000000000000000)
+    print(-(0O1_000000000000000000000))
+    print(-0o777777777777777777777 - 1)
+    print(-0o1000000000000000000000 < 0)
+    let big = 0o1000000000000000000000
+    print(big)
+    let m: i8 = -0o200
+    print(m)
+    when 0o17 == 15 begin
+        print(1)
+    end
+    return 0
+end

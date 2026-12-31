@@ -1,0 +1,14 @@
+# G2/SF2: overwriting a list[str] slot must not free a string another binding still uses
+fn main() -> i64 begin
+    let ws: list[str] = ["a", "b"]
+    let n = "he"
+    ws[0] = n + "llo"
+    let s = ws[0]
+    let vs: list[str] = ["z"]
+    vs[0] = ws[0]
+    ws[0] = "gone"
+    print_str(s)
+    print_str(vs[0])
+    print_str(ws[0])
+    return 0
+end

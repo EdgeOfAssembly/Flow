@@ -1,0 +1,36 @@
+# #103: calls of curried fns inside larger expressions and let initialisers (a `let` whose
+# initialiser is `f(1)(2) + f(3)(4)` crashed the compiler), plus block-bodied levels that
+# capture the locals of every outer level, and module-level curried fns.
+let g3: fn(i64) -> fn(i64) -> fn(i64) -> i64 = |a: i64| |b: i64| |c: i64| a * b * c
+fn main() -> i64 begin
+    let f2 = |a: i64| |b: i64| a + b
+    let f3 = |a: i64| |b: i64| |c: i64| a + b + c
+    let r2 = f2(1)(2) + f2(4)(5)
+    print(r2)
+    let r3 = f3(1)(2)(3) + f3(4)(5)(6)
+    print(r3)
+    let r4 = f3(1)(2)(3) + 1
+    print(r4)
+    print(f3(1)(2)(3) * f3(1)(1)(1))
+    if f3(1)(1)(1) == 3 begin
+        print(100)
+    end
+    print(g3(2)(3)(4))
+    let w = |a: i64| |b: i64| |c: i64| begin
+        let s = a + b
+        s + c
+    end
+    print(w(1)(2)(3))
+    let v = |a: i64| begin
+        let k = a * 2
+        (|b: i64| begin
+            let m = b + k
+            (|c: i64| m + c + a)
+        end)
+    end
+    print(v(1)(2)(3))
+    let h = v(10)(20)
+    print(h(30))
+    print(h(31))
+    return 0
+end

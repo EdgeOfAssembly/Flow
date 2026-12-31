@@ -1,0 +1,5 @@
+# An octal literal that does not fit its annotated type is rejected like hex.
+fn main() -> i64 begin
+    let c: u8 = 0o400
+    return 0
+end

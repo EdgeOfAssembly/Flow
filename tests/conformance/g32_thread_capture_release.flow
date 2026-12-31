@@ -1,0 +1,25 @@
+# #58 step 2: thread_spawn of capturing lambdas; each thread retains its own
+# (release build variant)
+# closure until it ends, even after its creator returned or the variable that
+# held it was overwritten.
+fn make_job(k: i64) -> fn() -> i64 begin
+    let base = k * 100
+    return | | base + k
+end
+
+fn main() -> i64 begin
+    let n = 5
+    let t1 = thread_spawn(| | n * 2)
+    let t2 = thread_spawn(make_job(1))
+    let job = make_job(2)
+    let t3 = thread_spawn(job)
+    job = make_job(9)
+    let s = "abc"
+    let t4 = thread_spawn(| | len(s))
+    print(thread_wait(t1))
+    print(thread_wait(t2))
+    print(thread_wait(t3))
+    print(thread_wait(t4))
+    print(job())
+    return 0
+end

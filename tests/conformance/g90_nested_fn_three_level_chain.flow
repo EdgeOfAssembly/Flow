@@ -1,0 +1,29 @@
+# Three-level nested fns encode the full enclosing chain so outer->mid->inner
+# does not collide with top-level mid->inner or x_y->z.
+fn x() -> i64 begin
+    fn y() -> i64 begin
+        fn z() -> i64 begin
+            return 1
+        end
+        return z()
+    end
+    return y()
+end
+fn y() -> i64 begin
+    fn z() -> i64 begin
+        return 2
+    end
+    return z()
+end
+fn x_y() -> i64 begin
+    fn z() -> i64 begin
+        return 3
+    end
+    return z()
+end
+fn main() -> i64 begin
+    print(x())
+    print(y())
+    print(x_y())
+    return 0
+end

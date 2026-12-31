@@ -1,0 +1,16 @@
+# algos.flow normalize_col: a zero vector has no direction; returns MATH_EDOMAIN (no NaN)
+import "algos.flow"
+fn main() -> i64 begin
+    let r = normalize_col(zeros(2, 1), 2)
+    print(r.ok)
+    print(r.err == MATH_EDOMAIN)
+    let w = zeros(2, 1)
+    w[0, 0] = 3.0
+    w[1, 0] = 4.0
+    let u = normalize_col(w, 2)
+    print(u.ok)
+    print(u.value[0, 0] == 0.6)
+    print(u.value[1, 0] == 0.8)
+    print(power_iteration(zeros(2, 2), 2, 3).err == MATH_EDOMAIN)
+    return 0
+end

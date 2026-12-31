@@ -1,0 +1,7 @@
+fn main() -> i64 begin
+    let k = 10
+    let add_k = |x| x + k
+    let h = |f: fn(i64)->i64| f(1)
+    print(h(add_k))
+    return 0
+end

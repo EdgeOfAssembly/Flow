@@ -1,0 +1,9 @@
+# #160: a match that misses a variant is an error.
+type B = enum { Y, Z }
+fn main() -> i64 begin
+    let b = B.Z
+    match b begin
+        case Y: print_str("y")
+    end
+    return 0
+end

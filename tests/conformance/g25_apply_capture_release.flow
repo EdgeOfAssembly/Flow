@@ -1,0 +1,11 @@
+# issue #58 step 1: a capturing lambda may be passed to a user function
+# that only calls its fn-typed parameter.
+fn apply(f: fn(i64) -> i64, v: i64) -> i64 begin
+    return f(v)
+end
+
+fn main() -> i64 begin
+    let n = 3
+    print(apply(|x| x + n, 10))
+    return 0
+end

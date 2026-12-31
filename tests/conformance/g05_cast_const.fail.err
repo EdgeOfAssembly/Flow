@@ -1,0 +1,1 @@
+:3:[0-9]+: error: cast\[u8\]: constant 300 does not fit in u8

@@ -1,0 +1,13 @@
+// sec:membership: the left operand is evaluated exactly once, also for multi-item lists.
+let calls = 0
+fn bump() -> i64 begin
+    calls = calls + 1
+    return 1
+end
+fn main() -> i64 begin
+    print(bump() in [0, 1 ... 2, 9])
+    print(calls)
+    print(bump() in [5, 7])
+    print(calls)
+    return 0
+end

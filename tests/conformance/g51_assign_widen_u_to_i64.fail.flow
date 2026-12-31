@@ -1,0 +1,11 @@
+# #100: u64 -> i64 is not a lossless widening.
+fn idu64(v: u64) -> u64 begin
+    return v
+end
+fn main() -> i64 begin
+    let u: u64 = idu64(5)
+    let x: i64 = 0
+    x = u
+    print(x)
+    return 0
+end

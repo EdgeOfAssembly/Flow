@@ -1,0 +1,25 @@
+# f64_to_fixed edge cases (issue #48): clamping, signed zero, nan/inf, huge values.
+fn main() -> i64 begin
+    let z = 0.0
+    let negzero = z * (0.0 - 1.0)
+    let inf = exp(1000.0)
+    let nan = sqrt(0.0 - 1.0)
+    print_str(f64_to_fixed(1.0, 20))
+    print_str(f64_to_fixed(1.0, 18))
+    print_str(f64_to_fixed(2.5, -3))
+    print_str(f64_to_fixed(2.5, 0 - 1))
+    print_str(f64_to_fixed(negzero, 3))
+    print_str(f64_to_fixed(0.0 - 0.0004, 3))
+    print_str(f64_to_fixed(nan, 2))
+    print_str(f64_to_fixed(inf, 2))
+    print_str(f64_to_fixed(0.0 - inf, 2))
+    print_str(f64_to_fixed(inf - inf, 0))
+    print(len(f64_to_fixed(1.0e308, 2)))
+    print(len(f64_to_fixed(0.0 - 1.0e308, 17)))
+    let n: i64 = 3
+    print_str(f64_to_fixed(2.0 / 3.0, n))
+    print_str(f64_to_fixed(2.0 / 3.0, n + 1))
+    print_str(f64_to_fixed(5, 2))
+    print_str("<" + f64_to_fixed(1.5, 1) + ">")
+    return 0
+end

@@ -1,0 +1,93 @@
+# F-062: @net field loads convert wire->host byte order on every target, not
+# only named variables: call results, nested fields, indexed list elements,
+# struct literals, groups, arguments, returns, arithmetic.
+@net
+type Inner = struct {
+    port: u16,
+    seq: i32
+}
+@net
+type H = struct {
+    port: u16,
+    seq: u32,
+    s16: i16,
+    s32: i32,
+    big: u64,
+    bigs: i64,
+    b: u8,
+    inner: Inner
+}
+type W = struct {
+    h: H,
+    port: u16
+}
+fn mk() -> H begin
+    return H { port = 8080, seq = 1, s16 = -2, s32 = -3, big = 5, bigs = 6, b = 7, inner = Inner { port = 1234, seq = -9 } }
+end
+fn mks() -> list[H] begin
+    return [mk(), mk()]
+end
+fn show(x: i64) -> void begin
+    print(x)
+end
+fn rp() -> u16 begin
+    return mk().port
+end
+fn rs() -> u32 begin
+    return mks()[1].seq
+end
+fn main() -> i64 begin
+    let n = mk()
+    print(n.port)
+    print(n.seq)
+    print(mk().port)
+    print(mk().seq)
+    print(mk().s16)
+    print(mk().s32)
+    print(mk().big)
+    print(mk().bigs)
+    print(mk().b)
+    print(mk().inner.port)
+    print(mk().inner.seq)
+    print(n.inner.port)
+    print(n.inner.seq)
+    print(mks()[0].port)
+    print(mks()[1].seq)
+    let xs = mks()
+    print(xs[0].port)
+    print(xs[1].seq)
+    print(xs[1].inner.port)
+    show(mk().port)
+    show(mk().s32)
+    print(rp())
+    print(rs())
+    print(mk().port + 1)
+    print(mk().seq * 3)
+    print(mk().s16 - 1)
+    print(mk().port == n.port)
+    let p = mk().port
+    print(p)
+    print((mk()).port)
+    print((H { port = 8080, seq = 1, s16 = 0, s32 = 0, big = 0, bigs = 0, b = 0, inner = Inner { port = 0, seq = 0 } }).port)
+    let w = W { h = mk(), port = 5 }
+    print(w.h.port)
+    print(w.h.seq)
+    if true begin
+        print(mk().port)
+    end
+    n.inner.port = 4321
+    print(n.inner.port)
+    w.h.port = 2345
+    print(w.h.port)
+    xs[0].port = 9090
+    print(xs[0].port)
+    xs[1].seq = 70000
+    print(xs[1].seq)
+    n.port += 1
+    print(n.port)
+    n.inner.port += 1
+    print(n.inner.port)
+    xs[0].port += 10
+    print(xs[0].port)
+    return 0
+end

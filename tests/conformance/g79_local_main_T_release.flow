@@ -1,0 +1,22 @@
+# Release bug 4: a local type named main_T inside main is not "already
+# mangled"; it gets its own C name and shadows a top-level main_T.
+type main_T = i64
+type main_S = struct { x: i64 }
+
+fn other() -> i64 begin
+    type other_T = f64
+    let v: other_T = 2.5
+    print(v)
+    return 0
+end
+
+fn main() -> i64 begin
+    type main_T = f64
+    type main_S = struct { y: f64 }
+    let a: main_T = 1.5
+    print(a)
+    let s: main_S = main_S { y = 2.5 }
+    print(s.y)
+    other()
+    return 0
+end

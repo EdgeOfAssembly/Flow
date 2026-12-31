@@ -1,0 +1,26 @@
+# issue #59 / spec 01 map: the result element type is the callback's return
+# type, which may differ from the source element type.
+fn shout(s: str) -> str = s + "!"
+
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    let ss = map(xs, |x| i64_to_str(x * 10))
+    print_str(join(ss, ","))
+    print_str(ss[2])
+    let us = xs.map(|x| "#" + i64_to_str(x))
+    print_str(join(us, " "))
+    let ps = xs |> map(|x| i64_to_str(x))
+    print_str(join(ps, ""))
+    let names = ["ab", "cde", ""]
+    let ls = map(names, |s| len(s))
+    print_str(i64_to_str(ls[0] + ls[1] + ls[2]))
+    let loud = map(names, shout)
+    print_str(join(loud, ","))
+    let chained = map(map(xs, |x| i64_to_str(x)), |s| s + "!")
+    print_str(join(chained, ""))
+    let halves = map(xs, |x| x * 0.5)
+    print(halves[0] + halves[2])
+    let same = map(xs, |x| x + 1)
+    print_str(i64_to_str(same[2]))
+    return 0
+end

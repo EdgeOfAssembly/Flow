@@ -1,0 +1,5 @@
+# #98 nit: a flow__ variable gets a replacement-name hint and no "body-less signature" wording
+fn main() -> i64 begin
+    let flow__x = 1
+    return flow__x
+end

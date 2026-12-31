@@ -1,0 +1,11 @@
+# Audit G3, spec 06 sec:compile-error: compile_error in a taken branch fails the build
+fn need_num[T](x: T) begin
+    when not is_number(x) begin
+        compile_error("need_num wants a number")
+    end
+    print(x)
+end
+fn main() -> i64 begin
+    need_num("a")
+    return 0
+end

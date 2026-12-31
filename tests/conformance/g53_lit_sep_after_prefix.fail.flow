@@ -1,0 +1,4 @@
+fn main() -> i64 begin
+    let x = 0x_FF
+    return 0
+end

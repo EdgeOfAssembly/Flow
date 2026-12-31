@@ -1,0 +1,13 @@
+# #107 review: `o[0] = o[0]` on a list[list[fn]] retains the RHS and must still
+# release the old element, even though it is the same pointer (LSan-clean).
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x| x + k
+end
+fn main() -> i64 begin
+    let o: list[list[fn(i64) -> i64]] = [[mk(1)], [mk(2)]]
+    o[0] = o[0]
+    o[1] = o[0]
+    print(o[0][0](1))
+    print(o[1][0](1))
+    return 0
+end

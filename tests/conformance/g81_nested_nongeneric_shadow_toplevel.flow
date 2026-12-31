@@ -1,0 +1,89 @@
+# A nested non-generic fn shadows a top-level non-generic fn of the same
+# name only inside its enclosing function (also before its declaration, in
+# nested blocks, from a sibling nested fn, and when used as a value).
+# Outside, and in other functions with their own nested fn of that name,
+# the right function is used. A nested fn whose name is not a top-level fn
+# no longer clashes with a top-level fn declared later or with a nested fn
+# of the same name in another function.
+fn id(v: f64) -> f64 begin
+    return v
+end
+
+fn outer() -> i64 begin
+    print(id(1.5))
+    if true begin
+        print(id(2.5))
+    end
+    fn helper() -> f64 begin
+        return id(1.5)
+    end
+    fn id(v: f64) -> i64 begin
+        return 7
+    end
+    print(id(1.5))
+    print(helper())
+    return 0
+end
+
+fn deeper() -> i64 begin
+    fn mid() -> i64 begin
+        fn id(v: f64) -> i64 begin
+            return 5
+        end
+        return id(1.5)
+    end
+    print(mid())
+    print(id(1.5))
+    return 0
+end
+
+fn a() -> i64 begin
+    fn dup(v: i64) -> i64 begin
+        return v + 7
+    end
+    return dup(1)
+end
+
+fn b() -> i64 begin
+    fn dup(v: i64) -> i64 begin
+        return v + 8
+    end
+    return dup(1)
+end
+
+fn use_later() -> i64 begin
+    fn later(v: i64) -> i64 begin
+        return v + 1
+    end
+    return later(1)
+end
+
+fn later(v: i64) -> i64 begin
+    return v + 100
+end
+
+fn apply(f: fn(i64) -> i64, x: i64) -> i64 begin
+    return f(x)
+end
+
+fn values() -> i64 begin
+    fn gid(v: i64) -> i64 begin
+        return v * 10
+    end
+    let f: fn(i64) -> i64 = gid
+    print(apply(gid, 3))
+    print(f(4))
+    return 0
+end
+
+fn main() -> i64 begin
+    outer()
+    deeper()
+    print(a())
+    print(b())
+    print(use_later())
+    values()
+    print(id(1.5))
+    print(later(1))
+    return 0
+end

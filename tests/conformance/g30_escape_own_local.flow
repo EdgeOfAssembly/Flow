@@ -1,0 +1,18 @@
+# #94 review (#76 escape check): a lambda that declares its own `n` is not a capture
+# when an outer `n` exists, so it may be passed to thread_spawn and called locally
+fn main() -> i64 begin
+    let n = 3
+    let t = thread_spawn(| | begin
+        let n = 5
+        return n + 1
+    end)
+    print(thread_wait(t))
+    let s = |q| begin
+        let n = 7
+        return q + n
+    end
+    print(s(1))
+    let u = |n| n * 2
+    print(u(4) + n)
+    return 0
+end

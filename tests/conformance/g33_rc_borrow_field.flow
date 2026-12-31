@@ -1,0 +1,12 @@
+# #119 S2 (design 4.1): a list argument read from a struct field is pinned by the caller.
+type Box = struct { xs: list[i64] }
+fn via_field(b: Box, xs: list[i64]) -> i64 begin
+    b.xs = [0]
+    return xs[2] + len(xs) + len(b.xs)
+end
+fn main() -> i64 begin
+    let b = Box { xs = [4, 5, 6] }
+    print(via_field(b, b.xs))
+    print(len(b.xs))
+    return 0
+end

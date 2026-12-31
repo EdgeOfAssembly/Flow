@@ -1,0 +1,5 @@
+# 'stack_size_cap' is reserved (not lowered) in the stdlib spec.
+fn main() -> i64 begin
+    print(stack_size_cap())
+    return 0
+end

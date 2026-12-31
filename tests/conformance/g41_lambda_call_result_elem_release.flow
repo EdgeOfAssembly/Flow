@@ -1,0 +1,41 @@
+# #156 review (Arch): the result of a call through a let-bound lambda carries the lambda's full
+# return type: the element type of a returned list (f64, str, i64) and the exact width of a
+# scalar (u64 above INT64_MAX, u32, u8, i8, f32, bool, str). It was a list of raw i64 bits / -1.
+fn main() -> i64 begin
+    let f = |n: f64| [n, n * 2.0]
+    let r = f(1.5)
+    for x in r do print(x)
+    let t = 0.0
+    for i in 0..len(r) do t = t + r[i]
+    print(t)
+    let g = |n: f64| [n]
+    let one = g(2.5)
+    print(one[0])
+    let s = |n: i64| ["a", "b"]
+    let ss = s(1)
+    for x in ss do print_str(x)
+    print_str(ss[1])
+    let k = |n: i64| [n, n + 1]
+    let kk = k(4)
+    print(kk[0] + kk[1])
+    let h = |x: u64| x
+    let w = h(18446744073709551615)
+    print(w)
+    let h32 = |x: u32| x
+    print(h32(4000000000) + 1)
+    let a = |x: u8| x
+    let b = a(200)
+    print(b)
+    let i8f = |x: i8| x
+    print(i8f(-5) - 1)
+    let q = |x: f32| x * 2.0f
+    let qq = q(1.5f)
+    print(qq)
+    let bl = |x: i64| x > 1
+    let bb = bl(2)
+    print(bb)
+    let st = |x: i64| "str"
+    let sv = st(1)
+    print_str(sv)
+    return 0
+end

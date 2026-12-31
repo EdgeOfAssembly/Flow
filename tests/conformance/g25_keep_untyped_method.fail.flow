@@ -1,0 +1,13 @@
+# issue #58 step 1: the method receiver is argument 0 of the escape check.
+let G: fn(i64) -> i64 = |x| x
+
+fn keep(f) begin
+    G = f
+end
+
+fn main() -> i64 begin
+    let n = 3
+    let cb = |x| x + n
+    cb.keep()
+    return 0
+end

@@ -1,0 +1,7 @@
+# A top-level f32 global rejects an f64 initializer.
+let x: f64 = 2.0
+let g: f32 = x
+fn main() -> i64 begin
+    print(g)
+    return 0
+end

@@ -1,0 +1,10 @@
+# algos.flow factorial: 20! is the largest i64 factorial; 21! returns MATH_EOVERFLOW, never wraps
+import "algos.flow"
+fn main() -> i64 begin
+    print(factorial(0).value == 1)
+    print(factorial(20).value == 2432902008176640000)
+    let r = factorial(21)
+    print(r.ok)
+    print(r.err == MATH_EOVERFLOW)
+    return 0
+end

@@ -1,0 +1,15 @@
+fn dbl(x: f32) -> f32 = x * 2.0
+fn half(x: f32) -> f32 = x / 2.0
+fn applyall(fs: list[fn(f32) -> f32], x: f32) -> f32 begin
+    let r: f32 = x
+    for f in fs begin
+        r = f(r)
+    end
+    r
+end
+fn main() -> i64 begin
+    let fs: list[fn(f32) -> f32] = [dbl, half, |x: f32| x + 0.25]
+    print(applyall(fs, 0.1))
+    print(fs[2](1.0))
+    return 0
+end

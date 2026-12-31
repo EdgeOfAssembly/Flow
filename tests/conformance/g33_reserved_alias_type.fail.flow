@@ -1,0 +1,5 @@
+# #97: a type alias whose name starts with the reserved prefix flow_ is a compile error
+alias flow_i = i64
+fn main() -> i64 begin
+    return 0
+end

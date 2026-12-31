@@ -1,0 +1,9 @@
+# A struct field's fn type is resolved where the struct was declared.
+type I = i64
+type H = struct { p: fn(I) -> void }
+fn main() -> i64 begin
+    type I = f64
+    let h = H { p = print }
+    h.p(7)
+    return 0
+end

@@ -1,0 +1,18 @@
+type P = struct { x: i64, y: i64 }
+type Q = struct { p: P, k: i64 }
+fn mkp(a: i64) begin
+    return P { x = a, y = a + 1 }
+end
+fn mkq(a: i64) begin
+    return Q { p = mkp(a), k = 7 }
+end
+fn main() -> i64 begin
+    let o = mkp(3)
+    let p = o
+    print(p.x + p.y)
+    let q = mkq(5)
+    let r = q
+    print(r.p.y + r.k)
+    print(mkq(1).p.x)
+    return 0
+end

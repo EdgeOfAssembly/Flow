@@ -1,0 +1,14 @@
+# Matrix types named only in declarations still get the FlowMatrix runtime.
+type V = struct { m: matrix[2, 2] }
+type W = struct { m: matrix }
+type E = enum { A, B(matrix) }
+fn f(m: matrix) -> i64 begin
+    return 0
+end
+fn main() -> i64 begin
+    let v: V
+    let w: W
+    let m: matrix
+    print(f(m))
+    return 0
+end

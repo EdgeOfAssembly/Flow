@@ -1,0 +1,44 @@
+# Missing enum arm must trap, not return 0.
+type Hue = enum { Red, Green, Blue }
+
+fn hue_n(h: Hue) -> i64 begin
+    match h begin
+        case Red: return 1
+        case Green: return 2
+    end
+end
+
+fn hue_s(h: Hue) -> str begin
+    match h begin
+        case Red: return "r"
+        case Green: return "g"
+        case Blue: return "b"
+    end
+end
+
+fn hue_f(h: Hue) -> f64 begin
+    match h begin
+        case Red: return 1.5
+        case Green: return 2.5
+        case Blue: return 3.5
+    end
+end
+
+type Point = struct { x: f64, y: f64 }
+
+fn pick(h: Hue) -> Point begin
+    match h begin
+        case Red: return Point { x = 1.0, y = 2.0 }
+        case Green: return Point { x = 3.0, y = 4.0 }
+        case Blue: return Point { x = 5.0, y = 6.0 }
+    end
+end
+
+fn main() begin
+    print(hue_s(Hue.Blue))
+    print(hue_f(Hue.Red))
+    let p = pick(Hue.Green)
+    print(p.x)
+    print(hue_n(Hue.Blue))
+    return 0
+end

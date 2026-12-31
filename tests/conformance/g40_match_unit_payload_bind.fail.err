@@ -1,0 +1,1 @@
+variant 'Z' of enum N has no payload, but `case Z\(x\)` binds one

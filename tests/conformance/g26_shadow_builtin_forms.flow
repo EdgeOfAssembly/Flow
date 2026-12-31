@@ -1,0 +1,37 @@
+# #78: user fns that shadow builtins (len, str_upper, map, str_lower) in all forms.
+fn len(x: i64) -> i64 begin
+    return x + 100
+end
+fn str_upper(s: str) -> str begin
+    return s + "!"
+end
+fn map(x: i64, k: i64) -> i64 begin
+    return x * k
+end
+fn local_lower(s: str) -> i64 begin
+    fn str_lower(t: str) -> i64 begin
+        return 77
+    end
+    return s |> str_lower
+end
+fn main() -> i64 begin
+    # bare, empty parens, UFCS and direct for len
+    print(len(1))
+    print(2 |> len)
+    print(3 |> len())
+    print(4.len())
+    # str_upper
+    print(str_upper("a"))
+    print("b" |> str_upper)
+    print("c" |> str_upper())
+    print("d".str_upper())
+    # map with extra args
+    print(map(3, 4))
+    print(3 |> map(5))
+    print(3.map(6))
+    # a nested fn shadows only inside its own function; here str_lower is the builtin
+    print("ABC" |> str_lower)
+    print("ABC".str_lower())
+    print(local_lower("ABC"))
+    return 0
+end

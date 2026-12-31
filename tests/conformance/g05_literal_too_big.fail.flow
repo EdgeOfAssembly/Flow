@@ -1,0 +1,5 @@
+# Audit G5: an integer literal past every int type is a compile error
+fn main() -> i64 begin
+    print(99999999999999999999)
+    return 0
+end

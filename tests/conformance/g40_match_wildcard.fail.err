@@ -1,0 +1,2 @@
+unknown variant '_' for enum Light \(valid variants: Red, Green, Yellow\)
+Flow has no wildcard arm; list every variant explicitly

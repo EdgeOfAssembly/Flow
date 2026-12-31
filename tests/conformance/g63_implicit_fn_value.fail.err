@@ -1,0 +1,2 @@
+cannot use untyped function 'fill' as a value without concrete parameter types
+help: annotate the parameter, e.g. fn fill(xs: list[i64])

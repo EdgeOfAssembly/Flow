@@ -1,0 +1,16 @@
+# #131: an immediately-invoked lambda, also curried to any depth, is a fn value.
+type Box = struct { n: i64 }
+fn main() -> i64 begin
+    let k = 2
+    print((|a: i64| a + 1)(2))
+    print((|a| |b| a + b)(1)(2))
+    print((|a: i64| |b: i64| a * b)(3)(4))
+    print((|a| |b| a + b)(1.5)(2.0))
+    print((|a| |b| |c| a + b + c)(1)(2)(3))
+    print((|a| |b| a * b + k)(3)(4))
+    print((|a: i64| a + k)(5) + (|a: i64| a * k)(6))
+    let f = (|a: i64| |b: i64| a - b)(10)
+    print(f(3))
+    print((|p: Box| |q: i64| p.n * q)(Box { n = 7 })(6))
+    return 0
+end

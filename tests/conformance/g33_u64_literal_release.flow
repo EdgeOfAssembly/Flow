@@ -1,0 +1,27 @@
+# #95: u64 literals above INT64_MAX get an explicit ULL suffix in the emitted C
+# (no gcc -Werror, no tcc "integer constant overflow"); digit separators are legal.
+let TOP: u64 = 18446744073709551615
+fn id(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    let xs: list[u64] = [18446744073709551615, 9223372036854775808, 1_000]
+    let b: u64 = id(18446744073709551615)
+    if b == 18446744073709551615 begin
+        print(1)
+    end
+    if b > 9223372036854775808 begin
+        print(2)
+    end
+    print(b % 10)
+    print(TOP)
+    print(id(0xFFFFFFFFFFFFFFFF))
+    print(b / 2 + 0x8000000000000000)
+    print(18_446_744_073_709_551_615)
+    print(xs[0])
+    print(xs[1])
+    print(xs[2])
+    let k: i64 = 1'000'000
+    print(k)
+    return 0
+end

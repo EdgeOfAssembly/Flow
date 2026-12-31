@@ -1,0 +1,10 @@
+# Audit G2a: indexing a list the emitter cannot prove (fn result) must not read raw header bytes
+fn mk() -> list[i64] begin
+    return [1, 2, 3]
+end
+fn main() -> i64 begin
+    let i = 5
+    print(1)
+    print(mk()[i])
+    return 0
+end

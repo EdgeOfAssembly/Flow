@@ -1,0 +1,10 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# Now legal: assigning a capturing lambda to a global.
+let G: fn(i64) -> i64 = |x| x
+
+fn main() -> i64 begin
+    let n = 3
+    G = |x| x + n
+    print(G(10))
+    return 0
+end

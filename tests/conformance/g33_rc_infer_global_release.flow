@@ -1,0 +1,16 @@
+// #119 S2 (PR #162 review): a module-level inferred list of lists.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+let G = [[1, 2], [3, 4]]
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn main() -> i64 begin
+    let x = G[0]
+    G[0] = [9, 9]
+    print(x[0])
+    let a = mk(3)
+    G[1] = a
+    G[1] = G[0]
+    print(a[0])
+    return 0
+end

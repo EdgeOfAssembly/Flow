@@ -1,0 +1,10 @@
+type B = u8[4]
+type E = enum { Arr(B), None }
+fn main() -> i64 begin
+    let e = E.Arr([1, 2, 3, 4])
+    match e begin
+        case Arr(b): print(b.len)
+        case None: print(0)
+    end
+    return 0
+end

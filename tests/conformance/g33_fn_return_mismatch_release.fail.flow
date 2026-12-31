@@ -1,0 +1,12 @@
+# Returns of one fn yield closures with different signatures (f32 vs i64): rejected, not a silent wrong result.
+fn brbad(c) begin
+    if c == 1 begin
+        return |x: f32| x * 0.25f
+    end
+    return |x: i64| x
+end
+fn main() -> i64 begin
+    let p = brbad(1)
+    print(p(1.0f))
+    return 0
+end

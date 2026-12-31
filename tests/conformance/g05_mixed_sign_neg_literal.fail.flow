@@ -1,0 +1,6 @@
+# Safe-runtime 3b (Arch): a literal that does not fit the unsigned side is not exempt
+fn main() -> i64 begin
+    let u: u64 = 5
+    print(u + -1)
+    return 0
+end

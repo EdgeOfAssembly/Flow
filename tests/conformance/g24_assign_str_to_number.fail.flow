@@ -1,0 +1,6 @@
+# Issue #66: plain reassignment uses the same check as an annotated let.
+fn main() -> i64 begin
+    let n: i64 = 1
+    n = "text"
+    return 0
+end

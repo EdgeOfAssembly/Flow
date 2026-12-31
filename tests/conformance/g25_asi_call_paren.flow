@@ -1,0 +1,8 @@
+# issue #89: do not insert ';' inside a call; add(x\n (y)) is add(x, (y)).
+fn add(x: i64, y: i64) -> i64 = x + y
+
+fn main() -> i64 begin
+    print(add(1,
+        (2)))
+    return 0
+end

@@ -1,0 +1,36 @@
+# libm builtins (issue #47): f64 -> f64, exact where libm is exact.
+# Expected output is derived from the math / IEEE-754, not from flowc.
+fn show(x: f64) -> i64 begin
+    print_str(f64_to_str(x))
+    return 0
+end
+fn main() -> i64 begin
+    show(sin(0.0))
+    show(cos(0.0))
+    show(tan(0.0))
+    show(asin(0.0))
+    show(acos(1.0))
+    show(atan(0.0))
+    show(sinh(0.0))
+    show(cosh(0.0))
+    show(tanh(0.0))
+    show(exp(0.0))
+    show(log(1.0))
+    show(log2(8.0))
+    show(floor(-1.5))
+    show(ceil(-1.5))
+    show(round(2.5))
+    show(round(-2.5))
+    show(trunc(-1.7))
+    show(trunc(1.7))
+    show(fabs(-3.5))
+    show(fabs(0.0 * (0.0 - 1.0)))
+    show(fmod(7.0, 3.0))
+    show(fmod(-7.0, 3.0))
+    show(hypot(3.0, 4.0))
+    show(cbrt(8.0))
+    show(cbrt(-8.0))
+    show(sqrt(16.0))
+    show(pow(2.0, 10.0))
+    return 0
+end

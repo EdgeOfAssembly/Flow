@@ -1,0 +1,1 @@
+code bug: 'a ^ b | c' is a parse error (unexpected LAMBDA_BAR) although tab:precedence allows it; 'a & b | c' parses.

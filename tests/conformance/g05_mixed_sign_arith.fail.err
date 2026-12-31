@@ -1,0 +1,1 @@
+:5:[0-9]+: error: mixed-sign integer operation: u32 \+ i32

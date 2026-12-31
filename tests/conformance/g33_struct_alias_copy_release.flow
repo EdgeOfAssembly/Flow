@@ -1,0 +1,13 @@
+type Pt = struct { x: i64 }
+fn mk() begin
+    return Pt { x = 1 }
+end
+fn main() -> i64 begin
+    let a = mk()
+    let b = a
+    let c = b
+    c.x = 9
+    print(a.x)
+    print(c.x)
+    return 0
+end

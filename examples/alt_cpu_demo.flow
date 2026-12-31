@@ -1,0 +1,17 @@
+# F-080 demo: statement-level CPU alternatives (trampoline dispatch)
+fn main() -> i64 begin
+    print_str("path=")
+    alt begin
+        default:
+            print_str("scalar")
+        "sse2":
+            print_str("sse2")
+        "avx2":
+            print_str("avx2")
+    end
+    print_str("sse2=")
+    print(cpu_has("sse2"))
+    print_str("avx2=")
+    print(cpu_has("avx2"))
+    return 0
+end

@@ -1,0 +1,8 @@
+# Audit G2d, spec 05: alloca'd byteptr index out of [0,len) traps in DEBUG
+fn main() -> i64 begin
+    let b = cast[byteptr](alloca(4))
+    let i = 100000
+    print(1)
+    b[i] = 1
+    return 0
+end

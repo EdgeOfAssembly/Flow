@@ -1,0 +1,44 @@
+# #58: a list of closures is refcounted; dropping the last owner releases
+# every element. Copies into another owner retain the list.
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+
+fn build(n: i64) -> list[fn(i64) -> i64] begin
+    let fs: list[fn(i64) -> i64] = [scaler(n), scaler(n + 1), |x| x + n]
+    return fs
+end
+
+fn sum_all(fs: list[fn(i64) -> i64], x: i64) -> i64 begin
+    return fs[0](x) + fs[1](x) + fs[2](x)
+end
+
+type Table = struct { name: str, fs: list[fn(i64) -> i64] }
+
+fn table(n: i64) -> Table begin
+    let t = Table { name = "t", fs = build(n) }
+    return t
+end
+
+fn main() -> i64 begin
+    let total = 0
+    for i in 0..500 begin
+        let fs = build(i)
+        let al = fs
+        total = total + sum_all(al, 1)
+        total = total + sum_all(build(1), 1)
+    end
+    print(total)
+    let keep = build(3)
+    let ad = |x| keep[2](x) * 10
+    print(ad(1))
+    let acc = 0
+    for i in 0..300 begin
+        let t = table(i)
+        let u: Table = t
+        t.fs = build(0)
+        acc = acc + sum_all(u.fs, 1) + sum_all(t.fs, 1)
+    end
+    print(acc)
+    return 0
+end

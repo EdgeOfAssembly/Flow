@@ -1,0 +1,8 @@
+# #42: debug overflow in a compound assignment traps like the plain operator.
+fn main() -> i64 begin
+    print(1)
+    let a: u8 = 250
+    a += 10
+    print(a)
+    return 0
+end

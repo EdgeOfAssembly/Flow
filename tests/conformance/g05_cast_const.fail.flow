@@ -1,0 +1,5 @@
+# Safe-runtime 3b (Arch): cast[T] of a constant that does not fit T is a compile error
+fn main() -> i64 begin
+    print(cast[u8](300))
+    return 0
+end

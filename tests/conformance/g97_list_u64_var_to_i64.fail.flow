@@ -1,0 +1,10 @@
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    let u: u64 = 18446744073709551615
+    let q = id([u, 1])
+    let p: list[i64] = q
+    print(p)
+    return 0
+end

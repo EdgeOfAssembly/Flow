@@ -1,0 +1,22 @@
+# #96 review: user locals named x__s1 / x__s2 / x__s3 in a lambda and a nested lambda whose
+# own shadowing lets would otherwise be given those names
+fn main() -> i64 begin
+    let x = 100
+    let n = 3
+    let f = |k| begin
+        let x__s1 = 1000
+        let x = x + k
+        let x__s2 = 5
+        let inner = |q| begin
+            let x__s3 = 7
+            let x = x + q
+            let x = x * 2
+            return x + x__s3 + n
+        end
+        let x = x + x__s1 + x__s2
+        return inner(1) + x
+    end
+    print(f(1))
+    print(x)
+    return 0
+end

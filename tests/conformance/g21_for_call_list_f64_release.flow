@@ -1,0 +1,28 @@
+# for-in over a call returning list[f64] / list[str] keeps the element type.
+fn mkf() -> list[f64] begin
+    let r: list[f64] = [1.5, 2.5]
+    return r
+end
+fn mks() -> list[str] begin
+    let r: list[str] = ["u", "v"]
+    return r
+end
+fn main() -> i64 begin
+    let total = 0.0
+    for y in mkf() begin
+        total = total + y
+        let h = y * 2
+        print(h)
+    end
+    print(total)
+    for s in mks() begin
+        print(s)
+    end
+    for f in list_fill(2, 1.5) begin
+        print(f)
+    end
+    for s in list_fill(2, "z") begin
+        print(s)
+    end
+    return 0
+end

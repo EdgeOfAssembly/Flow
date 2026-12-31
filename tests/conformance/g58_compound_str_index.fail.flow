@@ -1,0 +1,6 @@
+# #42: strings are immutable, also for compound assignment.
+fn main() -> i64 begin
+    let s = "abc"
+    s[0] += "x"
+    return 0
+end

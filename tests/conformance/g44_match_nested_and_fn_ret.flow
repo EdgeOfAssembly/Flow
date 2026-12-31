@@ -1,0 +1,64 @@
+# Enums A and B share every arm variant (X, Y): the scrutinee's enum comes from
+# nested list indexing and from fn returns (declared or inferred), not the arms.
+type A = enum { X, Y }
+type B = enum { X, Y, Z }
+fn make() -> A begin
+    return A.Y
+end
+fn make2() begin
+    return A.X
+end
+fn pick(f: bool) begin
+    if f begin
+        return B.Z
+    end
+    return B.Y
+end
+fn rec_a(n: i64) begin
+    if n > 0 begin
+        return rec_a(n - 1)
+    end
+    return A.X
+end
+fn mut_a(n: i64) begin
+    if n > 0 begin
+        return mut_b(n - 1)
+    end
+    return A.Y
+end
+fn mut_b(n: i64) begin
+    if n > 0 begin
+        return mut_a(n - 1)
+    end
+    return A.X
+end
+fn main() -> i64 begin
+    let inner: list[A] = [A.X, A.Y]
+    let ll: list[list[A]] = [inner]
+    match ll[0][1] begin
+        case X: print_str("ll x")
+        case Y: print_str("ll y")
+    end
+    match make() begin
+        case X: print_str("make x")
+        case Y: print_str("make y")
+    end
+    match make2() begin
+        case X: print_str("make2 x")
+        case Y: print_str("make2 y")
+    end
+    match pick(true) begin
+        case X: print_str("pick x")
+        case Y: print_str("pick y")
+        case Z: print_str("pick z")
+    end
+    match rec_a(3) begin
+        case X: print_str("rec x")
+        case Y: print_str("rec y")
+    end
+    match mut_a(2) begin
+        case X: print_str("mut x")
+        case Y: print_str("mut y")
+    end
+    return 0
+end

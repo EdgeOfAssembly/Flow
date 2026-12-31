@@ -1,0 +1,13 @@
+# issue #89 / #58: statement-form `(|x| x + n) |> keep` into untyped keep
+# is rejected once (the lambda captures, and keep's parameter is not fn-typed).
+let G: fn(i64) -> i64 = |x| x
+
+fn keep(f) begin
+    G = f
+end
+
+fn main() -> i64 begin
+    let n = 3
+    (|x| x + n) |> keep
+    return 0
+end

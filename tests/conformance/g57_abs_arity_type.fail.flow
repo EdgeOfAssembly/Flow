@@ -1,0 +1,6 @@
+# #44: abs takes exactly one number
+fn main() -> i64 begin
+    print(abs(1, 2))
+    print(abs("s"))
+    return 0
+end

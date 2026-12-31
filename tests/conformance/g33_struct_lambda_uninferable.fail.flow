@@ -1,0 +1,8 @@
+# #140: an unannotated lambda parameter used as a struct that nothing types: a compile error
+# that names the struct to annotate with, never an int64 guess.
+type P = struct { x: i64 }
+fn main() -> i64 begin
+    let k = |p| p.x
+    print(k(5))
+    return 0
+end

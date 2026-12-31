@@ -1,0 +1,8 @@
+# issue #18 / spec 04/06: a lambda keeps the type of a captured byteptr
+fn main() -> i64 begin
+    let b: byteptr = alloca(4)
+    b[2] = 5
+    let get: fn(i64) -> i64 = |i| b[i]
+    print(get(2))
+    return 0
+end

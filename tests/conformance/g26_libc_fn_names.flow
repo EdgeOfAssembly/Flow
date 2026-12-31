@@ -1,0 +1,31 @@
+# #74: user functions named like libc symbols (close, read, write, exit, abs, index,
+# time, select, send, ...) compile with gcc and tcc, in direct, pipe, UFCS and value use.
+fn close(x: i64) -> i64 begin return x + 1 end
+fn read(x: i64) -> i64 begin return x + 2 end
+fn write(x: i64) -> i64 begin return x + 3 end
+fn exit(x: i64) -> i64 begin return x + 4 end
+fn abs(x: i64) -> i64 begin return x * 3 end
+fn index(x: i64) -> i64 begin return x + 6 end
+fn time(x: i64) -> i64 begin return x + 7 end
+fn send(x: i64) -> i64 begin return x + 8 end
+fn select(f: fn(i64) -> i64, v: i64) -> i64 begin return f(v) end
+fn main() -> i64 begin
+    print(close(1))
+    print(read(1))
+    print(write(1))
+    print(exit(1))
+    print(abs(1))
+    print(index(1))
+    print(time(1))
+    print(send(1))
+    print(10 |> close)
+    print(20 |> read())
+    print(30.write())
+    print(select(close, 5))
+    print(select(abs, 5))
+    let f = index
+    print(f(100))
+    let t = thread_spawn(time, 41)
+    print(thread_wait(t))
+    return 0
+end

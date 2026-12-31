@@ -1,0 +1,72 @@
+# memory.flow — alloca, rawptr, retain/release, pointer casts
+
+# alloca — allocate raw memory with automatic reference counting
+# Always allocates from external raw heap, independent of MEMORY_STRATEGY
+fn demo_alloca() begin
+    let p = alloca(1024)          # refcount = 1, 1024 bytes
+    let q = p                     # refcount = 2 (copy increments)
+
+    begin
+        let r = q                 # refcount = 3
+    end                           # r out of scope -> refcount = 2
+
+    q = none                      # overwrite -> refcount = 1
+    # p leaves scope later -> refcount = 0 -> memory reclaimed
+end
+
+# retain — explicit increment of reference count
+fn demo_retain(p: rawptr) -> rawptr begin
+    retain(p)                     # returns p with refcount incremented
+end
+
+# release — explicit decrement of reference count
+fn demo_release(p: rawptr) begin
+    release(p)                    # decrements refcount
+end
+
+# rawptr is opaque — no arithmetic, no dereference
+# Comparison with none is allowed
+fn is_valid(p: rawptr) -> bool begin
+    p != none
+end
+
+# byteptr — byte-level raw memory access
+fn demo_byteptr(p: rawptr) begin
+    let bp: byteptr = cast[byteptr](p)   # explicit cast required
+
+    # byteptr supports arithmetic (offset in bytes)
+    let next = bp + 8                     # advance 8 bytes
+
+    # byteptr supports indexing (read/write as u8)
+    let first_byte: u8 = bp[0]
+    bp[4] = 0x42                         # write byte at offset 4
+
+    bp = none                            # valid assignment
+end
+
+# ptr[T] — typed pointers
+type Header = struct { version: bit4, flags: bit4 }
+
+fn demo_typed_ptr(p: rawptr) begin
+    let hp: ptr[Header] = cast[ptr[Header]](p)
+
+    # ptr[T] arithmetic advances by sizeof(T)
+    let next_header = hp + 1
+
+    # ptr[T] indexing
+    let first = hp[0]
+    let version = first.version
+end
+
+# Cast forms — cast[T] and as[T] (shorthand)
+fn demo_casts(p: rawptr) begin
+    let bp = cast[byteptr](p)
+    let rp = cast[rawptr](bp)
+    let sp = as[ptr[Header]](p)          # shorter alias for cast
+end
+
+# none casts to any pointer type as none
+fn demo_none_cast() begin
+    let p: rawptr = none
+    let bp: byteptr = cast[byteptr](p)   # bp is none
+end

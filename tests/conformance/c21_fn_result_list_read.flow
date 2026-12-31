@@ -1,0 +1,9 @@
+# spec 04: indexing a list returned by a function reads the element
+fn get_list() -> list[i64] begin
+    return [10, 20, 30]
+end
+fn main() -> i64 begin
+    let i = 1
+    print(get_list()[i])
+    return 0
+end

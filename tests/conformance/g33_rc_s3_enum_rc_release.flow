@@ -1,0 +1,58 @@
+# #119 S3: refcounted enum ownership (list, fn, struct-with-list+fn payloads; match & temps).
+type Pack = struct { xs: list[i64], f: fn(i64) -> i64 }
+type Item = enum {
+    Nums(list[i64]),
+    Op(fn(i64) -> i64),
+    Packed(Pack),
+    Empty
+}
+
+fn make_item(kind: i64) -> Item begin
+    if kind == 1 do return Item.Nums([10, 20, 30])
+    if kind == 2 do return Item.Op(|x: i64| x + 7)
+    if kind == 3 begin
+        let bias: i64 = 100
+        return Item.Packed(Pack { xs = [3, 4, 5], f = |x: i64| x + bias })
+    end
+    return Item.Empty
+end
+
+fn eval_item(it: Item) -> i64 begin
+    let out: i64 = 0
+    match it begin
+        case Nums(xs): begin
+            let g = |i: i64| xs[i]
+            out = g(0) + g(2)
+            xs = [99]
+            out = out + xs[0]
+        end
+        case Op(f): out = f(5)
+        case Packed(p): out = p.xs[0] + p.f(p.xs[2])
+        case Empty: out = -1
+    end
+    return out
+end
+
+fn main() -> i64 begin
+    let a = make_item(1)
+    let b = a
+    match a begin
+        case Nums(xs): begin
+            a = Item.Empty
+            print(xs[1])
+        end
+        case Op(f): print(f(0))
+        case Packed(p): print(p.xs[0])
+        case Empty: print(0)
+    end
+    print(eval_item(b))
+    print(eval_item(make_item(2)))
+    print(eval_item(Item.Packed(Pack { xs = [11, 22, 33], f = |x: i64| x * 2 })))
+    match make_item(3) begin
+        case Nums(xs): print(len(xs))
+        case Op(f): print(f(1))
+        case Packed(p): print(p.f(p.xs[1]))
+        case Empty: print(-1)
+    end
+    return 0
+end

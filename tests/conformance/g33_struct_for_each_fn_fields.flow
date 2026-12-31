@@ -1,0 +1,17 @@
+# #137: for-each over a list of structs holding closures (the list keeps ownership).
+type S = struct { f: fn(i64) -> i64, k: i64 }
+fn mk(k: i64) -> S begin
+    let m = k * 2
+    return S { f = |x: i64| x + m, k = k }
+end
+fn main() -> i64 begin
+    let xs = [mk(1), mk(2), mk(3)]
+    let tot = 0
+    for s in xs begin
+        tot = tot + s.f(10) + s.k
+    end
+    print(tot)
+    let t = xs[1]
+    print(t.f(1))
+    return 0
+end

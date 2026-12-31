@@ -1,0 +1,19 @@
+type Inner = enum { I(f64), K }
+fn show(v: Inner) -> f64 begin
+    match v begin
+        case I(z): return z
+        case K: return 0.0
+    end
+    return -1.0
+end
+fn main() -> i64 begin
+    let x: Inner = Inner.I(4.5)
+    let y = x
+    let z = y
+    print(show(x) + show(y) + show(z))
+    match z begin
+        case I(w): print(w)
+        case K: print(0)
+    end
+    return 0
+end

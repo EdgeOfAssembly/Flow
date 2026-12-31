@@ -1,0 +1,49 @@
+# lambdas.flow — lambda expressions, capture by value, piping, UFCS
+
+# Simple lambda: expression body
+let double = |x: i32| x * 2
+
+# Lambda with block body
+let greet = |name: str| begin
+    print("Hello, " + name)
+    name
+end
+
+# Lambda with type-annotated parameter
+let is_positive = |x: i32| x > 0
+
+# Lambda capture by value — captures snapshot at creation time
+fn demo_capture() begin
+    let threshold = 10
+    let above_threshold = |x| x > threshold
+    # above_threshold captures threshold=10, even if threshold changes later
+    if above_threshold(15) begin
+    end
+end
+
+# Piping with lambdas
+fn process(data: list[i32]) -> list[i32] begin
+    data |> filter(|x| x > 0) |> map(|x| x * 2)
+end
+
+# UFCS — x.method(args) desugars to method(x, args)
+fn demo_ufcs() begin
+    let s = "hello"
+    let n = s.len()              # desugars to len(s)
+
+    let nums = [1, 2, 3, 4, 5]
+    let evens = nums.filter(|x| x % 2 == 0)   # UFCS on list
+end
+
+# Pipe + UFCS combined
+fn pipe_ufcs(data: list[i32]) -> list[i32] begin
+    data |> .filter(|x| x > 0) |> .map(|x| x * 2)
+    # equivalent to: map(filter(data, |x| x > 0), |x| x * 2)
+end
+
+# Lambda as argument to a higher-order function
+fn apply_twice(f: fn(i32) -> i32, x: i32) -> i32 begin
+    f(f(x))
+end
+
+let result = apply_twice(|x| x + 1, 5)   # result = 7

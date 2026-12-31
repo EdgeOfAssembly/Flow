@@ -1,0 +1,8 @@
+# F-079 demo: inline asm defaults to Intel syntax (NASM/MASM-style mnemonics).
+# AT&T is opt-in only via asm_att("...").
+fn main() begin
+    asm("nop")
+    asm("pause")
+    print(1)
+    return 0
+end

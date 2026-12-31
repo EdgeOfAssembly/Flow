@@ -1,0 +1,31 @@
+# `for f in [scaler(2), scaler(3)]`: the loop variable of an unannotated list literal of fn-returning calls is a fn value.
+fn scaler(k: i64) begin
+    return |x: i64| x * k
+end
+fn fscaler(k: f64) begin
+    return |x: f64| x * k
+end
+fn main() -> i64 begin
+    let t = 0
+    for f in [scaler(2), scaler(3)] begin
+        t = t + f(1)
+    end
+    print(t)
+    for g in [scaler(4)] begin
+        print(g(2))
+    end
+    let fs = [scaler(2), scaler(3)]
+    print(fs[1](1))
+    let d = 0.0
+    for h in [fscaler(0.5), fscaler(1.5)] begin
+        d = d + h(1.0)
+    end
+    print(d)
+    let fds = [fscaler(2.0)]
+    print(fds[0](2.0))
+    for q in [|x: i64| x + 1, |x: i64| x + 2] begin
+        t = t + q(0)
+    end
+    print(t)
+    return 0
+end

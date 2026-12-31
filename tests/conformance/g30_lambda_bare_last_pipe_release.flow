@@ -1,0 +1,25 @@
+# (--release) #94 / #90: a parenthesised capturing lambda piped as the bare last statement of a fn:
+# its value is the fn's result, and a nested lambda inside it captures through both levels
+fn use(f: fn(i64) -> i64) -> i64 begin
+    return f(10)
+end
+fn pick(g: fn(i64) -> i64) -> i64 begin
+    return g(1)
+end
+fn first() -> i64 begin
+    let n = 5
+    (|k| k + n) |> use
+end
+fn second() -> i64 begin
+    let n = 5
+    let x = 100
+    (|k| begin
+        let x = x + k
+        return pick(|q| q + x + n)
+    end) |> use
+end
+fn main() -> i64 begin
+    print(first())
+    print(second())
+    return 0
+end

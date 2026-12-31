@@ -1,0 +1,20 @@
+# Shadowed lambda bindings: let t = a(1) reaches callee annotation lookup.
+# The a(1).f form from the cycle repro makes flowc --emit-c finish, but the
+# generated C is invalid because a(1) is an i64, so it cannot be a passing run.
+type S = struct { f: fn(fn(f64) -> void) -> i64 }
+fn use(f: fn(f64) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+fn main() -> i64 begin
+    let a = |x: i64| 1
+    if true begin
+        let b = |x: i64| a(x)
+        let a = |x: i64| b(x)
+        let t = a(1)
+        print(t)
+        let u = b(1)
+        print(u)
+    end
+    return 0
+end

@@ -1,0 +1,44 @@
+# #13: single-letter uppercase user types (struct, alias, enum, local struct)
+# resolve as user types, work as explicit/inferred generic type arguments, and
+# are shadowed by an explicit [T] type parameter on a generic function.
+type T = struct { x: i64, y: i64 }
+type S = str
+type E = enum { A, B }
+
+fn id[T](v: T) -> T begin
+    return v
+end
+
+fn first_elem[A](xs: list[A]) -> A begin
+    return xs[0]
+end
+
+fn local_struct() -> i64 begin
+    type L = struct { v: i64 }
+    let l: L = L { v = 99 }
+    return l.v
+end
+
+fn main() -> i64 begin
+    let t: T = T { x = 10, y = 20 }
+    let r1: T = id[T](t)
+    let r2: T = id(t)
+    let n1: i64 = id(7)
+    let n2: i64 = id[i64](9)
+    let ts: list[T] = [T { x = 3, y = 4 }]
+    let h1: T = first_elem[T](ts)
+    let h2: T = first_elem(ts)
+    let s: S = "ok"
+    let e: E = E.B
+    print(r1.x + r1.y)
+    print(r2.x)
+    print(n1 + n2)
+    print(h1.x + h2.y)
+    print(s)
+    match e begin
+        case A: print("bad")
+        case B: print("eb")
+    end
+    print(local_struct())
+    return 0
+end

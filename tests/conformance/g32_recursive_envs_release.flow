@@ -1,0 +1,31 @@
+# #58 step 2: every recursion level creates its own closure; two live instances
+# (release build variant)
+# (outer and inner frames) keep separate envs, and composed closures retain the
+# closures they capture.
+fn build(d: i64) -> fn(i64) -> i64 begin
+    let f = |x| x * 10 + d
+    if d == 0 begin
+        return f
+    end
+    let g = build(d - 1)
+    return |x| f(g(x))
+end
+
+fn walk(d: i64, acc: i64) -> i64 begin
+    let mine = |x| x + d
+    if d == 0 begin
+        return mine(acc)
+    end
+    let r = walk(d - 1, acc)
+    return mine(r)
+end
+
+fn main() -> i64 begin
+    let h = build(3)
+    print(h(0))
+    let h2 = build(1)
+    print(h2(5))
+    print(h(1))
+    print(walk(4, 100))
+    return 0
+end

@@ -1,0 +1,69 @@
+# List literal int->float conversion across fn values, lambdas, shadowed aliases,
+# +=, expr/tail bodies, enum payloads, generic concrete params, indexing, and slicing.
+type T = f64
+type S = struct { xs: list[T], f: fn(list[T]) -> f64 }
+type M = enum { Some(list[T]), None }
+
+fn take_f(xs: list[T]) -> f64 begin return xs[0] end
+fn apply_f(f: fn(list[f64]) -> f64) -> f64 begin return f([1, 2.5]) end
+fn expr_f() -> list[f64] = [1, 2.5]
+fn tail_f() -> list[f64] begin
+    [3, 4.5]
+end
+fn gen_f[U](v: U, xs: list[f64]) -> f64 begin if v == 1 begin return xs[0] end
+    return xs[0] end
+
+fn main() -> i64 begin
+    type T = i64
+    print(take_f([1, 2]))
+    print(take_f([1, 2.5]))
+
+    let s = S { xs = [1, 2.5], f = take_f }
+    print(s.xs[0])
+    print(s.f([1, 2]))
+    print(s.f([1, 2.5]))
+    s.xs = [4, 5.5]
+    print(s.xs[0])
+
+    let lf: fn(list[f64]) -> f64 = |xs: list[f64]| xs[0]
+    print(lf([1, 2]))
+    print(lf([1, 2.5]))
+    print(apply_f(take_f))
+
+    let fs: list[fn(list[f64]) -> f64] = [take_f]
+    print(fs[0]([1, 2]))
+
+    let lr1: fn(i64) -> list[f64] = |x: i64| [x, 2]
+    let lr2: fn(i64) -> list[f64] = |x: i64| begin return [x, 2.5] end
+    let lr3: fn(i64) -> list[f64] = |x: i64| begin return [x, 2] end
+    print(lr1(1)[0])
+    print(lr2(1)[0])
+    print(lr3(1)[0])
+
+    let xs: list[f64] = [0.5]
+    xs += [1, 2]
+    xs += [3, 4.5]
+    print(xs[1])
+    print(xs[3])
+
+    print(expr_f()[0])
+    print(tail_f()[0])
+    print(gen_f(1, [1, 2]))
+    print(gen_f(1, [1, 2.5]))
+
+    let m = M.Some([1, 2.5])
+    match m begin
+    case Some(ys): print(ys[0])
+    case None: print(0)
+    end
+
+    let ix1: list[f64] = [[1, 2.5]][0]
+    let ix2: list[f64] = [[1, 2]][0]
+    let sl1: list[f64] = [1, 2, 3][1..]
+    let sl2: list[f64] = [1, 2.5, 3.5][0..]
+    print(ix1[0])
+    print(ix2[0])
+    print(sl1[0])
+    print(sl2[0])
+    return 0
+end

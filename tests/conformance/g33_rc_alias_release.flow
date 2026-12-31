@@ -1,0 +1,21 @@
+# #119 S2: lists have reference semantics: two names, one list; a mutation
+# through either name is seen by both, and the list is freed once.
+fn bump(xs: list[i64]) begin
+    xs[0] = xs[0] + 100
+end
+fn main() -> i64 begin
+    let a = [1, 2, 3]
+    let b: list[i64] = a
+    b[1] = 20
+    print(a[1])
+    bump(a)
+    print(b[0])
+    let c: list[i64] = b
+    c[2] = 30
+    print(a[2] + b[2] + c[2])
+    a = [7]
+    print(len(a))
+    print(len(b) + len(c))
+    print(b[0] + b[1] + b[2])
+    return 0
+end

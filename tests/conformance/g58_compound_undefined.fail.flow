@@ -1,0 +1,5 @@
+# #42: compound assignment to an undefined identifier.
+fn main() -> i64 begin
+    z += 1
+    return 0
+end

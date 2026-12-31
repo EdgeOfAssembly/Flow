@@ -1,0 +1,10 @@
+# #91: a let of a list[u8] element is a u8: 200 + 100 traps in DEBUG (it was int64_t and gave 300).
+fn bytes() -> list[u8] begin
+    return [200, 3]
+end
+fn main() -> i64 begin
+    let b = bytes()[0]
+    print(b + 50)
+    print(b + 100)
+    return 0
+end

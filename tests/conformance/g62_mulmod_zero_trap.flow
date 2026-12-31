@@ -1,0 +1,7 @@
+# #49: mulmod(a, b, 0) traps like % by zero, in DEBUG and RELEASE.
+fn main() -> i64 begin
+    let a: u64 = 7u
+    print(mulmod(a, 6u, 0u))
+    print(123)
+    return 0
+end

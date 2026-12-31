@@ -1,0 +1,8 @@
+# Out-of-bounds index into a fixed-array struct field traps in debug.
+type O = struct { a: i32[3] }
+fn main() -> i64 begin
+    let o = O { a = [1, 2, 3] }
+    let i = 3
+    print(o.a[i])
+    return 0
+end

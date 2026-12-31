@@ -1,0 +1,12 @@
+# issue #58 step 1: 5 |> apply(cb) is apply(5, cb) after #81 lowering;
+# cb must match the fn-typed parameter, not x.
+fn apply(x: i64, f: fn(i64) -> i64) -> i64 begin
+    return f(x)
+end
+
+fn main() -> i64 begin
+    let n = 3
+    let cb = |x| x + n
+    print(5 |> apply(cb))
+    return 0
+end

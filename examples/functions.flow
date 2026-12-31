@@ -1,0 +1,42 @@
+# functions.flow — block-body and expression-body functions,
+# return type annotations, params with types
+
+# Expression-body function with type annotations
+fn add(a: i32, b: i32) -> i32 = a + b
+
+# Expression-body without explicit return type (inferred)
+fn double(x: f64) = x * 2.0
+
+# Block-body function with explicit return
+fn max(a: i32, b: i32) -> i32 begin
+    if a > b begin
+        return a
+    end else begin
+        return b
+    end
+end
+
+# Block-body function — last expression is the return value
+fn multiply(a: i32, b: i32) -> i32 begin
+    a * b
+end
+
+# Function with no return type annotation returns none by default
+fn log_message(msg: str) begin
+    print(msg)
+end
+
+# Function with early return guard
+fn safe_divide(a: f64, b: f64) -> f64 begin
+    if b == 0.0 begin
+        print("division by zero")
+        return 0.0
+    end
+    a / b
+end
+
+# Nested function (inner function)
+fn outer(x: i32) -> i32 begin
+    fn inner(y: i32) -> i32 = y * y
+    inner(x) + x
+end

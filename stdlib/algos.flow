@@ -1,0 +1,159 @@
+# algos.flow — classic algorithms in pure Flow (v1.0)
+#
+# Scalar number theory / sequences plus matrix power iteration.
+# Built on existing builtins only (matrix sugar, matmul, zeros, sqrt, lists).
+#
+# Import:
+#   import "algos.flow"
+# Or pull in via:
+#   import "stdlib.flow"
+
+import "matrix.flow"
+import "math.flow"
+import "result_option.flow"
+
+# Result for functions returning a matrix (same ok/value/err convention as
+# result_option.flow). Lives here, not in result_option.flow, because the C
+# emitter only declares FlowMatrix when matrix code is present.
+# Note: try `?` does not support ResultMatrix yet; check .ok explicitly.
+type ResultMatrix = struct {
+    ok: i64,
+    value: matrix,
+    err: i64
+}
+
+# =============================================================================
+# SECTION 1 — SCALAR ALGORITHMS
+# =============================================================================
+
+fn factorial(n: i64) -> ResultI64 begin
+    # n! for 0 <= n <= 20 (0! = 1). 20! is the largest factorial in i64,
+    # so the bound is checked up front and the product cannot overflow.
+    if n < 0 do return ResultI64 { ok = 0, value = 0, err = MATH_EDOMAIN }
+    if n > 20 do return ResultI64 { ok = 0, value = 0, err = MATH_EOVERFLOW }
+    let r: i64 = 1
+    for i = 2 to n + 1 begin
+        r = r * i
+    end
+    return ResultI64 { ok = 1, value = r, err = 0 }
+end
+
+fn gcd(a: i64, b: i64) -> ResultI64 begin
+    # Greatest common divisor of any two i64 values, always >= 0,
+    # gcd(0, 0) = 0. Euclid on signed values (remainder keeps a's sign,
+    # INT64_MIN % -1 is 0 in Flow), then take the absolute value.
+    # The only unrepresentable answer is 2^63: gcd(i64 min, 0),
+    # gcd(i64 min, i64 min), or gcd(0, i64 min), which returns MATH_EOVERFLOW.
+    while b != 0 begin
+        let t = b
+        if b == -1 begin
+            b = 0
+        end else begin
+            b = a % b
+        end
+        a = t
+    end
+    if a == -(9223372036854775807) - 1 do return ResultI64 { ok = 0, value = 0, err = MATH_EOVERFLOW }
+    if a < 0 do a = -a
+    return ResultI64 { ok = 1, value = a, err = 0 }
+end
+
+fn fibonacci(n: i64) -> i64 begin
+    # nth Fibonacci number (F(0)=0, F(1)=1). Iterative O(n).
+    if n <= 1 begin
+        return n
+    end
+    let a: i64 = 0
+    let b: i64 = 1
+    for i = 2 to n + 1 begin
+        let c = a + b
+        a = b
+        b = c
+    end
+    return b
+end
+
+fn collatz_steps(n: i64) -> ResultI64 begin
+    # Steps to reach 1 under the Collatz map (n even -> n/2, else 3n+1).
+    # n < 1 never reaches 1: MATH_EDOMAIN. If 3n+1 would exceed i64 max,
+    # returns MATH_EOVERFLOW instead of wrapping.
+    if n < 1 do return ResultI64 { ok = 0, value = 0, err = MATH_EDOMAIN }
+    let steps: i64 = 0
+    while n != 1 begin
+        if n % 2 == 0 begin
+            n = n / 2
+        end else begin
+            if n > 3074457345618258602 do return ResultI64 { ok = 0, value = 0, err = MATH_EOVERFLOW }
+            n = 3 * n + 1
+        end
+        steps = steps + 1
+    end
+    return ResultI64 { ok = 1, value = steps, err = 0 }
+end
+
+# =============================================================================
+# SECTION 2 — MATRIX: POWER ITERATION / PAGERANK-LITE
+# =============================================================================
+
+fn ones(rows: i64, cols: i64) -> matrix begin
+    # All-ones matrix[rows, cols] built from zeros + assignment.
+    let M = zeros(rows, cols)
+    for i = 0 to rows begin
+        for j = 0 to cols begin
+            M[i, j] = 1.0
+        end
+    end
+    return M
+end
+
+fn normalize_col(v: matrix, n: i32) -> ResultMatrix begin
+    # L2-normalize an n×1 column vector into a fresh copy, scaled by
+    # max |v[i,0]| so large or tiny entries do not overflow or underflow.
+    # Non-finite entries (NaN, ±Inf), a zero vector, and n = 0 (empty
+    # column): MATH_EDOMAIN.
+    let max_abs = 0.0
+    for i = 0 to n begin
+        let x = v[i, 0]
+        if (x - x) != 0.0 do return ResultMatrix { ok = 0, value = zeros(n, 1), err = MATH_EDOMAIN }
+        let ax = x
+        if ax < 0.0 do ax = -ax
+        if ax > max_abs do max_abs = ax
+    end
+    if !(max_abs > 0.0) do return ResultMatrix { ok = 0, value = zeros(n, 1), err = MATH_EDOMAIN }
+    let s = 0.0
+    for i = 0 to n begin
+        let y = v[i, 0] / max_abs
+        s = s + y * y
+    end
+    let nrm = sqrt(s)
+    let out = zeros(n, 1)
+    for i = 0 to n begin
+        out[i, 0] = (v[i, 0] / max_abs) / nrm
+    end
+    return ResultMatrix { ok = 1, value = out, err = 0 }
+end
+
+fn power_iteration(A: matrix, n: i32, iters: i32) -> ResultMatrix begin
+    # Dominant eigenvector estimate for n×n matrix A.
+    # Start v = normalize(ones(n,1)); repeat v = normalize(matmul(A, v)).
+    # iters = 0 returns that normalized start vector (`for` is exclusive).
+    # n = 0 is an empty start vector, so normalize_col returns MATH_EDOMAIN
+    # (previously, iters = 0 returned an empty ok matrix).
+    # If A·v becomes the zero vector, returns normalize_col's MATH_EDOMAIN.
+    let v0 = normalize_col(ones(n, 1), n)
+    if v0.ok == 0 do return v0
+    # Annotate: flowc otherwise infers i64 for a matrix struct field (#31).
+    let v: matrix = v0.value
+    for t = 0 to iters begin
+        let r = normalize_col(matmul(A, v), n)
+        if r.ok == 0 do return r
+        v = r.value
+    end
+    return ResultMatrix { ok = 1, value = v, err = 0 }
+end
+
+# PageRank-lite: same iteration on a column-stochastic matrix
+# (columns sum to 1). Alias of power_iteration for readability.
+fn pagerank_lite(M: matrix, n: i32, iters: i32) -> ResultMatrix begin
+    return power_iteration(M, n, iters)
+end

@@ -1,0 +1,27 @@
+# libm builtins (issue #47): transcendental values checked with a tolerance.
+fn near(x: f64, ref: f64) -> bool begin
+    return fabs(x - ref) < 1.0e-15
+end
+fn main() -> i64 begin
+    let pi = 3.141592653589793
+    print(near(atan2(0.0, -1.0), pi))
+    print(near(atan2(1.0, 1.0) * 4.0, pi))
+    print(near(atan2(1.0, 0.0), pi / 2.0))
+    print(near(atan2(-1.0, 0.0), 0.0 - pi / 2.0))
+    print(near(sin(pi / 6.0), 0.5))
+    print(near(cos(pi / 3.0), 0.5))
+    print(near(tan(pi / 4.0), 1.0))
+    print(near(asin(1.0), pi / 2.0))
+    print(near(acos(-1.0), pi))
+    print(near(atan(1.0), pi / 4.0))
+    print(near(exp(1.0), 2.718281828459045))
+    print(near(log(2.718281828459045), 1.0))
+    print(near(log10(1000.0), 3.0))
+    print(near(log2(1024.0), 10.0))
+    print(near(sinh(1.0), 1.1752011936438014))
+    print(near(cosh(1.0), 1.5430806348152437))
+    print(near(tanh(1.0), 0.7615941559557649))
+    print(near(cbrt(27.0), 3.0))
+    print(near(sin(0.5) * sin(0.5) + cos(0.5) * cos(0.5), 1.0))
+    return 0
+end

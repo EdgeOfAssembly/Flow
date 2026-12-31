@@ -1,0 +1,9 @@
+// sec:membership: range compare uses the operand type also for fields and indexing.
+type Box = struct { v: u64 }
+fn main() -> i64 begin
+    let b = Box { v = 0xffffffffffffffff }
+    print(b.v in [1 ... 0xffffffffffffffff])
+    let xs: list[u64] = [0xffffffffffffffff]
+    print(xs[0] in [1 ... 0xffffffffffffffff])
+    return 0
+end

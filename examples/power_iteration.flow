@@ -1,0 +1,19 @@
+# Dominant eigenvector via power iteration (algos.flow)
+import "algos.flow"
+
+fn demo() begin
+    # Symmetric 2x2: dominant eigenpair is lambda=3, v=[1,1]/sqrt(2)
+    let A = matrix[
+        [2.0, 1.0],
+        [1.0, 2.0]
+    ]
+    let r = power_iteration(A, 2, 20)
+    if r.ok == 0 begin
+        print("power_iteration failed")
+        return 1
+    end
+    let v: matrix = r.value
+    print(v[0, 0])
+    print(v[1, 0])
+    return 0
+end

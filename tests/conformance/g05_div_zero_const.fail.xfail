@@ -1,0 +1,1 @@
+constant 10 / 0 is still accepted at compile time (debug run traps via FLOW_DIV, not a compile error)

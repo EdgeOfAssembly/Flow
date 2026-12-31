@@ -1,0 +1,10 @@
+# A foreign parameter whose type is a top-level fn alias is a fn
+# parameter, not a list/struct holding fn values.
+type F = fn(i64) -> i64
+fn c_cb(f: F) -> void
+fn c_later(f: G) -> void
+type G = fn(i64) -> i64
+fn main() -> i64 begin
+    print(1)
+    return 0
+end

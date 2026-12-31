@@ -1,0 +1,12 @@
+# The backtrace of a trap inside a closure labels each parameter with its real type (u64, not i64).
+fn mu() begin
+    let k: u64 = 5
+    return |x: u64| k - x
+end
+fn main() -> i64 begin
+    let h = mu()
+    let z: u64 = 6
+    print(h(1))
+    print(h(z))
+    return 0
+end

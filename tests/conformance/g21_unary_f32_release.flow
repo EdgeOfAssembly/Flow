@@ -1,0 +1,16 @@
+# Spec 03: unary minus preserves f32 (issue #46).
+type Pt = struct { x: f64, y: f32 }
+fn negf(v: f32) -> f32 = -v
+fn main() -> i64 begin
+    let b: f32 = 1.5
+    let g = -b
+    let h = -(-b)
+    let p = Pt { x = 1.0, y = 2.5 }
+    let k = -p.y
+    let m = negf(b)
+    print(g)
+    print(h)
+    print(k)
+    print(m)
+    return 0
+end

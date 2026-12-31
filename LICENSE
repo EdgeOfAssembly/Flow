@@ -1,0 +1,64 @@
+Flow Dual License
+=================
+
+Copyright (c) 2026 EdgeOfAssembly
+Contact: haxbox2000@gmail.com
+
+This license covers the Flow language specification, the standard library,
+examples and tests in this repository, and the flowc compiler binary
+(together, "Flow").
+
+You may use Flow under either of the two licenses below.
+
+1. Free license
+---------------
+
+Everyone may use Flow free of charge, for any purpose, including commercial
+and proprietary work.
+
+You may:
+  a. write, compile, run and distribute programs in the Flow language;
+  b. use the flowc compiler binary and redistribute unmodified copies of it
+     together with this license;
+  c. copy, modify and redistribute the specification, standard library,
+     examples and tests, provided this copyright notice and license stay
+     with them.
+
+Programs you write in Flow are yours. You may license them however you like.
+Any standard library or runtime code that flowc includes in a compiled
+program may be distributed as part of that program under your own terms.
+
+The free license does not allow you to:
+  a. sell, rent or sublicense flowc itself, or bundle it into a paid
+     product as a component of that product;
+  b. publish a modified version of flowc, or a compiler derived from it,
+     without written permission from EdgeOfAssembly.
+
+Nothing in this license restricts your rights under the GNU Lesser General
+Public License for the TinyCC library included in flowc, including
+modifying flowc for your own use and reverse engineering to debug such
+modifications.
+
+2. Commercial license
+---------------------
+
+A commercial license can be purchased from EdgeOfAssembly by companies or anyone who wants
+additional terms beyond the free license, such as redistributing flowc inside a paid
+product, modifying it, or acquiring rights to Flow.
+
+To arrange a commercial license, contact EdgeOfAssembly at
+haxbox2000@gmail.com.
+
+3. Third-party components
+-------------------------
+
+flowc includes TinyCC, which remains under the GNU Lesser General Public
+License version 2.1 or later. See COPYING.TinyCC in the flowc release.
+This license does not change the terms of any third-party component.
+
+4. No warranty
+--------------
+
+Flow is provided "as is", without warranty of any kind, express or implied.
+In no event shall EdgeOfAssembly be liable for any claim, damages or other
+liability arising from the use of Flow.

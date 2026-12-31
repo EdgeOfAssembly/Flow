@@ -1,0 +1,21 @@
+# Regression test for #52:
+# - quicksort and binary_search in stdlib.flow must not print DEBUG lines to stdout
+# - import "stdlib.flow" provides sort_i64 (re-exported from generic_list.flow)
+import "stdlib.flow"
+
+fn main() -> i64 begin
+    let xs: list[i64] = [5, 1, 4, 2, 3]
+    let qs = quicksort(xs)
+    print("" + qs[0])
+    print("" + qs[4])
+
+    let idx = binary_search(qs, 4)
+    let miss = binary_search(qs, 99)
+    print("" + idx)
+    print("" + miss)
+
+    let ss = sort_i64([9, 3, 7, 1, 5])
+    print("" + ss[0])
+    print("" + ss[4])
+    return 0
+end

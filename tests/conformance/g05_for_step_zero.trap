@@ -1,0 +1,1 @@
+^flow: for-loop step cannot be zero at .*g05_for_step_zero\.flow:7:[0-9]+$

@@ -1,0 +1,6 @@
+type A = matrix[3, 2]
+let g: A
+fn main() -> i64 begin
+    print(1)
+    return 0
+end

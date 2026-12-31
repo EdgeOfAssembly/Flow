@@ -1,0 +1,7 @@
+# #97: a generic type parameter whose name starts with the reserved prefix flow_ is a compile error
+fn id[flow_T](x: flow_T) -> flow_T begin
+    return x
+end
+fn main() -> i64 begin
+    return id(1)
+end

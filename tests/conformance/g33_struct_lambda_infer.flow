@@ -1,0 +1,18 @@
+# #140: an unannotated lambda parameter called with a struct takes that struct type.
+type P = struct { x: i64, y: i64 }
+type Q = struct { p: P, k: i64 }
+fn main() -> i64 begin
+    let a = P { x = 1, y = 2 }
+    let f = |p| p
+    let b = f(a)
+    print(b.y)
+    let g = |p, k: i64| P { x = p.x + k, y = p.y }
+    let c = g(b, 10)
+    print(c.x)
+    let h = |q| q.p.y + q.k
+    print(h(Q { p = P { x = 0, y = 4 }, k = 5 }))
+    print(f(c).x)
+    let d = f(f(a))
+    print(d.x)
+    return 0
+end

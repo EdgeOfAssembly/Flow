@@ -1,0 +1,10 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# issue #58: a lambda returning a capturing lambda as a map callback builds
+# a list of closures.
+fn main() -> i64 begin
+    let xs = [1, 2, 3]
+    let fs: list[fn(i64) -> i64] = map(xs, |n| |x| x + n)
+    print(fs[0](10))
+    print(fs[2](10))
+    return 0
+end

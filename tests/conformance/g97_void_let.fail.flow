@@ -1,0 +1,8 @@
+fn say(x: i64) -> void begin
+    print(x)
+end
+fn main() -> i64 begin
+    let r = say(1)
+    print(r)
+    return 0
+end

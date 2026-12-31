@@ -1,0 +1,1 @@
+cannot pass a capturing lambda to a function that does not take a fn-typed parameter

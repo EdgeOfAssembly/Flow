@@ -1,0 +1,8 @@
+# PR #22 follow-up: exclusive `a..b step s` matches `a to b step s`.
+# Exact sequences, not sums.
+fn main() -> i64 begin
+    for i in 1..10 step 3 do print(i)
+    for i in 5..0 step -1 do print(i)
+    for i in 9223372036854775800..9223372036854775806 step 2 do print(i % 1000)
+    return 0
+end

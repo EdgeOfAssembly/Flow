@@ -1,0 +1,14 @@
+# (plain lists are not freed by the runtime, so unlike the other g37 tests this one is not LSan-clean.)
+# #130: map/filter hand the element type to an unannotated lambda parameter (f64 elements stay f64).
+fn main() -> i64 begin
+    let xs = [1.5, 2.5]
+    let ms = map(xs, |v| v * 2)
+    print(ms[0])
+    print(ms[1])
+    let ys = [1, 2, 3, 4]
+    let fl = filter(ys, |v| v > 2)
+    print(len(fl))
+    let ss = map(ys, |v| v * 10)
+    print(ss[3])
+    return 0
+end

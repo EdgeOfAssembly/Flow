@@ -1,0 +1,1 @@
+captures 'b\.v' \(a str\) under memory strategy "stack"

@@ -1,0 +1,32 @@
+# network_endian_demo.flow — runnable htons/ntohs/htonl demo
+#
+# On little-endian hosts (x86/ARM):
+#   htons(0x1234)     → 0x3412 = 13330
+#   ntohs(0x3412)     → 0x1234 = 4660
+#   htonl(0x12345678) → 0x78563412 = 2018915346
+#
+# Import is optional (helpers are also builtins); shown for documentation.
+
+import "network.flow"
+
+fn demo() begin
+    let port_host: i64 = 0x1234
+    let port_net: i64 = htons(port_host)
+    let port_back: i64 = ntohs(port_net)
+
+    print(port_net)      # expect 13330 on LE
+    print(port_back)     # expect 4660
+
+    let addr_host: i64 = 0x12345678
+    let addr_net: i64 = htonl(addr_host)
+    let addr_back: i64 = ntohl(addr_net)
+
+    print(addr_net)      # expect 2018915346 on LE
+    print(addr_back)     # expect 305419896 (0x12345678)
+
+    # Explicit to_be / from_be aliases
+    print(to_be16(0x1234))
+    print(from_be16(to_be16(0xABCD)))
+
+    return 0
+end

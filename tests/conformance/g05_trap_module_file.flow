@@ -1,0 +1,7 @@
+# Safe-runtime 3b (Arch): a trap inside an imported module names that module's file
+import "modules/g05_narrow_mod.flow"
+fn main() -> i64 begin
+    print(to_u8(7))
+    print(to_u8(300))
+    return 0
+end

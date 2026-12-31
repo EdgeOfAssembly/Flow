@@ -1,0 +1,19 @@
+# Audit G3, spec 06 sec:when-detail: when is compile-time; DEBUG true by default
+when DEBUG begin
+    fn dbg_only_helper() -> i64 begin
+        return 42000
+    end
+end
+fn main() -> i64 begin
+    when DEBUG begin
+        print(dbg_only_helper())
+    end
+    when RELEASE begin
+        print(7)
+    end
+    when not DEBUG begin
+        print(9)
+    end
+    print(1)
+    return 0
+end

@@ -1,0 +1,8 @@
+type E = enum { A, B }
+fn a(e: E) begin
+    match e begin
+    case A: return 18446744073709551615u
+    case B: return -1
+    end
+end
+fn main() -> i64 begin print(a(E.A)) return 0 end

@@ -1,0 +1,7 @@
+# An f64 argument for an f32 parameter needs cast[f32](x).
+fn half(a: f32) -> f32 = a / 2.0
+fn main() -> i64 begin
+    let w = 3.0 * 1.5
+    print(half(w))
+    return 0
+end

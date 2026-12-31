@@ -1,0 +1,2 @@
+^flow: integer overflow in u64: 5 - 6 at .*g33_trap_u64_closure_label\.flow:4:[0-9]+$
+\$lambda\(x:u64 = 6\)

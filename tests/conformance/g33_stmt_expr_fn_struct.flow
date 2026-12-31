@@ -1,0 +1,25 @@
+# Statement-expression blocks (alias macro bodies) that yield a fn or a struct keep that type.
+alias val_fn = |k| begin
+    let g = |x: i64| x + k
+    let h = |x: i64| x * k
+    let t = h(2)
+    print(t)
+    g
+end
+type S = struct { f: fn(i64) -> i64 }
+alias val_s = |k| begin
+    let q = k + 1
+    S { f = |x: i64| x + q }
+end
+fn main() -> i64 begin
+    let h = val_fn(4)
+    print(h(1))
+    print(val_fn(2)(3))
+    let xs = [val_fn(1)]
+    print(xs[0](5))
+    let s = S { f = val_fn(10) }
+    print(s.f(1))
+    let u = val_s(3)
+    print(u.f(1))
+    return 0
+end

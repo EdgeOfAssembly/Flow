@@ -1,0 +1,32 @@
+# Unannotated fns (tail expression, explicit return, expression body) and block lambdas
+# return f32 as C float: adding 1.0 to the result stays f32 (16777216.0, not 16777217.0).
+fn fa() begin
+    let a: f32 = 16777216.0
+    a + 1.0
+end
+fn fb() begin
+    let a: f32 = 16777216.0
+    return a + 1.0
+end
+fn fe() = 16777216.0f + 1.0
+fn fc(x: f32) begin
+    if x > 0.0 begin
+        return x + 1.0
+    end
+    x * 2.0
+end
+fn main() -> i64 begin
+    print(fa() + 1.0)
+    print(fb() + 1.0)
+    print(fe() + 1.0)
+    print(fc(16777216.0) + 1.0)
+    let l = |x: f32| begin x + 1.0 end
+    print(l(16777216.0) + 1.0)
+    let m = |x: f32| begin return x + 1.0 end
+    print(m(16777216.0) + 1.0)
+    let e = |x: f32| x + 1.0
+    print(e(16777216.0) + 1.0)
+    let r = fa()
+    print(r + 1.0)
+    return 0
+end

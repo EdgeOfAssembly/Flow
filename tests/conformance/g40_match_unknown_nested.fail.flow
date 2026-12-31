@@ -1,0 +1,16 @@
+# #53: an unknown variant in a nested match, whose scrutinee is an arm bind of enum type.
+type Inner = enum { F(f64), Z }
+type Outer = enum { Wrap(Inner), Nil }
+fn main() -> i64 begin
+    let o = Outer.Wrap(Inner.Z)
+    match o begin
+        case Wrap(i): begin
+            match i begin
+                case F(v): print(v)
+                case Q: print_str("q")
+            end
+        end
+        case Nil: print_str("nil")
+    end
+    return 0
+end

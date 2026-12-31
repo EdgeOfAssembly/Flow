@@ -1,0 +1,91 @@
+# #50: matrix-scalar * and / (M * s, s * M, M / s) and element-wise matrix + and -.
+# Every result is a fresh matrix; operands are evaluated once and never modified.
+let mcalls: i64 = 0
+let scalls: i64 = 0
+fn mk() -> matrix begin
+    mcalls = mcalls + 1
+    return matrix[[1.0, 2.0], [3.0, 4.0]]
+end
+fn sc() -> f64 begin
+    scalls = scalls + 1
+    return 2.0
+end
+fn scaled(M: matrix, k: f64) -> matrix begin
+    return k * M
+end
+fn half(M: matrix) -> matrix begin
+    return M / 2
+end
+fn show(M: matrix) begin
+    for i = 0 to M.rows begin
+        for j = 0 to M.cols begin
+            print(M[i, j])
+        end
+    end
+end
+type Holder = struct { m: matrix }
+fn main() -> i64 begin
+    let A: matrix = matrix[[1.0, 2.0], [3.0, 4.0]]
+    let B: matrix = matrix[[10.0, 20.0], [30.0, 40.0]]
+    show(A * 2.0)
+    show(2.0 * A)
+    show(A / 4.0)
+    let n: i64 = 3
+    show(A * n)
+    show(n * A)
+    show(A / 2)
+    let f: f32 = 0.5f
+    show(A * f)
+    show(f * A)
+    show(A / f)
+    show((2.0 * A + B) / 4.0)
+    show(B - A)
+    show(A * -1.0)
+    show(A * 0.0)
+    show(A * 0)
+    show((A * 3.0) / 0.5)
+    # original A unchanged
+    show(A)
+    # single evaluation of both operands
+    let C = mk() * sc()
+    print(mcalls)
+    print(scalls)
+    let D = sc() * mk()
+    print(mcalls)
+    print(scalls)
+    let E = mk() / sc()
+    print(mcalls)
+    print(scalls)
+    show(C)
+    show(D)
+    show(E)
+    # results returned from functions
+    show(scaled(A, 10.0))
+    show(half(A))
+    # indexing and shape of results, column vector
+    let R = A * 2.0
+    print(R[1, 0])
+    print(R.rows)
+    print(R.cols)
+    let q = (3.0 * A)[1]
+    print(q[0, 0])
+    print(q[0, 1])
+    let v: matrix = matrix[[3.0], [4.0]]
+    show(v / 5.0)
+    # struct field holding a matrix
+    let h = Holder { m = A }
+    show(h.m * 2.0)
+    show(2.0 * h.m)
+    show(h.m / 2.0)
+    # temporaries in borrowing positions and chains
+    print(matrix_get(A * 2.0, 0, 1))
+    print(matrix_rows(2.0 * A + B))
+    show(transpose(A * 2.0))
+    show(matmul(A * 2.0, B / 10.0))
+    # reassignment with a scaled result
+    let W = A
+    W = W * 2.0
+    show(W)
+    show(A)
+    return 0
+end

@@ -1,0 +1,82 @@
+# A fn returned through a chain of calls keeps its full signature: `return mk1()`, let chains,
+# any depth, callee defined after the caller, f32/f64/u64/i32/i8, direct call, list element,
+# a fn passed through (`pass(f)`), and a call through a typed fn parameter.
+fn mk3() begin
+    let w = mk2()
+    return w
+end
+fn mk2() begin
+    return mk1()
+end
+fn mk1() begin
+    let k = 0.25f
+    return |x: f32| x * k
+end
+fn mkd() begin
+    let k: f64 = 0.125
+    return |x: f64| x * k
+end
+fn mkd2() begin
+    return mkd()
+end
+fn mku() begin
+    let k: u64 = 18446744073709551615
+    return |x: u64| k - x
+end
+fn mku2() begin
+    return mku()
+end
+fn mki() begin
+    return |x: i32| x - 2147483647
+end
+fn mki2() begin
+    let q = mki()
+    return q
+end
+fn mk8() begin
+    return |x: i8| x
+end
+fn mk8b() begin
+    return mk8()
+end
+fn mkh() begin
+    return |a: i8| |b: u64| b + 1
+end
+fn mkh2() begin
+    return mkh()
+end
+fn pass(f) begin
+    return f
+end
+fn ap(f: fn(f32) -> f32, x: f32) begin
+    return f(x)
+end
+fn main() -> i64 begin
+    let a = mk3()
+    print(a(1.0f))
+    print(mk3()(2.0f))
+    let l = [mk3()]
+    print(l[0](4.0f))
+    let d = mkd2()
+    print(d(1.0))
+    print(mkd2()(2.0))
+    let u = mku2()
+    print(u(1))
+    print(mku2()(2))
+    let i = mki2()
+    print(i(-1))
+    print(mki2()(0))
+    let b = mk8b()
+    print(b(-128))
+    let h2 = mkh2()(1)
+    print(h2(18446744073709551614))
+    let p = pass(mk3())
+    print(p(1.0f))
+    print(pass(mk3())(2.0f))
+    print(ap(mk3(), 2.0f))
+    let cap = |y: f32| a(y) + 1.0f
+    print(cap(2.0f))
+    let cu = |y: u64| u(y)
+    print(cu(3))
+    return 0
+end

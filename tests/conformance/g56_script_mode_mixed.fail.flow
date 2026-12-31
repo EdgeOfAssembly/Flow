@@ -1,0 +1,8 @@
+# Issue #92: mixing fn main with top-level executable statements is a compile error.
+let x = 10
+print(x)
+
+fn main() -> i64 begin
+    print(x)
+    return 0
+end

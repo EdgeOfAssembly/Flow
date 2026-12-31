@@ -1,0 +1,13 @@
+# issue #62 / spec 03 sec:lambdas: captures are read-only, including struct
+# fields.  `p.x = n` writes through a captured variable and is rejected.
+type Point = struct { x: i64, y: i64 }
+
+fn main() -> i64 begin
+    let p = Point { x = 0, y = 0 }
+    let setx = |n| begin
+        p.x = n
+        0
+    end
+    print(setx(1))
+    return 0
+end

@@ -1,0 +1,11 @@
+# issue #58 step 1 / spec 03 sec:lambdas: a function may return a
+# non-capturing lambda as a plain fn pointer, then the caller may call it.
+fn make_adder() -> fn(i64) -> i64 begin
+    return |x| x + 3
+end
+
+fn main() -> i64 begin
+    let add3 = make_adder()
+    print(add3(10))
+    return 0
+end

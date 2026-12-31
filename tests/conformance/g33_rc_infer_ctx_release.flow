@@ -1,0 +1,47 @@
+// #119 S2 (PR #162 review): inferred lists of lists through return, call arguments (borrowed), a struct field and for-each.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+type Box = struct { items: list[list[i64]] }
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn first(xs: list[list[i64]]) -> list[i64] begin
+    return xs[0]
+end
+fn build() -> list[list[i64]] begin
+    let t = [mk(1), mk(2)]
+    return t
+end
+fn pick(n: i64) -> list[i64] begin
+    let t = [mk(n), mk(n + 1)]
+    let r = t[1]
+    return r
+end
+fn take(xs: list[list[i64]]) -> i64 begin
+    let c = xs[0]
+    xs[0] = [0, 0]
+    return c[0]
+end
+fn main() -> i64 begin
+    let ll = [[1, 2], [3, 4]]
+    let f = first(ll)
+    ll[0] = [9, 9]
+    print(f[0])
+    let g = build()
+    let h = g[0]
+    g[0] = [5]
+    print(h[1])
+    print(pick(10)[1])
+    let bx = Box { items = [[1, 2], [3]] }
+    let it = bx.items[0]
+    bx.items[0] = [4]
+    print(it[1])
+    print(take(ll))
+    let acc = 0
+    for r in ll begin
+        let rr = r
+        ll[0] = [100]
+        acc = acc + rr[0]
+    end
+    print(acc)
+    return 0
+end

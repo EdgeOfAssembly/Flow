@@ -1,0 +1,8 @@
+# S1: float literals may use _ and ' separators; they are stripped in the emitted C
+
+fn main() -> i64 begin
+    print(1_000.5)
+    print(1e1_0)
+    print(1'000.5)
+    return 0
+end

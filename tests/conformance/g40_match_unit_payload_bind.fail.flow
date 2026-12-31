@@ -1,0 +1,11 @@
+# #53: binding a payload of a unit variant is a Flow compile error (it used to emit C that
+# neither gcc nor tcc compiles).
+type N = enum { F(f64), Z }
+fn main() -> i64 begin
+    let n = N.Z
+    match n begin
+        case Z(x): print(x)
+        case F(v): print(v)
+    end
+    return 0
+end

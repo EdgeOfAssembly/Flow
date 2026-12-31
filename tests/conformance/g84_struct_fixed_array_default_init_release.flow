@@ -1,0 +1,29 @@
+# Default-initialized structs, including aliases, nested structs and structs
+# with fixed-array fields, are zero-initialized with a braced initializer.
+type S = struct { a: i64[3], b: i64 }
+type T = S
+type U = struct { s: S, x: i64 }
+type P = struct { x: i64, y: f64 }
+fn mk() -> S begin
+    let s: S
+    return s
+end
+fn main() -> i64 begin
+    let s: S
+    let t: T
+    let u: U
+    let p: P
+    let r: S = mk()
+    let xs: S[2]
+    print(s.a[0])
+    print(s.a[2])
+    print(s.b)
+    print(t.a[1])
+    print(u.s.a[1])
+    print(u.x)
+    print(p.x)
+    print(p.y)
+    print(r.b)
+    print(xs[1].a[2])
+    return 0
+end

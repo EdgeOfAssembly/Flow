@@ -1,0 +1,25 @@
+# #107: the outer list of a list[list[fn]] owns its inner lists: the inner lists
+# are retained when stored (so a returned or reused row stays valid) and released
+# when the slot is overwritten or the outer list is dropped (LSan-clean).
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn rows() -> list[list[fn(i64) -> i64]] begin
+    let a: list[fn(i64) -> i64] = [scaler(2)]
+    let b: list[fn(i64) -> i64] = [scaler(3)]
+    let o: list[list[fn(i64) -> i64]] = [a, b]
+    return o
+end
+fn main() -> i64 begin
+    let outer: list[list[fn(i64) -> i64]] = [[scaler(2), scaler(3)], [scaler(4)]]
+    print(outer[0][1](5))
+    print(outer[1][0](5))
+    let row: list[fn(i64) -> i64] = [scaler(5)]
+    outer[0] = row
+    print(outer[0][0](2))
+    print(row[0](3))
+    let r = rows()
+    print(r[0][0](5))
+    print(r[1][0](5))
+    return 0
+end

@@ -1,0 +1,11 @@
+# issue #89: the same parenthesized capturing lambda as an expression
+# (already accepted before the statement-form fix; kept as a regression).
+fn keep(f: fn(i64) -> i64) -> i64 begin
+    return f(10)
+end
+
+fn main() -> i64 begin
+    let n = 3
+    print((|x| x + n) |> keep)
+    return 0
+end

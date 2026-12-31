@@ -1,0 +1,35 @@
+# #91: u64 elements keep their width and sign (max is not -1): call result, named list,
+# struct field, fn parameter, for-in and a nested list.  Values are checked with % and ==
+# because print() of a number goes through double.
+type B = struct { u: list[u64] }
+fn big() -> list[u64] begin
+    return [18446744073709551615, 5]
+end
+fn grid() -> list[list[u64]] begin
+    return [[18446744073709551615], [7]]
+end
+fn low3(xs: list[u64]) -> u64 begin
+    let a = xs[0]
+    return a % 1000
+end
+fn main() -> i64 begin
+    let b = big()[0]
+    print(b % 1000)
+    print(b == 18446744073709551615)
+    print(b / 2 == 9223372036854775807)
+    let xs: list[u64] = [18446744073709551615, 5]
+    let c = xs[0]
+    print(c % 1000)
+    let t = B { u = [18446744073709551615] }
+    let d = t.u[0]
+    print(d % 1000)
+    print(low3(t.u))
+    for x in big() begin
+        print(x % 1000)
+    end
+    let e = grid()[0][0]
+    print(e % 1000)
+    print(grid()[1][0] % 1000)
+    print(xs[0] % 1000)
+    return 0
+end

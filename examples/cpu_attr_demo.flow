@@ -1,0 +1,17 @@
+# Demo F-077: @cpu multi-version with cpu_has
+fn greet() -> i64 begin
+    print_str("path=default")
+    return 0
+end
+
+@cpu("avx2")
+fn greet() -> i64 begin
+    print_str("path=avx2")
+    return 0
+end
+
+fn main() -> i64 begin
+    print(cpu_has("avx2"))
+    greet()
+    return 0
+end

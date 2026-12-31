@@ -1,0 +1,45 @@
+# A list literal flowing into a declared list[f64]/list[f32] converts integer elements.
+type LF = list[f64]
+type LF2 = LF
+type S = struct { xs: list[f64], n: list[list[f64]] }
+fn takes(xs: list[f64]) -> f64 begin
+    return xs[0] + xs[1]
+end
+fn ret() -> LF begin
+    return [1, 2]
+end
+fn main() -> i64 begin
+    let xs: list[f64] = [1, 2]
+    print(xs[0])
+    print(xs[1])
+    let n: i64 = 4
+    let v: list[f64] = [n, n]
+    print(v[0])
+    let m: list[f64] = [1, 2.5]
+    print(m[0])
+    print(m[1])
+    let a: LF2 = [3, 4]
+    print(a[1])
+    print(ret()[1])
+    print(takes([1, 2]))
+    let s = S { xs = [5, 6], n = [[7], [8]] }
+    print(s.xs[0])
+    print(s.n[1][0])
+    s.xs = [9]
+    print(s.xs[0])
+    xs = [9, 10]
+    print(xs[1])
+    let nn: list[list[f64]] = [[1], [2.5]]
+    print(nn[0][0])
+    print(nn[1][0])
+    nn[0] = [3, 4]
+    print(nn[0][1])
+    let g: list[f64] = ([1, 2])
+    print(g[0])
+    let h: list[f32] = [1, 2.5]
+    print(h[0])
+    print(h[1])
+    let ys: list[f64] = [1, 2] + [3]
+    print(ys[2])
+    return 0
+end

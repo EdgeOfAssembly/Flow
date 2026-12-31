@@ -1,0 +1,9 @@
+# Unary minus of a non-zero unsigned value underflows: DEBUG traps (spec 05).
+fn id(x: u8) -> u8 begin
+    return x
+end
+fn main() -> i64 begin
+    print(1)
+    print(-id(5))
+    return 0
+end

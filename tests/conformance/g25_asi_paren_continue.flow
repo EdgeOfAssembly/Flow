@@ -1,0 +1,9 @@
+# issue #89: inside '(', do not insert ';'. End the line with an operator
+# to continue; a later line may start with '('.
+fn main() -> i64 begin
+    let r = (1 +
+        2 +
+        (3))
+    print(r)
+    return 0
+end

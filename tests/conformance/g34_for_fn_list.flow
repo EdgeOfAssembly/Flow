@@ -1,0 +1,25 @@
+# #115: `for f in fs` over a list[fn] binds f as a callable fn value (named
+# lists, fn-list fields and lists returned by a call).
+type Bag = struct { fs: list[fn(i64) -> i64] }
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn build() -> list[fn(i64) -> i64] begin
+    return [scaler(4), scaler(5)]
+end
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> i64] = [scaler(2), scaler(3)]
+    let t: i64 = 0
+    for f in fs begin
+        t = t + f(5)
+    end
+    print(t)
+    let b: Bag = Bag { fs = [scaler(2), scaler(3)] }
+    for f in b.fs begin
+        print(f(2))
+    end
+    for f in build() begin
+        print(f(2))
+    end
+    return 0
+end

@@ -1,0 +1,14 @@
+# #58: under memory strategy "stack" a captured list would dangle once the
+# closure outlives its frame: rejected at compile time.
+let MEMORY_STRATEGY: str = "stack"
+
+fn mk_list(n: i64) -> fn(i64) -> i64 begin
+    let xs: list[i64] = [n, n + 1, n + 2]
+    return |i| xs[i]
+end
+
+fn main() -> i64 begin
+    let l = mk_list(10)
+    print(l(2))
+    return 0
+end

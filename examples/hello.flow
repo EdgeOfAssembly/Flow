@@ -1,0 +1,17 @@
+# hello.flow — basic print, let, fn, and comments
+
+# A simple function that returns a greeting string
+fn greet(name: str) -> str = "Hello, " + name + "!"
+
+# Expression-bodied function
+fn square(x: i64) -> i64 = x * x
+
+# Block-bodied function with a return statement
+fn main() begin
+    let message: str = greet("Flow")
+    print_str(message)                 # prints "Hello, Flow!"
+
+    let n: i64 = square(7)
+    print_str("7 squared is")            # str and numeric are separate prints in v1.0
+    print(n)
+end

@@ -1,0 +1,16 @@
+# Issue #67: x |> builtin(args) is builtin(x, args), including str_split.
+fn inc(n: i64) -> i64 begin
+    return n + 1
+end
+fn main() -> i64 begin
+    let parts = "a b c" |> str_split(" ")
+    print(len(parts))
+    print(parts[0])
+    print(parts[1])
+    print(parts[2])
+    let up = "Hi" |> str_upper
+    print(up)
+    let n = 41 |> inc
+    print(n)
+    return 0
+end

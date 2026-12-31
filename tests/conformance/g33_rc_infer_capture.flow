@@ -1,0 +1,19 @@
+// #119 S2 (PR #162 review): a lambda capturing an inferred list of lists reads elements; the slots are overwritten outside.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn main() -> i64 begin
+    let ll = [mk(1), mk(2)]
+    let f = |i: i64| begin
+        let e = ll[i]
+        return e[0] + ll[1][1]
+    end
+    let x = ll[0]
+    print(f(0))
+    ll[0] = mk(40)
+    ll[1] = x
+    print(f(0))
+    print(x[0])
+    return 0
+end

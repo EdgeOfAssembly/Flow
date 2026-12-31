@@ -1,0 +1,5 @@
+# #97: a struct/enum type whose name starts with the reserved prefix flow_ is a compile error
+type flow_T = struct { x: i64 }
+fn main() -> i64 begin
+    return 0
+end

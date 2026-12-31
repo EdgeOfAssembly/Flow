@@ -1,0 +1,17 @@
+# Recursive fn aliases used with ordinary fn values still compile, and an
+# aliased scalar parameter still selects the printer.
+type R = fn(R) -> i64
+type I = i32
+type P = fn(I) -> void
+
+fn f(r: R) -> i64 begin
+    return 1
+end
+
+fn main() -> i64 begin
+    let g: R = f
+    print(g(f))
+    let p: P = print
+    p(7)
+    return 0
+end

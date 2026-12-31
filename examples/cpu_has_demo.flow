@@ -1,0 +1,21 @@
+# Demo: pick a path from cpu_has (F-076)
+fn main() -> i64 begin
+    print_str("sse2=")
+    print(cpu_has("sse2"))
+    print_str("avx=")
+    print(cpu_has("avx"))
+    print_str("avx2=")
+    print(cpu_has("avx2"))
+    print_str("avx512f=")
+    print(cpu_has("avx512f"))
+    if cpu_has("avx2") != 0 begin
+        print_str("path=avx2")
+    end else begin
+        if cpu_has("sse4.2") != 0 begin
+            print_str("path=sse4.2")
+        end else begin
+            print_str("path=scalar")
+        end
+    end
+    return 0
+end

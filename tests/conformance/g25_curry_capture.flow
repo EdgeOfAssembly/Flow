@@ -1,0 +1,7 @@
+# #58 step 2: was a step-1 escape error; heap closures (refcounted env) make it legal.
+# Now legal: a lambda returning a capturing inner lambda (`|n| |x| x + n`).
+fn main() -> i64 begin
+    let add = |n| |x| x + n
+    print(add(3)(10))
+    return 0
+end

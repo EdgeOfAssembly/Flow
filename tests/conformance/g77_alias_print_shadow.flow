@@ -1,0 +1,12 @@
+# A function-local type alias shadows a global alias of the same name
+# when print is used as a value.
+type I = i64
+type P = fn(i64) -> void
+fn main() -> i64 begin
+    type I = f64
+    let p: fn(I) -> void = print
+    p(1.5)
+    let v: I = 1.5
+    print(v)
+    return 0
+end

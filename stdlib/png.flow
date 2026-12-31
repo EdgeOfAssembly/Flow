@@ -1,0 +1,5 @@
+# First-class PNG (F-061) — CHW f32 0..1, same as PPM.
+# Builtins (also global without import):
+#   tensor_from_png(path) -> tensor
+#   tensor_to_png(t, path) -> i64
+#   tensor_from_image / tensor_to_image sniff PNG vs PPM

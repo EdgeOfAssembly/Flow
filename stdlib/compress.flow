@@ -1,0 +1,11 @@
+# compress.flow — zlib compress/decompress (F-068)
+# Builtins always available; needs -lz at link.
+#
+# compress(data) -> bytes handle (zlib wrapper format)
+# decompress(data, max_out) -> bytes handle (max_out = dest capacity)
+
+fn compress(data: rawptr) -> rawptr
+    # zlib compress2 default level; NULL on fail.
+
+fn decompress(data: rawptr, max_out: i64) -> rawptr
+    # zlib uncompress into buffer of size max_out; NULL on fail.

@@ -1,0 +1,11 @@
+# algos.flow collatz_steps: known values (guard for the n < 1 and overflow fixes)
+import "algos.flow"
+fn main() -> i64 begin
+    print(collatz_steps(1).value)
+    print(collatz_steps(2).value)
+    print(collatz_steps(6).value)
+    print(collatz_steps(27).value)
+    print(collatz_steps(97).value)
+    print(collatz_steps(27).ok)
+    return 0
+end

@@ -1,0 +1,7 @@
+# iterative Fibonacci via algos.flow
+import "algos.flow"
+
+fn demo() begin
+    print(fibonacci(10))
+    return 0
+end

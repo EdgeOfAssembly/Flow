@@ -1,0 +1,118 @@
+# #122: empty `[]` literals for list[list[fn]], list[list[i64]], list[list[str]],
+# list[StructWithFn], and nested list[list[list[fn]]] receive elem_drop/elem_retain
+# hooks in let, assignment, return, struct field, enum payload, call arg, and
+# index-assign positions, so pushing/concatenating/overwriting existing inner
+# lists retains and releases cleanly with 0 leaks / 0 UAF / 0 double-free.
+
+type Op = struct {
+    f: fn(i64) -> i64
+}
+
+type Holder = struct {
+    items: list[list[fn(i64) -> i64]]
+}
+
+type Box = enum {
+    Empty,
+    Rows(list[list[fn(i64) -> i64]])
+}
+
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x| x + k
+end
+
+fn mk_empty_fn() -> list[list[fn(i64) -> i64]] begin
+    return []
+end
+
+fn mk_empty_i64() -> list[list[i64]] begin
+    return []
+end
+
+fn mk_empty_ops() -> list[Op] begin
+    return []
+end
+
+fn append_row(xs: list[list[fn(i64) -> i64]], r: list[fn(i64) -> i64]) -> list[list[fn(i64) -> i64]] begin
+    return xs + [r]
+end
+
+fn main() -> i64 begin
+    # 1. list[list[fn]] built from [] in let, return, call arg, struct field, enum payload, reassign
+    let r1: list[fn(i64) -> i64] = [mk(10), mk(20)]
+    let r2: list[fn(i64) -> i64] = [mk(30)]
+    let acc: list[list[fn(i64) -> i64]] = []
+    acc = acc + [r1]
+    acc = acc + [r1]
+    acc = acc + [r2]
+    acc[0] = acc[0]
+    acc[1] = r2
+    let acc2 = acc + []
+    let acc3 = [] + acc2
+
+    let from_ret: list[list[fn(i64) -> i64]] = mk_empty_fn()
+    let from_arg: list[list[fn(i64) -> i64]] = append_row([], r1)
+    let h: Holder = Holder { items = [] }
+    let b: Box = Box.Rows([])
+    let o3: list[list[list[fn(i64) -> i64]]] = [[]]
+    o3[0] = []
+    acc = []
+
+    let sum: i64 = 0
+    for row in acc3 begin
+        for f in row begin
+            sum = sum + f(1)
+        end
+    end
+    sum = sum + from_arg[0][0](2) + from_arg[0][1](3)
+
+    # 2. list[list[i64]] and list[list[str]] built from []
+    let ri: list[i64] = [4, 5, 6]
+    let ai: list[list[i64]] = mk_empty_i64()
+    ai = ai + [ri]
+    ai = ai + [ri]
+    ai[0] = ai[0]
+    let si: i64 = ai[0][0] + ai[1][2]
+
+    let rs: list[str] = ["ab", "cd"]
+    let as_: list[list[str]] = []
+    as_ = as_ + [rs]
+    as_ = as_ + [rs]
+    as_[0] = as_[0]
+
+    # 3. list[Op] (struct owning fn) built from []
+    let op1: Op = Op { f = mk(7) }
+    let ao: list[Op] = mk_empty_ops()
+    ao = ao + [op1]
+    ao = ao + [op1]
+    ao[0] = ao[0]
+    let so: i64 = ao[0].f(3) + ao[1].f(4)
+
+    # 4. Loop stress: repeated [] + [row] + overwrite
+    let lsum: i64 = 0
+    let i: i64 = 0
+    while i < 20 begin
+        let lr: list[fn(i64) -> i64] = [mk(i)]
+        let lo: list[list[fn(i64) -> i64]] = []
+        lo = lo + [lr]
+        lo = lo + [lr]
+        lo[0] = lo[0]
+        lsum = lsum + lo[0][0](1) + lo[1][0](2)
+        i = i + 1
+    end
+
+    let blen: i64 = 0
+    match b begin
+        case Empty: blen = -1
+        case Rows(rows): blen = len(rows)
+    end
+
+    print(sum)
+    print(si)
+    print(as_[0][0])
+    print(as_[1][1])
+    print(so)
+    print(lsum)
+    print(len(acc) + len(from_ret) + len(h.items) + len(o3[0]) + blen)
+    return 0
+end

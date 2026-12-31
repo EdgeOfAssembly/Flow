@@ -1,0 +1,28 @@
+# #91: a double index on named lists: i64, f64, str, u8 and bool leaves, with let, print,
+# arithmetic and for-in; bool prints true/false.
+fn main() -> i64 begin
+    let m: list[list[i64]] = [[1, 2, 3], [4, 5, 6]]
+    let a = m[1][2]
+    print(a + 1)
+    let f: list[list[f64]] = [[1.0, 2.5], [3.0, 4.0]]
+    let b = f[0][1]
+    print(b / 2.0)
+    let s: list[list[str]] = [["a", "bb"], ["c", "dd"]]
+    let c = s[1][1]
+    print(c + "!")
+    let k: list[list[u8]] = [[255, 1], [2, 3]]
+    let d = k[0][0]
+    print(d == 255)
+    print(d - 250)
+    let t: list[list[bool]] = [[true, false], [false, true]]
+    let e = t[0][1]
+    print(e)
+    print(t[1][1])
+    let bs: list[bool] = [true, false]
+    let g = bs[1]
+    print(g)
+    for x in bs begin
+        print(x)
+    end
+    return 0
+end

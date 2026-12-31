@@ -1,0 +1,8 @@
+fn f(b: u8[4]) -> i64 begin
+    return b[2]
+end
+fn main() -> i64 begin
+    let b: u8[4] = [1, 2, 3, 4]
+    print(f(b))
+    return 0
+end

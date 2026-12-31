@@ -1,0 +1,8 @@
+# A call through a fn value whose type cannot be inferred is a compile error, never an int64 guess.
+fn ap(f, x: f32) begin
+    return f(x)
+end
+fn main() -> i64 begin
+    print(ap(|q: f32| q * 0.5f, 2.0f))
+    return 0
+end

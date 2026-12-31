@@ -1,0 +1,26 @@
+# #97: user fns named like the old monomorphizer output (nest__i64, nest__i64__wrap, id__i64) no longer collide with instances, which live under flow__
+fn nest__i64__wrap(y: i64) -> i64 begin
+    return y + 1000
+end
+fn nest__i64(x: i64) -> i64 begin
+    return x + 2000
+end
+fn id__i64(x: i64) -> i64 begin
+    return x + 3000
+end
+fn id[T](x: T) -> T begin
+    return x
+end
+fn nest[T](x: T) -> T begin
+    fn inner[U](y: U) -> U = y
+    let w = inner(x)
+    return w
+end
+fn main() -> i64 begin
+    print(nest(1))
+    print(nest__i64(1))
+    print(nest__i64__wrap(1))
+    print(id(5))
+    print(id__i64(5))
+    return 0
+end

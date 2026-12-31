@@ -1,0 +1,106 @@
+# Unannotated fn values keep the lambda body's real return type for every integer width.
+fn mu() begin
+    let k: u64 = 18446744073709551615
+    return |x: u64| k - x
+end
+fn m8() begin
+    return |x: i8| x
+end
+fn mu8() begin
+    return |x: u8| x
+end
+fn m16() begin
+    return |x: i16| x
+end
+fn mu16() begin
+    return |x: u16| x
+end
+fn m32() begin
+    return |x: i32| x
+end
+fn mu32() begin
+    return |x: u32| x
+end
+fn m64() begin
+    return |x: i64| x
+end
+fn mb() begin
+    return |x: bool| x
+end
+fn mf32() begin
+    return |x: f32| x
+end
+fn ms() begin
+    return |x: i64| begin
+        let n = x
+        print(n)
+        "ab"
+    end
+end
+type P = struct { x: i8, y: u64 }
+fn mp() begin
+    return |x: i64| P { x = cast[i8](-128 + 0 * (x - x)), y = 18446744073709551615 }
+end
+alias blk8 = |k| begin
+    let h = |x: i8| x + (k - k)
+    h
+end
+fn main() -> i64 begin
+    let hu = mu()
+    let one: u64 = 1
+    print(hu(one))
+    print(mu()(one))
+    let h8 = m8()
+    let a: i8 = -128
+    let b: i8 = 127
+    print(h8(a))
+    print(h8(b))
+    let hu8 = mu8()
+    let c0: u8 = 0
+    let c1: u8 = 255
+    print(hu8(c0))
+    print(hu8(c1))
+    let h16 = m16()
+    let d0: i16 = -32768
+    let d1: i16 = 32767
+    print(h16(d0))
+    print(h16(d1))
+    let hu16 = mu16()
+    let e1: u16 = 65535
+    print(hu16(e1))
+    let h32 = m32()
+    let f0: i32 = -2147483648
+    let f1: i32 = 2147483647
+    print(h32(f0))
+    print(h32(f1))
+    let hu32 = mu32()
+    let g1: u32 = 4294967295
+    print(hu32(g1))
+    let h64 = m64()
+    let i0: i64 = -9223372036854775807 - 1
+    print(h64(i0))
+    let hb = mb()
+    print(hb(true))
+    print(hb(false))
+    let hf = mf32()
+    let q: f32 = 0.5
+    print(hf(q))
+    let hs = ms()
+    print(hs(1))
+    let hp = mp()
+    print(hp(1).x)
+    print(hp(1).y)
+    let l8 = |x: i8| x
+    print(l8(a))
+    let cp = l8
+    print(cp(b))
+    for w in [m8(), m8()] begin
+        print(w(a))
+    end
+    let hb2 = blk8(1)
+    print(hb2(a))
+    print(blk8(2)(b))
+    let r = h8(a) - 1
+    print(r)
+    return 0
+end

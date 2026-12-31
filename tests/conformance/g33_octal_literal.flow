@@ -1,0 +1,10 @@
+# 0o octal literals with separators, emitted as hex for portable C
+
+fn main() -> i64 begin
+    print(0o17)
+    print(0o1_7)
+    print(0o7'77)
+    let o: u64 = 0o17
+    print(o)
+    return 0
+end

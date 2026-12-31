@@ -1,0 +1,9 @@
+# #15: taking an implicit-generic fn as a value without concrete parameter types is an error.
+fn fill(xs) begin
+    xs[0] = 7
+end
+
+fn main() -> i64 begin
+    let g = fill
+    return 0
+end

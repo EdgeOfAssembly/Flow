@@ -1,0 +1,13 @@
+# Demo: compile-time reflection folds to constants
+type Vec2 = struct { x: f64, y: f64 }
+
+fn demo() begin
+    let v: Vec2 = Vec2 { x = 1.0, y = 2.0 }
+    let k: i64 = 0
+    print_str(typeof(v))
+    print_str(members_of(v))
+    print(has_member(v, "x"))
+    print(is_struct(v))
+    print(is_number(k))
+    return 0
+end

@@ -1,0 +1,21 @@
+# #74: locals, parameters, lambda parameters and captures, struct fields and globals
+# named like libc symbols or macros (errno, stdin, time, index, read, write, major).
+type Rec = struct { time: i64, index: i64, major: i64 }
+let errno = 5
+let stdin = 6
+fn total(read: i64, write: i64) -> i64 begin
+    return read * 10 + write
+end
+fn main() -> i64 begin
+    let time = 10
+    let index = 20
+    let r = Rec { time = 1, index = 2, major = 3 }
+    print(time + index + r.time + r.index + r.major + errno + stdin)
+    print(total(4, 5))
+    let open = 7
+    let f = |x: i64| x + open + index
+    print(f(1))
+    let g = |write: i64| write + 1
+    print(g(1))
+    return 0
+end

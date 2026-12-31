@@ -1,0 +1,33 @@
+# f64_to_fixed(x, decimals) (issue #48): C "%.*f" semantics, decimals clamped to 0..17.
+# Expected output is derived from C printf rounding of the exact binary value
+# (ties-to-even only for exactly representable ties), not from flowc.
+fn show(x: f64, d: i64) -> i64 begin
+    print_str(f64_to_fixed(x, d))
+    return 0
+end
+fn main() -> i64 begin
+    show(3.14159, 2)
+    show(3.14159, 0)
+    show(3.14159, 6)
+    show(0.5, 0)
+    show(1.5, 0)
+    show(2.5, 0)
+    show(0.125, 2)
+    show(0.375, 2)
+    show(2.675, 2)
+    show(1.005, 2)
+    show(0.9, 0)
+    show(123.456, 0)
+    show(0.0, 3)
+    show(7.0, 1)
+    show(0.0 - 1.005, 2)
+    show(0.0 - 2.5, 0)
+    show(0.0 - 123.456, 1)
+    show(1000000000000000.0, 3)
+    show(123456789012345678.0, 0)
+    show(10000000000000000000000.0, 0)
+    show(0.000001, 6)
+    show(0.0000004, 6)
+    show(1.0, 17)
+    return 0
+end

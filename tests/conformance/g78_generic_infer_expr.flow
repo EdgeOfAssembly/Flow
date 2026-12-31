@@ -1,0 +1,79 @@
+# Generic inference uses the numeric type of any expression, not only declared ones:
+# float literals, arithmetic, unannotated lets and fns, builtins, lambdas and list literals.
+type P = struct { x: f64, u: u64 }
+type M = enum { Some(f64), None }
+fn id[T](v: T) -> T = v
+fn first[T](xs: list[T]) -> T = xs[0]
+fn pick[T](a: T, b: T) -> T = a + b
+fn mkp() -> P = P { x = 1.5, u = 18446744073709551615 }
+fn early() -> f64 = id(late())
+fn late() begin
+    return 2.5
+end
+fn tailf(a: f64) begin
+    let q = a + 1.0
+    q
+end
+fn f3(a: f32) = a * 2.0
+fn apply(g: fn(f64) -> f64) -> f64 = id(g(1.5))
+fn dbl(a: f64) -> f64 = a * 2.0
+fn main() -> i64 begin
+    let x = 3.5
+    let y: f64 = 3.5
+    let z: f32 = 1.5
+    let u: u64 = 18446744073709551615
+    let n: i32 = 5
+    let i = 5
+    let lf = [1.5, 2.5]
+    let lam = |a: f64| a + 1.0
+    print(id(3.5))
+    print(id(-3.5))
+    print(id(1.5 + 1.0))
+    print(id(x))
+    print(id(y / 2.0))
+    print(id(z + 1.0))
+    print(id(i + 2.5))
+    print(id(u - 1))
+    print(id(5u))
+    print(id(n + 1))
+    print(id(mkp().x))
+    print(id(mkp().u))
+    print(id(cast[f64](3)))
+    print(id(sqrt(6.25)))
+    print(id(abs(-2.5)))
+    print(id(max(z, 2.5)))
+    print(id(parse_f64("2.5")))
+    print(early())
+    print(id(tailf(y)))
+    print(id(f3(z)))
+    print(id(lam(1.0)))
+    print(apply(dbl))
+    print(id(id(2.5)))
+    print(2.5 |> id)
+    print(id(lf[1]))
+    print(id(lf[0..][1]))
+    print(first(lf))
+    print(first([y, y]))
+    print(first([1, 2]))
+    print(pick(1, 2.5))
+    print(pick(2.5, 1))
+    print(pick(z, 1.5))
+    print(pick(1, u - 1))
+    for e in lf begin
+        print(id(e))
+    end
+    let m = M.Some(4.5)
+    match m begin
+    case Some(b): print(id(b))
+    case None: print(0)
+    end
+    # Hex literals containing e or f stay integers.
+    print(id(0xef))
+    print(id(0xEF))
+    print(id(-0xef))
+    print(id(0xef + 1))
+    let h = 0xef
+    print(id(h))
+    print(id(0xef) / 2)
+    return 0
+end

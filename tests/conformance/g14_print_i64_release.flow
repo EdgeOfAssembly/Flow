@@ -1,0 +1,19 @@
+# Audit G14 (#23): print() of integers must be exact (no double %g precision loss)
+fn id_i64(x: i64) -> i64 begin
+    return x
+end
+
+fn main() -> i64 begin
+    print(id_i64(999999))
+    print(id_i64(1000000))
+    print(id_i64(2147483648))
+    print(id_i64(9007199254740993))
+    print(123456789012345678)
+    print(9223372036854775807)
+    print(-9223372036854775808)
+    let u32_max: u32 = 4294967295
+    print(u32_max)
+    let u64_max: u64 = 18446744073709551615u
+    print(u64_max)
+    return 0
+end

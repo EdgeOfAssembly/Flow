@@ -1,0 +1,20 @@
+# algos.flow gcd: defined for all integers, never negative, gcd(0,0) = 0;
+# 2^63 (gcd(i64 min, 0), gcd(i64 min, i64 min), gcd(0, i64 min)) is MATH_EOVERFLOW; b = -1 must not hit INT64_MIN % -1
+import "algos.flow"
+fn main() -> i64 begin
+    print(gcd(12, 18).value)
+    print(gcd(-12, 18).value)
+    print(gcd(12, -18).value)
+    print(gcd(-12, -18).value)
+    print(gcd(0, -5).value)
+    print(gcd(-7, 0).value)
+    print(gcd(0, 0).value)
+    let m = -(9223372036854775807) - 1
+    print(gcd(m, 6).value)
+    print(gcd(m, -1).value)
+    print(gcd(-1, m).value)
+    print(gcd(m, 0).err == MATH_EOVERFLOW)
+    print(gcd(0, m).err == MATH_EOVERFLOW)
+    print(gcd(m, m).ok)
+    return 0
+end

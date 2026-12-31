@@ -1,0 +1,41 @@
+# A statement-expression block (alias macro body) that yields a fn keeps its type through an alias
+# of a fn let (`let h = g; h`, any chain): unannotated `let a = val_fn(1)` and `[val_fn(k)]` compile on
+# gcc and tcc, and the block hands its closure to the caller once (LSan-clean: no leaked 40 B).
+alias val_fn = |k| begin
+    let g = |x: i64| x + k
+    let h = g
+    h
+end
+alias val_chain = |k| begin
+    let g = |x: i64| x * k
+    let h = g
+    let m = h
+    m
+end
+alias val_f32 = |k| begin
+    let g = |x: f32| x * k
+    let h = g
+    h
+end
+fn val_blk(k: i64) begin
+    let g = |x: i64| x - k
+    let h = g
+    h
+end
+fn main() -> i64 begin
+    let a = val_fn(1)
+    print(a(10))
+    let k = 5
+    let l = [val_fn(k)]
+    print(l[0](10))
+    let c = val_chain(3)
+    print(c(4))
+    print(val_chain(2)(6))
+    let f = val_f32(0.5f)
+    print(f(3.0f))
+    let b = val_blk(4)
+    print(b(10))
+    let lb = [val_blk(k)]
+    print(lb[0](10))
+    return 0
+end

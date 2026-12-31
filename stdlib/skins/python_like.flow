@@ -1,0 +1,3 @@
+# skins/python_like.flow — Python-ish keyword skin (partial)
+alias def = fn
+# Note: significant indentation is NOT emulated; still use begin/end or braces via c_like.

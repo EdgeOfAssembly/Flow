@@ -1,0 +1,15 @@
+# Floyd–Warshall via standard library (matrix.flow)
+import "matrix.flow"
+
+fn demo() begin
+    let INF = 999.0
+    let D = matrix[
+        [0.0, 3.0, INF, 7.0],
+        [8.0, 0.0, 2.0, INF],
+        [5.0, INF, 0.0, 1.0],
+        [2.0, INF, INF, 0.0]
+    ]
+    let R = floyd(D, 4)
+    print(R[0, 1]); print(R[0, 2]); print(R[0, 3]); print(R[3, 2])
+    return 0
+end

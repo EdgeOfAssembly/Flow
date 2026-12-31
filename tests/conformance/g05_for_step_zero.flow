@@ -1,0 +1,11 @@
+# PR #22: a run-time step of 0 traps in DEBUG through flow_trap
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(1)
+    for i = 0 to 10 step id(0) begin
+        print(2)
+    end
+    return 0
+end

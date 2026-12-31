@@ -1,0 +1,29 @@
+# #140: a list literal of calls (and variables) that return structs.
+type V = struct { x: f64 }
+type S = struct { f: fn(i64) -> i64, k: i64 }
+fn mk(a: f64) -> V begin
+    return V { x = a }
+end
+fn mk2(a: f64) begin
+    return V { x = a * 2.0 }
+end
+fn ms(k: i64) -> S begin
+    let m = k * 2
+    return S { f = |x: i64| x + m, k = k }
+end
+fn main() -> i64 begin
+    let vs = [mk(1.0), mk(2.5)]
+    print(vs[1].x)
+    let ws: list[V] = [mk(1.0), mk(2.5)]
+    print(ws[0].x)
+    let us = [mk2(1.5), mk2(2.0)]
+    for u in us begin
+        print(u.x)
+    end
+    let a = mk(4.0)
+    let bs = [a, mk(5.0), V { x = 6.0 }]
+    print(bs[0].x + bs[1].x + bs[2].x)
+    let ss = [ms(1), ms(2)]
+    print(ss[1].f(10) + ss[0].k)
+    return 0
+end

@@ -1,0 +1,46 @@
+# An unannotated list literal whose integers include a u64 holds u64 elements,
+# and nested lists print with their declared leaf type.
+# Slices and concatenations keep the u64 element type; empty inner lists fit any depth.
+type U = u64
+fn first(xs: list[u64]) -> u64 = xs[0]
+let g = [18446744073709551615u, 3]
+fn main() -> i64 begin
+    let u: u64 = 18446744073709551615
+    let a = [u, 1]
+    print(a[0])
+    print(a[0] > 5)
+    for x in a begin print(x) end
+    let b = [0x8000000000000000]
+    print(b[0])
+    let c = [0o1000000000000000000000]
+    print(c[0])
+    let n = [[u], [1, 2]]
+    print(n[0][0])
+    print(n)
+    print(first(a))
+    print(g[0])
+    let i = [1, 2]
+    print(i[0] - 5)
+    let m: list[list[u64]] = [[18446744073709551615]]
+    print(m)
+    let f: list[list[f32]] = [[1.5f], [0.1f]]
+    print(f)
+    let t: list[list[bool]] = [[true, false]]
+    print(t)
+    let d: list[list[list[u64]]] = [[[18446744073709551615]], []]
+    print(d)
+    let e = [[], [u]]
+    print(e)
+    let p = ([u, 2])
+    print(p)
+    let w: list[u64] = [u, 1]
+    let cat = w + [2]
+    print(cat)
+    let sl = w[0..1]
+    print(sl)
+    print(w[1..])
+    print(w + [3])
+    let al: list[list[U]] = [[18446744073709551615]]
+    print(al)
+    return 0
+end

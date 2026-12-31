@@ -1,0 +1,12 @@
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    let a: i8 = -(-(-128))
+    let b: u8 = ~0
+    let c: i64 = ~0
+    print(a)
+    print(b)
+    print(c)
+    return 0
+end

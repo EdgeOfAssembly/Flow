@@ -1,0 +1,11 @@
+# #130 review (Network): a let-bound lambda mapped over f64 elements and also called with an
+# i64 variable is a conflict, never a silent coercion through a function pointer.
+fn main() -> i64 begin
+    let d = |a| a * 2
+    let xs = [1.5]
+    let ys = map(xs, d)
+    print(ys[0])
+    let n: i64 = 3
+    print(d(n))
+    return 0
+end

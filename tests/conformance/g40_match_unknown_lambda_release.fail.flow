@@ -1,0 +1,13 @@
+# #53: an unknown variant in a match inside a lambda body.
+type Light = enum { Red, Green, Yellow }
+fn main() -> i64 begin
+    let f = |l: Light| begin
+        match l begin
+            case Blue: print_str("b")
+            case Red: print_str("r")
+        end
+        return 0
+    end
+    print(f(Light.Red))
+    return 0
+end

@@ -1,0 +1,7 @@
+# Safe-runtime 3b (Arch): signed op unsigned arithmetic is a compile error
+fn main() -> i64 begin
+    let a: u32 = 7
+    let b: i32 = 2
+    print(a + b)
+    return 0
+end

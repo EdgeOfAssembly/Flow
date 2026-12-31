@@ -1,0 +1,21 @@
+# Readable residual block skeleton (not full Real-ESRGAN RRDB)
+# y = x + conv(relu(conv(x))) with 1x1 kernels
+fn demo() begin
+    let x = tensor_zeros(1, 2, 2)
+    tensor_set(x, 0, 0, 0, 1.0)
+    tensor_set(x, 0, 0, 1, 1.0)
+    tensor_set(x, 0, 1, 0, 1.0)
+    tensor_set(x, 0, 1, 1, 1.0)
+    let w1 = tensor_zeros(1, 1, 1)
+    tensor_set(w1, 0, 0, 0, 2.0)
+    let w2 = tensor_zeros(1, 1, 1)
+    tensor_set(w2, 0, 0, 0, 1.0)
+    let h = tensor_relu(tensor_conv2d(x, w1, 1, 0))
+    let f = tensor_conv2d(h, w2, 1, 0)
+    let y = tensor_add(x, f)
+    print(tensor_get(y, 0, 0, 0))
+    # residual scale 0.2: x + 0.2 * f
+    let ys = tensor_add(x, tensor_scale(f, 0.2))
+    print(tensor_get(ys, 0, 0, 0))
+    return 0
+end

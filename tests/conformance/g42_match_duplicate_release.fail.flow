@@ -1,0 +1,11 @@
+# #160: a duplicate arm is an error.
+type B = enum { Y, Z }
+fn main() -> i64 begin
+    let b = B.Z
+    match b begin
+        case Y: print_str("y1")
+        case Y: print_str("y2")
+        case Z: print_str("z")
+    end
+    return 0
+end

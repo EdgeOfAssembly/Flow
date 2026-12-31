@@ -1,0 +1,42 @@
+type Pt = struct { x: i64, y: f64 }
+type E = enum { P(Pt), N }
+fn norm(p: Pt) -> f64 begin
+    return p.y + p.x
+end
+fn mk() -> E begin
+    return E.P(Pt { x = 5, y = 1.5 })
+end
+fn f(e: E) -> f64 begin
+    match e begin
+        case P(p): return norm(p)
+        case N: return 0.0
+    end
+    return -1.0
+end
+fn main() -> i64 begin
+    print(f(E.P(Pt { x = 5, y = 1.5 })))
+    match mk() begin
+        case P(p): print(norm(p))
+        case N: print(0)
+    end
+    let m = mk()
+    match m begin
+        case P(p): begin
+            print(norm(p))
+            let q: Pt = p
+            print(q.x)
+        end
+        case N: print(0)
+    end
+    let m2: E = mk()
+    match m2 begin
+        case P(p): print(norm(p))
+        case N: print(0)
+    end
+    let g = m2
+    match g begin
+        case P(p): print(norm(p))
+        case N: print(0)
+    end
+    return 0
+end

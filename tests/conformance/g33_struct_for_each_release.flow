@@ -1,0 +1,44 @@
+# #137: the loop variable of `for p in xs` over a list[Struct] is that struct.
+type P = struct { x: i64, y: i64 }
+type Q = struct { p: P, name: str }
+fn mk(n: i64) -> list[P] begin
+    return [P { x = n, y = n * 10 }, P { x = n + 1, y = (n + 1) * 10 }]
+end
+fn mk2(n: i64) begin
+    return [P { x = n, y = 1 }, P { x = n + 5, y = 2 }]
+end
+fn main() -> i64 begin
+    let ps = [P { x = 1, y = 2 }, P { x = 3, y = 4 }]
+    for p in ps begin
+        print(p.x)
+    end
+    let tot = 0
+    for p in mk(5) begin
+        tot = tot + p.x + p.y
+    end
+    print(tot)
+    for p in mk2(7) begin
+        print(p.x * p.y)
+    end
+    let qs: list[Q] = [Q { p = P { x = 9, y = 8 }, name = "a" }, Q { p = P { x = 7, y = 6 }, name = "b" }]
+    for q in qs begin
+        print(q.p.x + q.p.y)
+    end
+    for p in ps begin
+        if p.x == 1 begin
+            continue
+        end
+        print(p.y)
+        break
+    end
+    let w = ps[0]
+    for p in ps begin
+        w = p
+    end
+    print(w.y)
+    for p in ps begin
+        p.x = p.x + 100
+    end
+    print(ps[0].x + ps[1].x)
+    return 0
+end

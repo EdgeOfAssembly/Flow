@@ -1,0 +1,10 @@
+# spec 04: a user struct may be named T (must not be taken as a generic parameter)
+type Pt = struct { x: i64, y: i64 }
+type T = struct { ps: list[Pt] }
+fn main() -> i64 begin
+    let t: T = T { ps = [Pt { x = 1, y = 2 }] }
+    t.ps[0] = Pt { x = 5, y = 6 }
+    print(t.ps[0].x)
+    print(t.ps[0].y)
+    return 0
+end

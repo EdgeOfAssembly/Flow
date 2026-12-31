@@ -1,0 +1,6 @@
+# #43: read_stdin() and read_line() take 0 arguments
+fn main() -> i64 begin
+    let a = read_stdin(1)
+    let b = read_line("x")
+    return 0
+end

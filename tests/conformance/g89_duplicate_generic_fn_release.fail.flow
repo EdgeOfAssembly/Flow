@@ -1,0 +1,10 @@
+fn pick[T](x: T) -> T begin
+    return x
+end
+fn pick[T](x: T) -> T begin
+    return x + x
+end
+fn main() -> i64 begin
+    print(pick(2))
+    return 0
+end

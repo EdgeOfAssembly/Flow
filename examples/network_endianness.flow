@@ -1,0 +1,45 @@
+# network_endianness.flow — explicit endian helpers (network.flow)
+#
+# Explicit helpers from network.flow (also available as flowc builtins).
+# Transparent net_buf / @net: F-051/F-062 (see test_net_buffer, test_net_type_f062).
+#   htons / ntohs / htonl / ntohl
+#   to_be16 / from_be16 / to_be32 / from_be32
+#
+# See examples/network_endian_demo.flow for a runnable demo.
+
+import "network.flow"
+
+fn demo_port() begin
+    let port_host: i64 = 80
+    let port_wire: i64 = htons(port_host)   # host → network (big-endian) u16
+    let port_back: i64 = ntohs(port_wire)   # network → host
+    print(port_wire)
+    print(port_back)
+end
+
+fn demo_addr() begin
+    let addr_host: i64 = 0x12345678
+    let addr_wire: i64 = htonl(addr_host)
+    let addr_back: i64 = ntohl(addr_wire)
+    print(addr_wire)
+    print(addr_back)
+end
+
+fn demo_aliases() begin
+    # to_be* / from_be* are aliases of htons/ntohs/htonl/ntohl
+    let be16: i64 = to_be16(0x1234)
+    let host16: i64 = from_be16(be16)
+    let be32: i64 = to_be32(0xAABBCCDD)
+    let host32: i64 = from_be32(be32)
+    print(be16)
+    print(host16)
+    print(be32)
+    print(host32)
+end
+
+fn demo() begin
+    demo_port()
+    demo_addr()
+    demo_aliases()
+    return 0
+end

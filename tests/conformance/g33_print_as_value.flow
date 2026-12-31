@@ -1,0 +1,35 @@
+# print as a value: typed fn bindings, list[fn], capture, delayed let pf = print; pf(u)
+
+fn apply_i32(f: fn(i32) -> void, x: i32) begin
+    f(x)
+    return 0
+end
+fn main() -> i64 begin
+    let a: i8 = -128
+    let b: u8 = 255
+    print(a)
+    print(b)
+    print(true)
+    print(false)
+    let pi32: fn(i32) -> void = print
+    pi32(2147483647)
+    apply_i32(print, 2147483647)
+    let pu64: fn(u64) -> void = print
+    pu64(18446744073709551615)
+    let pi64: fn(i64) -> void = print
+    pi64(-9223372036854775808)
+    let pf64: fn(f64) -> void = print
+    pf64(2.5)
+    let fs: list[fn(u64) -> void] = [print]
+    fs[0](18446744073709551615)
+    let cap = |x: i64| begin
+        let p: fn(i64) -> void = print
+        p(x)
+        return 0
+    end
+    cap(-9223372036854775808)
+    let pf = print
+    let u: u64 = 18446744073709551615
+    pf(u)
+    return 0
+end

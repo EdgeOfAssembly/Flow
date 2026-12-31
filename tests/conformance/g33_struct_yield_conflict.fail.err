@@ -1,0 +1,1 @@
+block yields struct type B, but a return in this function has struct type A

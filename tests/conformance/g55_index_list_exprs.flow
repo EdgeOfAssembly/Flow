@@ -1,0 +1,39 @@
+# #77: emit_index_base_kind recognizes list slices, list concat, list-returning
+# builtins, and captured for-each / list-valued locals in lambdas.
+fn main() -> i64 begin
+    let xs: list[i64] = [10, 20, 30, 40]
+    let ys: list[i64] = [50, 60]
+    print(xs[1..3][0])
+    print((xs + ys)[4])
+    print(set_at(xs, 1, 99)[1])
+    print(range(10, 15)[2])
+    print(parallel_for(0, 4, |i| i * 10, 2)[2])
+
+    let sl = xs[1..3]
+    let cc = xs + ys
+    let sa = set_at(xs, 0, 77)
+    let rg = range(5, 9)
+    let pf = parallel_for(0, 4, |i| i * 10, 2)
+    let f_sl = |i: i64| sl[i]
+    let f_cc = |i: i64| cc[i]
+    let f_sa = |i: i64| sa[i]
+    let f_rg = |i: i64| rg[i]
+    let f_pf = |i: i64| pf[i]
+    print(f_sl(1))
+    print(f_cc(5))
+    print(f_sa(0))
+    print(f_rg(3))
+    print(f_pf(3))
+
+    let xss: list[list[i64]] = [[1, 2], [3, 4]]
+    for row in xss begin
+        let f_row = |i: i64| row[i]
+        print(f_row(1))
+    end
+    let uss = [[11, 22], [33, 44]]
+    for urow in uss begin
+        let f_urow = |i: i64| urow[i]
+        print(f_urow(0))
+    end
+    return 0
+end

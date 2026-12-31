@@ -1,0 +1,8 @@
+type P = struct { x: i64 }
+type Q = struct { y: i64 }
+fn main() -> i64 begin
+    let f = |p| p
+    let a = f(P { x = 1 })
+    let b = f(Q { y = 2 })
+    return 0
+end

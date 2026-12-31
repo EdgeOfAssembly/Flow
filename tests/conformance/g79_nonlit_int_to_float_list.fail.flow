@@ -1,0 +1,7 @@
+# Non-literal integer list flowing into declared list[f64] is a compile error.
+fn main() -> i64 begin
+    let a = [1, 2]
+    let xs: list[f64] = a
+    print(xs[0])
+    return 0
+end

@@ -1,0 +1,15 @@
+# A user function named like a libm builtin wins in its own program (flowc warns).
+# Same result on the gcc and the tcc backend, and the other builtins keep working.
+fn floor(x: f64) -> f64 begin
+    return x + 0.5
+end
+fn log(x: f64) -> i64 begin
+    return 7
+end
+fn main() -> i64 begin
+    print_str(f64_to_str(floor(2.0)))
+    print(log(100.0))
+    print_str(f64_to_str(ceil(2.1)))
+    print_str(f64_to_str(sqrt(16.0)))
+    return 0
+end

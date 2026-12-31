@@ -1,0 +1,12 @@
+# #156: mutual recursion with no base case has no inferable result type.
+fn pa(n) begin
+    return pb(n)
+end
+fn pb(n) begin
+    return pa(n)
+end
+fn main() -> i64 begin
+    let r = pa(1)
+    print(r)
+    return 0
+end

@@ -1,0 +1,6 @@
+# #77: writing through a scalar local still reports unknown index base type.
+fn main() -> i64 begin
+    let x = 42
+    x[0] = 99
+    return 0
+end

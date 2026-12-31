@@ -1,0 +1,18 @@
+# #160: exhaustive matches without duplicate arms compile and run.
+type B = enum { Y, Z }
+type Opt = enum { None, Some(i64) }
+fn main() -> i64 begin
+    let xs = [B.Z, B.Y]
+    for v in xs begin
+        match v begin
+            case Y: print_str("y")
+            case Z: print_str("z")
+        end
+    end
+    let o = Opt.Some(3)
+    match o begin
+        case None: print_str("n")
+        case Some(v): print(v)
+    end
+    return 0
+end

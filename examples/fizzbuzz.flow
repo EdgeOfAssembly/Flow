@@ -1,0 +1,25 @@
+# fizzbuzz.flow — classic FizzBuzz
+
+fn fizzbuzz(n: i32) begin
+    for i = 1 to n + 1 begin
+        if i % 15 == 0 do print("FizzBuzz")
+        elseif i % 3 == 0 do print("Fizz")
+        elseif i % 5 == 0 do print("Buzz")
+        else do print(i)
+    end
+end
+
+# Alternative using membership ranges
+fn fizzbuzz_alt(n: i32) begin
+    for i = 1 to n + 1 begin
+        if i % 15 == 0 do print("FizzBuzz")
+        elseif i % 3 == 0 do print("Fizz")
+        elseif i % 5 == 0 do print("Buzz")
+        else do print(i)
+    end
+end
+
+# Run FizzBuzz for first 30 numbers
+fn main() begin
+    fizzbuzz(30)
+end

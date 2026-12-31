@@ -1,0 +1,46 @@
+# bit_types.flow — bit[N], bit16, indexing, slicing, bitwise operators,
+# rotate operators
+
+# Declare bit types — canonical and alias forms
+let AX: bit[16] = 0xff01
+let BX: bit16 = 0x00ff
+let FLAGS: bit8 = 0b0000_0101
+
+# Bit indexing — returns bool
+let bit0_set: bool = AX[0]       # true (bit 0 is 1)
+let bit8_set: bool = AX[8]       # true (bit 8 is 1)
+
+# Bit assignment
+AX[15] = true                     # set bit 15
+
+# Bit slicing — half-open [start..end)
+let low_byte: bit8 = AX[0..8]    # bits 0 through 7
+let high_byte: bit8 = AX[8..16]  # bits 8 through 15
+
+# Bitwise operators
+let and_result: bit16 = AX & BX        # bitwise AND
+let or_result: bit16 = AX | BX        # bitwise OR
+let xor_result: bit16 = AX ^ BX       # bitwise XOR
+let not_result: bit16 = ~AX           # bitwise NOT
+
+# Shift operators
+let left_shift: bit16 = AX << 4       # shift left by 4
+let right_shift: bit16 = AX >> 4      # shift right by 4
+
+# Rotate operators (v1.0)
+let rot_left: bit16 = AX <<< 1        # rotate left by 1
+let rot_right: bit16 = AX >>> 1       # rotate right by 1
+
+# Rotate wrap-around example
+let wrap: bit8 = 0b1000_0001
+let rotated: bit8 = wrap <<< 1        # 0b0000_0011
+
+# Masking example
+let masked: bit16 = AX & 0x00ff       # mask off high byte -> 0x0001
+
+# Combining bit slices
+let combined: bit16 = (high_byte << 8) | low_byte   # reconstruct original
+
+# Larger bit types
+let big_bits: bit64 = 0xDEADBEEFCAFEBABE
+let huge: bit128 = 0                    # 128-bit value

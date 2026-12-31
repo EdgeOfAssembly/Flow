@@ -1,0 +1,1 @@
+cannot assign to module-level 'g' from inside a lambda

@@ -1,0 +1,33 @@
+# libm builtins (issue #47): IEEE-754 special values, no traps, NaN/Inf propagate.
+fn show(x: f64) -> i64 begin
+    print_str(f64_to_str(x))
+    return 0
+end
+fn main() -> i64 begin
+    let inf = exp(1000.0)
+    let nan = sqrt(0.0 - 1.0)
+    show(inf)
+    show(0.0 - inf)
+    show(nan)
+    show(log(0.0))
+    show(log(0.0 - 1.0))
+    show(asin(2.0))
+    show(acos(-2.0))
+    show(fmod(1.0, 0.0))
+    show(inf - inf)
+    show(sin(inf))
+    show(atan(inf) * 2.0 - 3.141592653589793)
+    show(hypot(inf, 1.0))
+    show(floor(inf))
+    show(fabs(0.0 - inf))
+    show(pow(0.0, 0.0))
+    show(pow(nan, 0.0))
+    show(sin(nan))
+    show(fmod(5.0, inf))
+    print(nan == nan)
+    print(nan != nan)
+    print((nan - nan) != 0.0)
+    print(sin(nan) != sin(nan))
+    print(inf > 1.0e308)
+    return 0
+end

@@ -1,0 +1,366 @@
+# json.flow — JSON 0.1 on scan (F-088)
+#
+#   import "json.flow"
+#   let p = json_parse("{\"a\":1}")
+#
+# kind: 0 null, 1 bool, 2 int, 3 float, 4 str, 5 arr, 6 obj
+# Index arrays/objects with json_arr_at / json_obj_get (typed list[Json]
+# parameters). Do not write j.a[i] — field-list index still emits .i64.
+# Build lists with xs = xs + [Json { ... }] (struct literals).
+#
+# Bind `let src: str = s.src` before len/index/slice on Scan fields
+# (same class of bug as F-057 / L001). This module uses peek/bump/span.
+
+import "scan.flow"
+
+type Json = struct {
+    kind: i64,
+    b: i64,
+    n: i64,
+    f: f64,
+    s: str,
+    a: list[Json],
+    keys: list[str],
+    vals: list[Json]
+}
+
+type JsonParse = struct { ok: i64, value: Json }
+
+type JsonSt = struct { pos: i64, ok: i64, value: Json }
+
+fn json_dummy() -> Json begin
+    let empty_a: list[Json] = []
+    let empty_k: list[str] = []
+    let empty_v: list[Json] = []
+    return Json { kind = 0, b = 0, n = 0, f = 0.0, s = "", a = empty_a, keys = empty_k, vals = empty_v }
+end
+
+fn json_make(kind: i64, b: i64, n: i64, f: f64, s: str) -> Json begin
+    let empty_a: list[Json] = []
+    let empty_k: list[str] = []
+    let empty_v: list[Json] = []
+    return Json { kind = kind, b = b, n = n, f = f, s = s, a = empty_a, keys = empty_k, vals = empty_v }
+end
+
+fn json_arr_v(xs: list[Json]) -> Json begin
+    let empty_k: list[str] = []
+    let empty_v: list[Json] = []
+    return Json { kind = 5, b = 0, n = 0, f = 0.0, s = "", a = xs, keys = empty_k, vals = empty_v }
+end
+
+fn json_obj_v(keys: list[str], vals: list[Json]) -> Json begin
+    let empty_a: list[Json] = []
+    return Json { kind = 6, b = 0, n = 0, f = 0.0, s = "", a = empty_a, keys = keys, vals = vals }
+end
+
+fn json_fail(pos: i64) -> JsonSt begin
+    return JsonSt { pos = pos, ok = 0, value = json_dummy() }
+end
+
+fn json_ok_at(pos: i64, v: Json) -> JsonSt begin
+    return JsonSt { pos = pos, ok = 1, value = v }
+end
+
+fn json_nth(xs: list[Json], i: i64) -> Json begin
+    if i < 0 begin
+        return json_dummy()
+    end
+    if i >= len(xs) begin
+        return json_dummy()
+    end
+    return xs[i]
+end
+
+fn json_arr_len(j: Json) -> i64 begin
+    let xs: list[Json] = j.a
+    return len(xs)
+end
+
+fn json_arr_at(j: Json, i: i64) -> Json begin
+    return json_nth(j.a, i)
+end
+
+fn json_obj_lookup(keys: list[str], vals: list[Json], key: str) -> JsonParse begin
+    let i = 0
+    let found = 0
+    let out = json_dummy()
+    while i < len(keys) begin
+        if keys[i] == key begin
+            found = 1
+            out = json_nth(vals, i)
+        end
+        i = i + 1
+    end
+    if found == 1 begin
+        return JsonParse { ok = 1, value = out }
+    end
+    return JsonParse { ok = 0, value = json_dummy() }
+end
+
+fn json_obj_get(j: Json, key: str) -> JsonParse begin
+    return json_obj_lookup(j.keys, j.vals, key)
+end
+
+fn json_ident_cont(c: i64) -> i64 begin
+    if c >= 48 and c <= 57 begin
+        return 1
+    end
+    if c >= 65 and c <= 90 begin
+        return 1
+    end
+    if c >= 97 and c <= 122 begin
+        return 1
+    end
+    if c == 95 begin
+        return 1
+    end
+    return 0
+end
+
+fn json_string(text: str, pos: i64) -> JsonSt begin
+    let s = Scan { src = text, pos = pos }
+    if scan_peek(s) != 34 begin
+        return json_fail(s.pos)
+    end
+    s = scan_bump(s)
+    let out = ""
+    let go = 1
+    while go == 1 begin
+        let c = scan_peek(s)
+        if c == -1 begin
+            return json_fail(s.pos)
+        end
+        if c == 34 begin
+            s = scan_bump(s)
+            go = 0
+        end elseif c == 92 begin
+            s = scan_bump(s)
+            let e = scan_peek(s)
+            if e == -1 begin
+                return json_fail(s.pos)
+            end
+            if e == 34 begin
+                out = out + "\""
+                s = scan_bump(s)
+            end elseif e == 92 begin
+                out = out + "\\"
+                s = scan_bump(s)
+            end elseif e == 47 begin
+                out = out + "/"
+                s = scan_bump(s)
+            end elseif e == 110 begin
+                out = out + "\n"
+                s = scan_bump(s)
+            end elseif e == 114 begin
+                out = out + "\r"
+                s = scan_bump(s)
+            end elseif e == 116 begin
+                out = out + "\t"
+                s = scan_bump(s)
+            end elseif e == 117 begin
+                return json_fail(s.pos)
+            end else begin
+                return json_fail(s.pos)
+            end
+        end else begin
+            let b0 = s.pos
+            s = scan_bump(s)
+            out = out + scan_span(s, b0)
+        end
+    end
+    return json_ok_at(s.pos, json_make(4, 0, 0, 0.0, out))
+end
+
+fn json_number(text: str, pos: i64) -> JsonSt begin
+    let s = Scan { src = text, pos = pos }
+    let start = s.pos
+    if scan_peek(s) == 45 begin
+        s = scan_bump(s)
+    end
+    let d0 = scan_peek(s)
+    if d0 < 48 or d0 > 57 begin
+        return json_fail(s.pos)
+    end
+    s = scan_take_digits(s)
+    let is_float = 0
+    if scan_peek(s) == 46 begin
+        s = scan_bump(s)
+        let f0 = scan_peek(s)
+        if f0 < 48 or f0 > 57 begin
+            return json_fail(s.pos)
+        end
+        s = scan_take_digits(s)
+        is_float = 1
+    end
+    let c = scan_peek(s)
+    if c == 101 or c == 69 begin
+        return json_fail(s.pos)
+    end
+    let tok = scan_span(s, start)
+    if is_float == 1 begin
+        if parse_f64_ok(tok) == 0 begin
+            return json_fail(s.pos)
+        end
+        let fv = parse_f64(tok)
+        return json_ok_at(s.pos, json_make(3, 0, 0, fv, ""))
+    end
+    if parse_i64_ok(tok) == 0 begin
+        return json_fail(s.pos)
+    end
+    let nv = parse_i64(tok)
+    return json_ok_at(s.pos, json_make(2, 0, nv, 0.0, ""))
+end
+
+fn json_value(text: str, pos: i64) -> JsonSt begin
+    let s = Scan { src = text, pos = pos }
+    s = scan_skip_ws(s)
+    if scan_eof(s) == 1 begin
+        return json_fail(s.pos)
+    end
+    if scan_starts(s, "null") == 1 begin
+        s = scan_take_lit(s, "null")
+        if json_ident_cont(scan_peek(s)) == 1 begin
+            return json_fail(s.pos)
+        end
+        return json_ok_at(s.pos, json_make(0, 0, 0, 0.0, ""))
+    end
+    if scan_starts(s, "true") == 1 begin
+        s = scan_take_lit(s, "true")
+        if json_ident_cont(scan_peek(s)) == 1 begin
+            return json_fail(s.pos)
+        end
+        return json_ok_at(s.pos, json_make(1, 1, 0, 0.0, ""))
+    end
+    if scan_starts(s, "false") == 1 begin
+        s = scan_take_lit(s, "false")
+        if json_ident_cont(scan_peek(s)) == 1 begin
+            return json_fail(s.pos)
+        end
+        return json_ok_at(s.pos, json_make(1, 0, 0, 0.0, ""))
+    end
+    let c = scan_peek(s)
+    if c == 34 begin
+        return json_string(text, s.pos)
+    end
+    if c == 91 begin
+        return json_array(text, s.pos)
+    end
+    if c == 123 begin
+        return json_object(text, s.pos)
+    end
+    if c == 45 or (c >= 48 and c <= 57) begin
+        return json_number(text, s.pos)
+    end
+    return json_fail(s.pos)
+end
+
+fn json_array(text: str, pos: i64) -> JsonSt begin
+    let s = Scan { src = text, pos = pos }
+    if scan_peek(s) != 91 begin
+        return json_fail(s.pos)
+    end
+    s = scan_bump(s)
+    s = scan_skip_ws(s)
+    let xs: list[Json] = []
+    if scan_peek(s) == 93 begin
+        s = scan_bump(s)
+        return json_ok_at(s.pos, json_arr_v(xs))
+    end
+    let more = 1
+    while more == 1 begin
+        let st = json_value(text, s.pos)
+        if st.ok == 0 begin
+            return json_fail(st.pos)
+        end
+        let v: Json = st.value
+        xs = xs + [Json { kind = v.kind, b = v.b, n = v.n, f = v.f, s = v.s, a = v.a, keys = v.keys, vals = v.vals }]
+        s = Scan { src = text, pos = st.pos }
+        s = scan_skip_ws(s)
+        if scan_peek(s) == 44 begin
+            s = scan_bump(s)
+            s = scan_skip_ws(s)
+            if scan_peek(s) == 93 or scan_eof(s) == 1 begin
+                return json_fail(s.pos)
+            end
+        end elseif scan_peek(s) == 93 begin
+            s = scan_bump(s)
+            more = 0
+        end else begin
+            return json_fail(s.pos)
+        end
+    end
+    return json_ok_at(s.pos, json_arr_v(xs))
+end
+
+fn json_object(text: str, pos: i64) -> JsonSt begin
+    let s = Scan { src = text, pos = pos }
+    if scan_peek(s) != 123 begin
+        return json_fail(s.pos)
+    end
+    s = scan_bump(s)
+    s = scan_skip_ws(s)
+    let keys: list[str] = []
+    let vals: list[Json] = []
+    if scan_peek(s) == 125 begin
+        s = scan_bump(s)
+        return json_ok_at(s.pos, json_obj_v(keys, vals))
+    end
+    let more = 1
+    while more == 1 begin
+        s = scan_skip_ws(s)
+        if scan_peek(s) != 34 begin
+            return json_fail(s.pos)
+        end
+        let ks = json_string(text, s.pos)
+        if ks.ok == 0 begin
+            return json_fail(ks.pos)
+        end
+        let key: str = ks.value.s
+        s = Scan { src = text, pos = ks.pos }
+        s = scan_skip_ws(s)
+        if scan_peek(s) != 58 begin
+            return json_fail(s.pos)
+        end
+        s = scan_bump(s)
+        let st = json_value(text, s.pos)
+        if st.ok == 0 begin
+            return json_fail(st.pos)
+        end
+        let v: Json = st.value
+        keys = keys + [key]
+        vals = vals + [Json { kind = v.kind, b = v.b, n = v.n, f = v.f, s = v.s, a = v.a, keys = v.keys, vals = v.vals }]
+        s = Scan { src = text, pos = st.pos }
+        s = scan_skip_ws(s)
+        if scan_peek(s) == 44 begin
+            s = scan_bump(s)
+            s = scan_skip_ws(s)
+            if scan_peek(s) == 125 or scan_eof(s) == 1 begin
+                return json_fail(s.pos)
+            end
+        end elseif scan_peek(s) == 125 begin
+            s = scan_bump(s)
+            more = 0
+        end else begin
+            return json_fail(s.pos)
+        end
+    end
+    return json_ok_at(s.pos, json_obj_v(keys, vals))
+end
+
+fn json_parse(src: str) -> JsonParse begin
+    let s = scan_new(src)
+    s = scan_skip_ws(s)
+    if scan_eof(s) == 1 begin
+        return JsonParse { ok = 0, value = json_dummy() }
+    end
+    let st = json_value(src, s.pos)
+    if st.ok == 0 begin
+        return JsonParse { ok = 0, value = json_dummy() }
+    end
+    s = Scan { src = src, pos = st.pos }
+    s = scan_skip_ws(s)
+    if scan_eof(s) == 0 begin
+        return JsonParse { ok = 0, value = json_dummy() }
+    end
+    return JsonParse { ok = 1, value = st.value }
+end

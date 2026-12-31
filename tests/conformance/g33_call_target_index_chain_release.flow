@@ -1,0 +1,15 @@
+# #108 regression: calls through index chains on list[list[fn]] run the element
+# (never a placeholder 0); also bound to a let first.
+fn main() -> i64 begin
+    let inner0: list[fn(i64) -> i64] = [|x: i64| x + 1, |x: i64| x + 2]
+    let inner1: list[fn(i64) -> i64] = [|x: i64| x + 5, |x: i64| x + 6]
+    let outer: list[list[fn(i64) -> i64]] = [inner0, inner1]
+    print(outer[1][0](0))
+    print(outer[0][1](10))
+    let k = 3
+    let o2: list[list[fn(i64) -> i64]] = [[|x: i64| x * k], [|x: i64| x + k]]
+    print(o2[1][0](4))
+    let f = o2[0][0]
+    print(f(5))
+    return 0
+end

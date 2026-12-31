@@ -1,0 +1,25 @@
+# A statement-expression block yielding `let h = g` where g = mk(k) is call-bound: the closure is handed to the
+# caller once (LSan-clean), annotated or not, as a let value, a callee temporary and a list element.
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x| x + k
+end
+alias val_fn = |k| begin
+    let g = mk(k)
+    let h = g
+    h
+end
+alias val_ann = |k| begin
+    let g: fn(i64) -> i64 = mk(k)
+    let h = g
+    h
+end
+fn main() -> i64 begin
+    let a = val_fn(1)
+    print(a(10))
+    print(val_fn(2)(3))
+    let b = val_ann(4)
+    print(b(10))
+    let l = [val_fn(5)]
+    print(l[0](1))
+    return 0
+end

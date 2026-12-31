@@ -1,0 +1,25 @@
+# Flow 1.6 channels demo — worker produces squares, main consumes
+fn squares(ch_bits: i64) -> i64 begin
+    let ch: byteptr = cast[byteptr](ch_bits)
+    let i = 1
+    while i <= 5 begin
+        channel_send(ch, i * i)
+        i = i + 1
+    end
+    channel_close(ch)
+    return 0
+end
+
+fn demo() begin
+    let ch = channel_create(3)
+    let bits: i64 = cast[i64](ch)
+    let t = thread_spawn(squares, bits)
+    let n = 0
+    while n < 5 begin
+        let v = channel_recv(ch)
+        print(v)
+        n = n + 1
+    end
+    thread_wait(t)
+    return 0
+end

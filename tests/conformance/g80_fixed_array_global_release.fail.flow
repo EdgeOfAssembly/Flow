@@ -1,0 +1,5 @@
+let g: u8[4]
+fn main() -> i64 begin
+    print(len(g))
+    return 0
+end

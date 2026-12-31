@@ -1,0 +1,11 @@
+# issue #17 / spec 04: `let q = b + 4` on a byteptr stays a byteptr (must not be typed as a list)
+fn main() -> i64 begin
+    let b: byteptr = alloca(8)
+    b[4] = 9
+    b[5] = 8
+    let q = b + 4
+    print(q[0])
+    q[1] = 3
+    print(b[5])
+    return 0
+end

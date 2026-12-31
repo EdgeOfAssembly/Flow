@@ -1,0 +1,1 @@
+^flow: shift count 64 out of range for i64 \(0\.\.63\) at .*g58_compound_shift_trap\.flow:6:[0-9]+

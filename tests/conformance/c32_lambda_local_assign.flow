@@ -1,0 +1,15 @@
+# issue #62 / spec 03 sec:lambdas: inside a lambda, its own parameters and
+# locals are assignable; captured outer values are only read.
+fn main() -> i64 begin
+    let base = 10
+    let f = |x| begin
+        let acc = base
+        acc = acc + x
+        x = x * 2
+        acc + x
+    end
+    print_str(i64_to_str(f(1)))
+    print_str(i64_to_str(f(2)))
+    print_str(i64_to_str(base))
+    return 0
+end

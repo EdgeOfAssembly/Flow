@@ -1,0 +1,21 @@
+# (--release) #97 / #96: shadowed locals (incl. C-keyword-like names and user names that look like generated ones: a__s1, sh_a_1) get reserved flow__sh_ names that cannot collide
+fn main() -> i64 begin
+    let a = 1
+    let a__s1 = 50
+    let a = a + 1
+    let log = 3
+    let log = log + 4
+    let int = 5
+    let int = int * 2
+    let sh_a_1 = 100
+    let sh_a_1 = sh_a_1 + 1
+    let f = |k| begin
+        let a = a + k
+        let log = log + a
+        return log + a__s1 + int + sh_a_1
+    end
+    print(a + a__s1)
+    print(log + int + sh_a_1)
+    print(f(1))
+    return 0
+end

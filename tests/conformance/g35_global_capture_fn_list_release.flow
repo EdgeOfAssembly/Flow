@@ -1,0 +1,23 @@
+# #104: a global list[fn] read by a lambda is the global itself: slots overwritten after
+# the lambda was made are seen, and the list is released once (ASan/LSan-clean).
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+let hs: list[fn(i64) -> i64] = [scaler(2), scaler(3)]
+fn main() -> i64 begin
+    let apply = |i: i64, x: i64| hs[i](x)
+    let total = |x: i64| begin
+        let s: i64 = 0
+        for h in hs begin
+            s = s + h(x)
+        end
+        s
+    end
+    print(apply(0, 10))
+    print(apply(1, 10))
+    print(total(10))
+    hs[0] = scaler(7)
+    print(apply(0, 10))
+    print(total(10))
+    return 0
+end

@@ -1,0 +1,7 @@
+fn other(x: f64) -> void begin print(x + 100.0) end
+fn main() -> i64 begin
+  let print = other
+  let g: fn(i64) -> fn(f64) -> void = |x: i64| print
+  g(1)(1.5)
+  return 0
+end

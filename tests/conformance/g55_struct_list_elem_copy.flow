@@ -1,0 +1,51 @@
+# #20 S5: a list[Struct] owns its element copies.  Slices, concat, map,
+# and filter results do not share struct buffers with the source, so
+# writing xs[i] = S{...} never changes them.  `let ys = xs` still aliases.
+type Pt = struct { x: i64, y: i64 }
+type Ow = struct { s: str }
+type R = enum { Ok(i64), Err(i64) }
+
+fn mk() -> list[Pt] begin
+    return [Pt { x = 1, y = 2 }, Pt { x = 3, y = 4 }]
+end
+
+fn main() -> i64 begin
+    let ps = [Pt { x = 1, y = 2 }, Pt { x = 3, y = 4 }]
+    let c = ps[0..]
+    ps[0] = Pt { x = 9, y = 9 }
+    print(c[0].x)
+    print(ps[0].x)
+    let q = ps[0]
+    ps[0] = Pt { x = 7, y = 7 }
+    print(q.x)
+    let s = ps[0..1]
+    s[0] = Pt { x = 6, y = 6 }
+    print(ps[0].x)
+    let t = ps + ps
+    ps[1] = Pt { x = 5, y = 5 }
+    print(t[1].x)
+    print(t[3].x)
+    let al = ps
+    al[1] = Pt { x = 8, y = 8 }
+    print(ps[1].x)
+    let f = filter(ps, |p| p.x > 0)
+    ps[0] = Pt { x = 2, y = 2 }
+    print(f[0].x)
+    let m = mk()
+    let mc = m[0..]
+    m[1] = Pt { x = 30, y = 30 }
+    print(mc[1].x)
+    let os = [Ow { s = "a" }, Ow { s = "b" }]
+    let oc = os[0..]
+    os[0] = Ow { s = "z" }
+    print_str(oc[0].s)
+    print_str(os[0].s)
+    let rs = [R.Ok(1), R.Err(2)]
+    let d = rs[0..]
+    rs[0] = R.Ok(9)
+    match d[0] begin
+        case Ok(v): print(v)
+        case Err(v): print(v)
+    end
+    return 0
+end

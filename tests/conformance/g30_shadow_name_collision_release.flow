@@ -1,0 +1,31 @@
+# (--release) #96 review: user names that look like the renamer's output (a__s1, x__s2, ...) never collide:
+# the renamed local skips every name the module already uses, in any fn and in any order
+fn two() -> i64 begin
+    let x = 1
+    let x = x + 1
+    let x__s1 = 10
+    let x__s2 = 20
+    let x = x * 3
+    return x + x__s1 + x__s2
+end
+fn later() -> i64 begin
+    let y = 5
+    let y = y * 2
+    let y = y + 1
+    return y
+end
+fn takes(y__s4: i64) -> i64 begin
+    let y = y__s4 + 1
+    let y = y + 1
+    return y
+end
+fn main() -> i64 begin
+    let a = 1
+    let a__s1 = 50
+    let a = a + 1
+    print(a + a__s1)
+    print(two())
+    print(later())
+    print(takes(7))
+    return 0
+end

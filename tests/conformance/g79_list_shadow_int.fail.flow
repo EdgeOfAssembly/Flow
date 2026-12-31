@@ -1,0 +1,8 @@
+# Callee parameter alias resolves in declaration scope (i64), not caller's shadowed T = f64.
+type T = i64
+fn t(xs: list[T]) -> i64 begin return xs[0] end
+fn main() -> i64 begin
+    type T = f64
+    print(t([1, 2.5]))
+    return 0
+end

@@ -1,0 +1,20 @@
+# #108: a call target that is an index chain into an unannotated nested list of lambdas.
+fn main() -> i64 begin
+    let k = 3
+    let o2 = [[|x: i64| x * k], [|x: i64| x + k]]
+    print(o2[0][0](4))
+    let f = o2[1][0]
+    print(f(4))
+    print(o2[0][0](5) + o2[1][0](6))
+    let r = o2[0]
+    print(r[0](4))
+    let o3 = [[[|x: i64| x - k]]]
+    print(o3[0][0][0](10))
+    let o4 = [[|x| x * k]]
+    print(o4[0][0](7))
+    let o5 = [[|a: i64| |b: i64| a * b + k]]
+    print(o5[0][0](2)(5))
+    let o6 = [[|x: f64| x * 0.5]]
+    print(o6[0][0](3.0))
+    return 0
+end

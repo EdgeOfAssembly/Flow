@@ -1,0 +1,12 @@
+# Safe-runtime 3b (Arch): float -> u8 cast of fv(-1.0) / zero() traps in DEBUG
+fn fv(x: f64) -> f64 begin
+    return x
+end
+fn zero() -> f64 begin
+    return 0.0
+end
+fn main() -> i64 begin
+    print(1)
+    print(cast[u8](fv(-1.0) / zero()))
+    return 0
+end

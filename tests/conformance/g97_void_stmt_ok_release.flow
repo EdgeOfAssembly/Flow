@@ -1,0 +1,14 @@
+fn say(x: i64) -> void begin
+    print(x)
+end
+fn main() -> i64 begin
+    say(1)
+    let h = |x: i64| say(x)
+    h(2)
+    let b = |x: i64| begin
+        say(x)
+    end
+    b(3)
+    print(4)
+    return 0
+end

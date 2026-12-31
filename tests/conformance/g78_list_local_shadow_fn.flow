@@ -1,0 +1,24 @@
+# A local variable shadowing a top-level function name wins inside a list literal.
+fn helper() -> i64 begin
+    return 1
+end
+
+fn label() -> str begin
+    return "fn"
+end
+
+fn main() -> i64 begin
+    let helper = 5
+    let xs = [helper, 1]
+    print(xs[0])
+    print(xs[1])
+
+    let ys = [2, helper]
+    print(ys[1])
+
+    let label = "local"
+    let ss = [label, "ok"]
+    print(ss[0])
+
+    return 0
+end

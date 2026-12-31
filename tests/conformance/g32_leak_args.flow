@@ -1,0 +1,31 @@
+# #58: a fn-returning call passed straight as an argument is an owned temp,
+# released after the call; a thread keeps its own reference. A discarded
+# fn-returning call statement is released too.
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+
+fn mk(k: i64) -> fn() -> i64 begin
+    return | | k + 1
+end
+
+fn apply(f: fn(i64) -> i64, x: i64) -> i64 begin
+    return f(x)
+end
+
+fn main() -> i64 begin
+    let total = 0
+    for i in 0..1000 begin
+        total = total + apply(scaler(i), 2)
+        scaler(i)
+    end
+    print(total)
+    let sum = 0
+    for i in 0..200 begin
+        let t = thread_spawn(mk(i))
+        sum = sum + thread_wait(t)
+    end
+    print(sum)
+    print(scaler(3)(4))
+    return 0
+end

@@ -1,0 +1,5 @@
+# Constant unary minus of the octal i64 minimum is a compile error like decimal.
+fn main() -> i64 begin
+    print(-(-0o1000000000000000000000))
+    return 0
+end

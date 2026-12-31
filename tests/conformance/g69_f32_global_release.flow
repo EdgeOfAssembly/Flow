@@ -1,0 +1,16 @@
+# Deferred f32 globals compute in f32, like f32 locals.
+type F = f32
+let g: f32 = 16777217.0 % 3.0
+let h: F = 16777217.0 % 3.0
+fn two() -> f32 = 2.0
+let i = two()
+let j: f32 = two()
+fn main() -> i64 begin
+    let l: f32 = 16777217.0 % 3.0
+    print(l)
+    print(g)
+    print(h)
+    print(i)
+    print(j)
+    return 0
+end

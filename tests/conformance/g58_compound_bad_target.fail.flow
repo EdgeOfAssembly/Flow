@@ -1,0 +1,5 @@
+# #42: a literal is not an assignment target.
+fn main() -> i64 begin
+    1 += 2
+    return 0
+end

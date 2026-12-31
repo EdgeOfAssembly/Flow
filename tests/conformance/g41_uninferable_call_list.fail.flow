@@ -1,0 +1,11 @@
+# #156: spin has no inferable result type (its only return is a call of itself).
+fn spin(n) begin
+    print(n)
+    return spin(n + 1)
+end
+type P = struct { a: i64 }
+fn main() -> i64 begin
+    let xs = [1, spin(0)]
+    print(xs[0])
+    return 0
+end

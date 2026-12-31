@@ -1,0 +1,41 @@
+# #128 review: a lambda in a match arm captures the arm's payload bind with the payload's
+# real type. f64 and f32 payloads must not be truncated to int64.
+type Num = enum { D(f64), S(f32), I(i64), None }
+fn probe(n: Num) -> f64 begin
+    let r: f64 = 0.0
+    match n begin
+        case D(v): begin
+            let g = |k: i64| v * 2.0
+            let h = |k: i64| v
+            print(h(1))
+            r = g(1)
+        end
+        case S(v): begin
+            let g = |k: i64| v
+            print(g(1))
+            r = 1.0
+        end
+        case I(v): begin
+            let g = |k: i64| v + k
+            r = g(1)
+        end
+        case None: r = -1.0
+    end
+    return r
+end
+fn main() -> i64 begin
+    print(probe(Num.D(2.25)))
+    print(probe(Num.S(1.5f)))
+    print(probe(Num.I(41)))
+    let e = Num.D(0.75)
+    match e begin
+        case D(v): begin
+            let g = |k: f64| v + k
+            print(g(0.25))
+        end
+        case S(v): print(0)
+        case I(v): print(0)
+        case None: print(0)
+    end
+    return 0
+end

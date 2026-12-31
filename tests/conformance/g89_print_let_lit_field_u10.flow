@@ -1,0 +1,26 @@
+type I = f64
+type H = fn(fn(f64) -> void) -> i64
+fn use(f: fn(f64) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+type S = struct { f: fn(fn(f64) -> void) -> i64 }
+type L = struct { xs: list[S] }
+fn mk() -> fn(fn(f64) -> void) -> i64 begin
+    return use
+end
+fn mks() -> S begin
+    return S { f = use }
+end
+fn mkl() -> list[S] begin
+    return [S { f = use }]
+end
+fn mk2[T](x: T) -> S begin
+    return S { f = use }
+end
+fn main() -> i64 begin
+    type I = i64
+    let t = (S { f = use }).f
+    t(print)
+    return 0
+end

@@ -1,0 +1,69 @@
+# #156: calls whose result type CAN be inferred keep working: recursive fns with a base case, mutual recursion, tail-recursive procedures, list-returning let-bound lambdas, an annotated fn.
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1, n + 2]
+end
+fn fact(n) begin
+    if n == 0 begin
+        return 1
+    end
+    return n * fact(n - 1)
+end
+fn ping(n) begin
+    if n == 0 begin
+        return 0
+    end
+    return pong(n - 1)
+end
+fn pong(n) begin
+    if n == 0 begin
+        return 1
+    end
+    return ping(n - 1)
+end
+fn rep(n, s) begin
+    if n == 0 begin
+        return ""
+    end
+    return s + rep(n - 1, s)
+end
+fn serve(n) begin
+    if n >= 2 begin
+        return 7
+    end
+    return serve(n + 1)
+end
+fn loop2(n) begin
+    print(n)
+    if n < 2 begin
+        loop2(n + 1)
+    end
+end
+fn down(n: i64) -> i64 begin
+    if n == 0 begin
+        return 0
+    end
+    return down(n - 1)
+end
+fn main() -> i64 begin
+    let f = |n| mk(n)
+    let r = f(3)
+    print(len(r))
+    print(len(f(5)))
+    let id = |xs: list[i64]| xs
+    let q = id(mk(1))
+    print(len(q))
+    let g = |n: i64| mk(n)
+    let z = g(2)
+    print(len(z))
+    print(fact(5))
+    print(ping(3))
+    print_str(rep(3, "ab"))
+    print(serve(0))
+    loop2(0)
+    let d: i64 = down(3)
+    print(d)
+    let h = |n: i64| fact(n) + 1
+    print(h(3))
+    print(len("abc"))
+    return 0
+end

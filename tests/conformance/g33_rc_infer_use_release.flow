@@ -1,0 +1,52 @@
+// #119 S2 (PR #162 review): an inferred list stored into a struct field, passed to fns that mutate it, returned, built in a loop, and reassigned while aliased.
+// The list types are INFERRED (no annotation); they own their elements exactly like list[list[T]].
+type Box = struct { items: list[list[i64]] }
+fn mk(n: i64) -> list[i64] begin
+    return [n, n + 1]
+end
+fn total(xs: list[list[i64]]) -> i64 begin
+    let t = 0
+    for r in xs begin
+        t = t + r[0]
+    end
+    return t
+end
+fn clobber(xs: list[list[i64]]) -> i64 begin
+    xs[0] = [100]
+    return xs[1][0]
+end
+fn give() -> list[list[i64]] begin
+    let ll = [mk(1), mk(2)]
+    let k = ll[0]
+    ll[1] = k
+    return ll
+end
+fn main() -> i64 begin
+    let ll = [[1, 2], [3, 4]]
+    let bx = Box { items = ll }
+    let first = ll[0]
+    ll[0] = [9]
+    print(bx.items[0][0])
+    print(first[0])
+    bx.items = [mk(5)]
+    print(ll[0][0])
+    print(total(ll))
+    print(clobber(ll))
+    print(ll[0][0])
+    let g = give()
+    print(g[1][1])
+    let i = 0
+    while i < 3 begin
+        let loc = [mk(i), mk(i + 10)]
+        let e = loc[1]
+        loc[1] = loc[0]
+        print(e[0] + loc[1][0])
+        i = i + 1
+    end
+    let tt = [[1], [2]]
+    let sh = tt
+    tt = [[3]]
+    print(sh[1][0])
+    print(tt[0][0])
+    return 0
+end

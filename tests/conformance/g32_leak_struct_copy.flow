@@ -1,0 +1,42 @@
+# #58: copying a struct that holds closures retains each fn field; the copy
+# and the original are released independently (no double free, no leak).
+type Op = struct { name: str, run: fn(i64) -> i64 }
+type Pair = struct { a: Op, b: Op }
+
+fn scaler(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+
+fn make_op(k: i64) -> Op begin
+    let o = Op { name = "m", run = scaler(k) }
+    return o
+end
+
+fn run_twice(o: Op, x: i64) -> i64 begin
+    return o.run(o.run(x))
+end
+
+fn main() -> i64 begin
+    let o: Op = Op { name = "a", run = scaler(3) }
+    let p: Op = o
+    o.run = scaler(5)
+    print(p.run(2))
+    print(o.run(2))
+    let q: Op = make_op(7)
+    print(run_twice(q, 1))
+    print(run_twice(make_op(2), 1))
+    let pr: Pair = Pair { a = o, b = p }
+    o.run = scaler(11)
+    print(pr.a.run(1) + pr.b.run(1))
+    let k = 4
+    let h = |x| o.run(x) + p.run(x) + k
+    o.run = scaler(0)
+    print(h(1))
+    for i in 0..500 begin
+        let c: Op = o
+        c.run = scaler(i)
+        o = c
+    end
+    print(o.run(2))
+    return 0
+end

@@ -1,0 +1,5 @@
+# Audit G5: a literal that does not fit u8 is a compile error
+fn main() -> i64 begin
+    let c: u8 = 300
+    return 0
+end

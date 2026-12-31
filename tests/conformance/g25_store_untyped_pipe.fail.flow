@@ -1,0 +1,12 @@
+# issue #58 step 1: pipe LHS into untyped store(f) is argument 0.
+type Holder = struct { f: fn(i64) -> i64 }
+
+fn store(f) -> Holder begin
+    return Holder { f = f }
+end
+
+fn main() -> i64 begin
+    let n = 3
+    let h = (|x| x + n) |> store
+    return 0
+end

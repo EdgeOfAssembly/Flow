@@ -1,0 +1,12 @@
+# A declared `-> fn(f32) -> f32` is not satisfied by a returned `|x: i64| x`: rejected.
+fn brbad2(c: i64) -> fn(f32) -> f32 begin
+    if c == 1 begin
+        return |x: f32| x * 0.25f
+    end
+    return |x: i64| x
+end
+fn main() -> i64 begin
+    let p = brbad2(1)
+    print(p(1.0f))
+    return 0
+end

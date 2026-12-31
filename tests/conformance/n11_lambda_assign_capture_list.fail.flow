@@ -1,0 +1,12 @@
+# issue #62 / spec 03 sec:lambdas: list contents are not writable through a
+# capture.  `xs[i] = v` on a captured (annotated) list[i64] is rejected with
+# the capture error, not a later inference/emit diagnostic.
+fn main() -> i64 begin
+    let xs: list[i64] = [1, 2, 3]
+    let set0 = |v| begin
+        xs[0] = v
+        0
+    end
+    print(set0(9))
+    return 0
+end

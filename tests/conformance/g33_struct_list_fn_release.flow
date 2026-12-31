@@ -1,0 +1,13 @@
+# #140: list[fn(i64) -> P]: a call through an element returns a P.
+type P = struct { x: i64 }
+fn dbl(a: i64) -> P begin
+    return P { x = a * 2 }
+end
+fn main() -> i64 begin
+    let fs: list[fn(i64) -> P] = [|a: i64| P { x = a }, dbl]
+    let q = fs[1](5)
+    print(q.x)
+    let r = fs[0](7)
+    print(r.x + q.x)
+    return 0
+end

@@ -1,0 +1,3 @@
+@thread
+fn a() -> u64 begin return 18446744073709551615u end
+fn main() -> i64 begin let t = a() print(thread_wait(t)) return 0 end

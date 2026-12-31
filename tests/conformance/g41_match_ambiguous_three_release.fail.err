@@ -1,0 +1,1 @@
+ambiguous match: variants \(Y\) exist in enums A, B and C; annotate the scrutinee's type

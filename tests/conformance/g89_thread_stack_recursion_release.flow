@@ -1,0 +1,29 @@
+# Thread stacks: musl's default thread stack is 128 KiB, so a thread created
+# with default attributes overflowed after ~250 recursion levels. Flow threads
+# get an 8 MiB stack, so deep recursion on an @thread fn's thread (it calls a
+# recursive fn) and inside a thread_spawn closure must complete like on the
+# main thread. 10000 levels: debug builds keep a 512-byte argument buffer per
+# frame, so 20000 levels would exceed even 8 MiB in debug mode. (Calling an
+# @thread fn itself spawns a new thread, so the recursion goes through a plain fn.)
+fn depth(n: i64) -> i64 begin
+    let pad: i64 = n
+    if n <= 0 begin
+        return 0
+    end
+    let r: i64 = depth(n - 1)
+    return r + pad - n + 1
+end
+
+@thread
+fn run_depth(n: i64) -> i64 begin
+    return depth(n)
+end
+
+fn main() -> i64 begin
+    let h = run_depth(10000)
+    print(thread_wait(h))
+    let t = thread_spawn(| | depth(10000))
+    print(thread_wait(t))
+    print(depth(10000))
+    return 0
+end

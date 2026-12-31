@@ -1,0 +1,8 @@
+# 03-core-syntax.tex, Relational and Equality: str ordering is bytewise
+fn main() -> i64 begin
+    print("x" == "x")
+    print("x" != "y")
+    print(true == true)
+    print(true != false)
+    return 0
+end

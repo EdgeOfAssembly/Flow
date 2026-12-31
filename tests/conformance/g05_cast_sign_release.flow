@@ -1,0 +1,15 @@
+# Safe-runtime 3b (Arch): --release cast[T] keeps the defined (modular) conversion, no trap
+fn id(x: i64) -> i64 begin
+    return x
+end
+fn idu(x: u64) -> u64 begin
+    return x
+end
+fn main() -> i64 begin
+    print(cast[u64](id(-1)) == 0xffffffffffffffff)
+    print(cast[i64](idu(0xffffffffffffffff)))
+    print(cast[u8](id(-1)))
+    print(cast[i8](id(200)))
+    print(cast[i16](idu(40000)))
+    return 0
+end

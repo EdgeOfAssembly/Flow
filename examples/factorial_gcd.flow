@@ -1,0 +1,8 @@
+# factorial + gcd via algos.flow
+import "algos.flow"
+
+fn demo() begin
+    print(factorial(5).value)
+    print(gcd(48, 18).value)
+    return 0
+end

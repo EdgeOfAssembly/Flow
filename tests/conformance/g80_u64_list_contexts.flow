@@ -1,0 +1,36 @@
+# #215: list[u64] contexts beyond let/return/param: struct fields, typed lambdas and
+# lambda params, expression-bodied fns, `+` / `+=` next to a list[u64], deep nesting.
+type B = struct { u: list[u64], g: list[list[u64]] }
+fn mk() -> list[u64] = [18446744073709551615, 7]
+fn id[T](x: T) -> T begin
+    return x
+end
+fn main() -> i64 begin
+    let u: u64 = 18446744073709551615
+    let b = B { u = [u, 1], g = [[], [u]] }
+    print(b.u)
+    print(b.g)
+    let g: fn() -> list[u64] = | | [u, 2]
+    print(g())
+    let h = |xs: list[list[u64]]| xs
+    print(h([[u], []]))
+    print(mk())
+    let a: list[u64] = []
+    a += [u]
+    a = a + [3]
+    print(a)
+    print(a + [u])
+    print([4] + a)
+    let c = [5] + a
+    print(c)
+    let d: list[list[list[list[list[list[list[list[list[list[u64]]]]]]]]]] = [[[[[[[[[[u]]]]]]]]]]
+    print(d)
+    let n: list[list[u64]] = [[u]]
+    print([[3]] + n)
+    print(n + [[u]])
+    let n3: list[list[list[u64]]] = [[[u]]]
+    print([[[3]]] + n3)
+    let p: list[u64] = id([u, 1])
+    print(p)
+    return 0
+end

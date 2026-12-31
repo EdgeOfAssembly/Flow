@@ -1,0 +1,19 @@
+# algos.flow power_iteration: iters=0 returns the normalized start vector
+# ones(n,1) / ||ones||, not the unnormalized ones vector
+import "algos.flow"
+fn main() -> i64 begin
+    let A = matrix[
+        [2.0, 1.0],
+        [1.0, 2.0]
+    ]
+    let r = power_iteration(A, 2, 0)
+    let expect = 1.0 / sqrt(2.0)
+    print(r.ok)
+    print(r.value[0, 0] == expect)
+    print(r.value[1, 0] == expect)
+    let s = pagerank_lite(A, 2, 0)
+    print(s.ok)
+    print(s.value[0, 0] == expect)
+    print(s.value[1, 0] == expect)
+    return 0
+end

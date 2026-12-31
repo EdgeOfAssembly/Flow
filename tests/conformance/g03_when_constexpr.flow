@@ -1,0 +1,22 @@
+# Audit G3, spec 06: literals, DEBUG/RELEASE/PLATFORM/ARCH, and/or/not, ==/!=, integer arithmetic
+fn main() -> i64 begin
+    when 2 * 3 == 6 and DEBUG begin
+        print(1)
+    end
+    when 1 + 1 != 2 or RELEASE begin
+        print(99)
+    end
+    when not (PLATFORM == "no-such-os") begin
+        print(2)
+    end
+    when PLATFORM == "linux" begin
+        print(3)
+    end
+    when ARCH == "x86_64" begin
+        print(4)
+    end
+    when true begin
+        print(5)
+    end
+    return 0
+end

@@ -1,0 +1,50 @@
+# #44: builtin abs / min / max on i64 (and floats). Each argument is evaluated once.
+let calls: i64 = 0
+fn bump(x: i64) -> i64 begin
+    calls = calls + 1
+    return x
+end
+fn id8(x: i8) -> i8 begin return x end
+fn id32(x: i32) -> i32 begin return x end
+fn idu(x: u64) -> u64 begin return x end
+fn idu32(x: u32) -> u32 begin return x end
+fn idf(x: f64) -> f64 begin return x end
+fn idmin() -> i64 begin return -9223372036854775807 - 1 end
+fn main() -> i64 begin
+    print(abs(0 - 5))
+    print(abs(-42))
+    print(abs(0))
+    print(abs(42))
+    print(abs(9223372036854775807))
+    print(abs(id8(-128)))
+    print(abs(id32(-2147483648)))
+    print(abs(idu32(7)))
+    print(min(-3, 2))
+    print(min(2, -3))
+    print(max(-3, 2))
+    print(max(2, -3))
+    print(min(5, 5))
+    print(max(idmin(), 9223372036854775807) == 9223372036854775807)
+    print(min(idmin(), 9223372036854775807) == idmin())
+    print(min(idmin(), idmin()) == idmin())
+    print(max(idmin(), -1) == -1)
+    print(min(bump(0 - 7), bump(3)))
+    print(max(bump(4), bump(0 - 9)))
+    print(abs(bump(0 - 11)))
+    print(calls)
+    print((0 - 5) |> abs)
+    print((0 - 5).abs())
+    print(3 |> min(8))
+    print(3.max(8))
+    print(min(idu(18446744073709551615), idu(5)))
+    print(max(idu(18446744073709551615), idu(5)))
+    print(abs(idu(18446744073709551615)))
+    print(min(idu(18446744073709551615), -1) == -1)
+    print(max(idu(5), -1))
+    print(min(-1, idu(5)) == -1)
+    print(abs(0.0 - 2.5))
+    print(min(1.5, 2))
+    print(max(idf(0.0 - 1.0), 0.5))
+    print(1.0 / abs(0.0 - 0.0) > 0.0)
+    return 0
+end

@@ -1,0 +1,10 @@
+# #128: a struct global captured by a lambda is read by reference: a later field
+# write is visible to the lambda (#145 depends on this).
+type P = struct { x: i64, y: f64 }
+let g = P { x = 4, y = 1.5 }
+fn main() -> i64 begin
+    let f = |k: i64| g.x + k
+    g.x = 40
+    print(f(0))
+    return 0
+end

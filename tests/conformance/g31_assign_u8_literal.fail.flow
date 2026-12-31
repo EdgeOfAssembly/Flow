@@ -1,0 +1,6 @@
+# Assignment of a constant that does not fit the target (same rule as annotated let, #38 follow-up).
+fn main() -> i64 begin
+    let x: u8 = 0
+    x = 300
+    return 0
+end

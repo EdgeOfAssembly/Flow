@@ -1,0 +1,8 @@
+# RELEASE: unary minus of an unsigned value wraps modulo 2^N (spec 04).
+fn id(x: u8) -> u8 begin
+    return x
+end
+fn main() -> i64 begin
+    print(-id(5))
+    return 0
+end

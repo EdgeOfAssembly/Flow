@@ -1,0 +1,100 @@
+# #100/#101 (release): implicit lossless integer widening is allowed in annotated let,
+# assignment, call arguments and return values:
+#   uN -> strictly wider iM, uN -> wider uM, iN -> wider iM.
+fn idu8(v: u8) -> u8 begin
+    return v
+end
+fn idu16(v: u16) -> u16 begin
+    return v
+end
+fn idu32(v: u32) -> u32 begin
+    return v
+end
+fn idi8(v: i8) -> i8 begin
+    return v
+end
+fn idi32(v: i32) -> i32 begin
+    return v
+end
+fn take_i16(x: i16) -> i16 begin
+    return x
+end
+fn take_i32(x: i32) -> i32 begin
+    return x
+end
+fn take_i64(x: i64) -> i64 begin
+    return x
+end
+fn take_u64(x: u64) -> u64 begin
+    return x
+end
+fn ret_i16(b: u8) -> i16 begin
+    return b
+end
+fn ret_i32(b: u16) -> i32 begin
+    b
+end
+fn ret_i64(w: u32) -> i64 = w
+fn ret_u64(b: u8) -> u64 begin
+    return b
+end
+fn ret_i64_i(v: i8) -> i64 begin
+    return v
+end
+fn main() -> i64 begin
+    let b: u8 = idu8(250)
+    let h: u16 = idu16(60000)
+    let w: u32 = idu32(4000000000)
+    let c: i8 = idi8(-5)
+    let m: i32 = idi32(-7)
+    # annotated let
+    let a1: i16 = b
+    let a2: i32 = b
+    let a3: i64 = b
+    let a4: i32 = h
+    let a5: i64 = h
+    let a6: i64 = w
+    let a7: u16 = b
+    let a8: u64 = w
+    let a9: i64 = c
+    let a10: i32 = c
+    print(a1)
+    print(a2)
+    print(a3)
+    print(a4)
+    print(a5)
+    print(a6)
+    print(a7)
+    print(a8)
+    print(a9)
+    print(a10)
+    # assignment
+    let t1: i64 = 0
+    let t2: u64 = 0
+    let t3: i32 = 0
+    t1 = b
+    print(t1)
+    t1 = w
+    print(t1)
+    t2 = h
+    print(t2)
+    t3 = c
+    print(t3)
+    # call arguments
+    print(take_i16(b))
+    print(take_i32(h))
+    print(take_i64(w))
+    print(take_i64(b))
+    print(take_u64(b))
+    print(take_i64(m))
+    print(take_i32(x: b))
+    # return values
+    print(ret_i16(b))
+    print(ret_i32(h))
+    print(ret_i64(w))
+    print(ret_u64(b))
+    print(ret_i64_i(c))
+    # fitting literals in arguments and returns
+    print(take_i16(300))
+    return 0
+end

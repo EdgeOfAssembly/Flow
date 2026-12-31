@@ -1,0 +1,24 @@
+# #108: a call through a fn value obtained by a chained index, a field, or a
+# call result (not only through a bare name) uses the closure, not a placeholder 0.
+# The row locals are owned list[fn] values; `outer` (a list[list[fn]]) retains
+# its inner lists and releases them when dropped (#107).
+fn add_n(n: i64) -> fn(i64) -> i64 begin
+    return |x| x + n
+end
+
+type Op = struct { run: fn(i64) -> i64 }
+type Bag = struct { fs: list[fn(i64) -> i64] }
+
+fn main() -> i64 begin
+    let row0: list[fn(i64) -> i64] = [add_n(1), add_n(2)]
+    let row1: list[fn(i64) -> i64] = [add_n(5), add_n(7)]
+    let outer: list[list[fn(i64) -> i64]] = [row0, row1]
+    print(outer[1][0](0))
+    print(outer[0][1](10))
+    let o: Op = Op { run = add_n(3) }
+    print(o.run(4))
+    let b: Bag = Bag { fs = [add_n(8), add_n(9)] }
+    print(b.fs[1](1))
+    print(add_n(6)(2))
+    return 0
+end

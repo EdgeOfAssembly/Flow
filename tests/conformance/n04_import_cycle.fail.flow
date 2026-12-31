@@ -1,0 +1,6 @@
+# Self-import cycle must be rejected even with include-once deduplication.
+import "n04_import_cycle.fail.flow"
+
+fn main() -> i64 begin
+    return 0
+end

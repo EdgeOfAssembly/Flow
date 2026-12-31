@@ -1,0 +1,36 @@
+# #58: a call through a fn value holds the closure for the whole call, so a
+# callee that overwrites its own slot (global, field, list slot, local) or an
+# argument that reassigns the callee cannot free the running closure.
+type Op = struct { run: fn(i64) -> i64 }
+
+let g: fn(i64) -> i64 = |x| x
+
+fn plain(x: i64) -> i64 begin
+    return x
+end
+
+fn reset() -> i64 begin
+    g = plain
+    return 0
+end
+
+fn mk(k: i64) -> fn(i64) -> i64 begin
+    return |x| reset() + x + k
+end
+
+fn make(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+
+fn main() -> i64 begin
+    g = mk(40)
+    print(g(2))
+    print(g(2))
+    let f = make(5)
+    print(f((f = make(6))(1)))
+    let o = Op { run = make(3) }
+    print(o.run((o.run = make(4))(1)))
+    let xs: list[fn(i64) -> i64] = [make(2)]
+    print(xs[0]((xs[0] = make(9))(1)))
+    return 0
+end

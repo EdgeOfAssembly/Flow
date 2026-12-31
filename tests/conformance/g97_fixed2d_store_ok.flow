@@ -1,0 +1,14 @@
+type O = struct { m: u8[2][2] }
+fn main() -> i64 begin
+    let m: u8[2][2] = [[1, 2], [3, 4]]
+    let o: O = O { m = [[1, 2], [3, 4]] }
+    let z: i64 = 300
+    let w: u8 = 9
+    m[1][0] = 255
+    m[0][1] = w
+    o.m[1][1] = ~0
+    print(m[1][0])
+    print(m[0][1])
+    print(o.m[1][1])
+    return 0
+end

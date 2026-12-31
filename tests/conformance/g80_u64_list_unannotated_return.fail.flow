@@ -1,0 +1,8 @@
+# A u64 list literal with no list[u64] context must be annotated
+fn mk(u: u64) begin
+    return [u, 1]
+end
+fn main() -> i64 begin
+    print(mk(18446744073709551615))
+    return 0
+end

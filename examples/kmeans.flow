@@ -1,0 +1,9 @@
+# k-means via standard library (matrix.flow)
+import "matrix.flow"
+
+fn demo() begin
+    let data = matrix[[1.0,1.0],[1.5,2.0],[3.0,4.0],[5.0,7.0],[3.5,5.0],[4.5,5.0]]
+    let r = kmeans(data, 2, 10)
+    print(matrix_rows(r)); print(matrix_cols(r)); print("ok")
+    return 0
+end

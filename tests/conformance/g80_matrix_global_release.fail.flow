@@ -1,0 +1,5 @@
+let g: matrix[3, 2]
+fn main() -> i64 begin
+    print(matrix_rows(g))
+    return 0
+end

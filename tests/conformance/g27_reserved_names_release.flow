@@ -1,0 +1,39 @@
+# #85: struct fields, locals, parameters, globals and captures named like libc macros or
+# other reserved C names (errno, stdin, stdout, assert, NULL, EOF, ...) behave like any name.
+type Rec = struct { errno: i64, stdin: i64, NULL: i64, assert: i64, stdout: f64, EOF: i64 }
+type Op = struct { errno: fn(i64) -> i64, time: i64 }
+@net
+type Hdr = struct { errno: u16, stdin: u32 }
+let stdout = 3
+let assert = 4
+fn bump(x: i64) -> i64 = x + 1
+fn f(NULL: i64, EOF: i64) -> i64 begin
+    return NULL * 10 + EOF
+end
+fn g(r: Rec) -> i64 begin
+    return r.errno + r.assert
+end
+fn main() -> i64 begin
+    let stdin = 7
+    let errno = 100
+    let r = Rec { errno = 1, stdin = 2, NULL = 3, assert = 5, stdout = 1.5, EOF = 6 }
+    print(r.errno + r.stdin + r.NULL + r.assert + r.EOF)
+    print(r.stdout)
+    r.errno = 40
+    r.stdout = 2.5
+    print(g(r))
+    print(r.stdout)
+    print(stdout + assert + stdin + errno)
+    print(f(4, 2))
+    let o = Op { errno = bump, time = 9 }
+    print(o.errno(41) + o.time)
+    let xs = [Rec { errno = 1, stdin = 0, NULL = 0, assert = 0, stdout = 0.0, EOF = 0 }]
+    xs[0].errno = 8
+    print(xs[0].errno)
+    let hd: Hdr = Hdr { errno = 0x1234, stdin = 7 }
+    hd.errno = 0x4321
+    print(hd.errno + hd.stdin)
+    let h = |EOF: i64| EOF + errno + stdin
+    print(h(1))
+    return 0
+end

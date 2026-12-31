@@ -1,0 +1,5 @@
+# Audit G5: constant division by zero is a compile error
+fn main() -> i64 begin
+    print(10 / 0)
+    return 0
+end

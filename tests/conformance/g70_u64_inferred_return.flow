@@ -1,0 +1,76 @@
+# Unannotated functions that return u64 values return u64.
+type E = enum { A, B }
+fn a() begin return 18446744073709551615u end
+fn b() begin 18446744073709551615u end
+fn c(x: u64) = x
+fn d(x: u64) begin return x end
+fn e() begin
+    let u: u64 = 18446744073709551615
+    return u
+end
+fn f(n: i64) begin
+    if n > 0 begin return 18446744073709551615u end
+    return 1 + 2
+end
+fn g() begin return later() end
+fn later() begin return 0xFFFFFFFFFFFFFFFF end
+fn r(n: i64) begin
+    if n == 0 begin return 18446744073709551615u end
+    return r(n - 1)
+end
+fn radd(n: i64) begin
+    if n == 0 begin return 18446744073709551614u end
+    return radd(n - 1) + 1u
+end
+fn rlet(n: i64) begin
+    if n == 0 begin return 18446744073709551615u end
+    let x = rlet(n - 1)
+    return x
+end
+fn ma(n: i64) begin
+    if n == 0 begin return 18446744073709551615u end
+    return mb(n - 1)
+end
+fn mb(n: i64) begin return ma(n) end
+fn mret(ev: E) begin
+    match ev begin
+    case A: return 18446744073709551615u
+    case B: return 1u
+    end
+end
+fn u32mix(x: u32) begin
+    if x > 0 begin return 18446744073709551615u end
+    return x
+end
+fn h[T](x: T) begin return x end
+fn main() -> i64 begin
+    let u: u64 = 18446744073709551615
+    print(a())
+    print(b())
+    print(c(u))
+    print(d(u))
+    print(e())
+    print(f(1))
+    print(f(0))
+    print(g())
+    print(r(3))
+    print(radd(1))
+    print(rlet(2))
+    print(ma(1))
+    print(mb(0))
+    print(mret(E.A))
+    print(mret(E.B))
+    print(u32mix(1))
+    print(u32mix(0))
+    print(h(u))
+    print(h(ma(1)))
+    let xs = [a()]
+    print(xs[0])
+    let v = a()
+    print(v)
+    let fv = a
+    print(fv())
+    fn inner() begin return 18446744073709551615u end
+    print(inner())
+    return 0
+end

@@ -1,0 +1,5 @@
+# Safe-runtime 3b (Arch): as[u8] of a constant that does not fit is a compile error, like cast[u8]
+fn main() -> i64 begin
+    print(as[u8](300))
+    return 0
+end

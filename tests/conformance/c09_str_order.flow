@@ -1,0 +1,9 @@
+# 03-core-syntax.tex sec:relops: ordering on str is bytewise (strcmp)
+fn main() -> i64 begin
+    print("B" < "a")
+    print("abc" < "abd")
+    print("" < "a")
+    print("ab" < "a")
+    print("b" >= "b")
+    return 0
+end

@@ -1,0 +1,6 @@
+# Audit G2c, spec 05: constant index against a known length is a compile error
+fn main() -> i64 begin
+    let a: u8[4]
+    a[7] = 1
+    return 0
+end

@@ -1,0 +1,41 @@
+# #138: a struct bound from an enum payload keeps its struct type (field access, copy,
+# passing on), whether the scrutinee is a typed local, an unannotated local, a call or a param.
+type Pt = struct { x: i64, y: f64 }
+type E = enum { P(Pt), N }
+fn make() -> E begin
+    return E.P(Pt { x = 5, y = 1.5 })
+end
+fn area(e: E) -> f64 begin
+    match e begin
+        case P(p): return p.y * 2.0
+        case N: return 0.0
+    end
+    return -1.0
+end
+fn norm(p: Pt) -> f64 begin
+    return p.y + p.x
+end
+fn main() -> i64 begin
+    let e = E.P(Pt { x = 4, y = 3.5 })
+    match e begin
+        case P(p): begin
+            print(p.x)
+            print(p.y)
+            let q = p
+            print(q.y)
+            print(norm(p))
+        end
+        case N: print(0)
+    end
+    match make() begin
+        case P(p): print(p.x)
+        case N: print(0)
+    end
+    let m = make()
+    match m begin
+        case P(p): print(p.y)
+        case N: print(0)
+    end
+    print(area(make()))
+    return 0
+end

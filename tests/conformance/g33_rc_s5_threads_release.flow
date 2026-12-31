@@ -1,0 +1,38 @@
+# #119 S5: thread_spawn + parallel_for with captured heap str, list, and S3 struct (--rc=auto -> atomic).
+type Tag = struct { name: str, vals: list[i64] }
+
+fn main() -> i64 begin
+    let s = "hello-" + "world"
+    let xs: list[i64] = [10, 20, 30]
+    let tag = Tag { name = "t-" + "ok", vals = [5, 7] }
+
+    let t1 = thread_spawn(| | begin
+        let s2 = s + "!"
+        let ys: list[i64] = xs
+        return len(s2) + ys[0] + ys[1] + ys[2] + len(tag.name) + tag.vals[0] + tag.vals[1]
+    end)
+    let r1 = thread_wait(t1)
+    print(r1)
+
+    let par = parallel_for(0, 16, |i: i64| begin
+        let loc_s = s + "?"
+        let loc_xs: list[i64] = xs
+        return len(loc_s) + loc_xs[i % 3] + i
+    end, 4)
+    let total = 0
+    for i in 0..16 begin
+        total = total + par[i]
+    end
+    print(total)
+
+    let t2 = thread_spawn(| | begin
+        let spins = 0
+        while thread_cancel_requested() == 0 and spins < 1000000 begin
+            spins = spins + 1
+        end
+        return 1
+    end)
+    thread_request_cancel(t2)
+    print(thread_wait(t2))
+    return 0
+end

@@ -1,0 +1,9 @@
+# Audit G3 (Designer B2): an alias whose when depends on its own parameter is a compile error
+alias pick = |v| begin
+    when v begin
+        print(1)
+    end
+end
+fn main() -> i64 begin
+    return 0
+end

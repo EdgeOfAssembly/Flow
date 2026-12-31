@@ -1,0 +1,23 @@
+# #119 S1: --rc=auto picks atomic counts for a program that runs threads; one
+# closure and its captured fn are shared by several threads while the spawner
+# replaces them (atomic retain/release, freed exactly once).
+fn make(k: i64) -> fn(i64) -> i64 begin
+    return |x| x * k
+end
+fn wrap(f: fn(i64) -> i64) -> fn(i64) -> i64 begin
+    return |x: i64| f(x) + 1
+end
+fn main() -> i64 begin
+    let total = 0
+    for round in 0..30 begin
+        let job = wrap(make(round))
+        let t0 = thread_spawn(job, 1)
+        let t1 = thread_spawn(job, 2)
+        job = wrap(make(7))
+        let t2 = thread_spawn(job, 3)
+        job = make(0)
+        total = total + thread_wait(t0) + thread_wait(t1) + thread_wait(t2)
+    end
+    print(total)
+    return 0
+end

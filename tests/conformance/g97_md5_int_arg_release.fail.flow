@@ -1,0 +1,4 @@
+fn main() -> i64 begin
+    print(md5(5))
+    return 0
+end

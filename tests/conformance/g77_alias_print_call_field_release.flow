@@ -1,0 +1,28 @@
+type I = f64
+type H = fn(fn(I) -> void) -> i64
+fn use(f: fn(I) -> void) -> i64 begin
+    f(1.5)
+    return 0
+end
+type S = struct { f: H }
+type W = struct { s: S }
+fn mks() -> S begin
+    return S { f = use }
+end
+fn mkw() -> W begin
+    return W { s = S { f = use } }
+end
+fn main() -> i64 begin
+    type I = i64
+    let s = mks()
+    let h = s.f
+    h(print)
+    let t = mks().f
+    t(print)
+    let u = mkw().s.f
+    u(print)
+    let xs = [S { f = use }]
+    let v = xs[0].f
+    v(print)
+    return 0
+end
